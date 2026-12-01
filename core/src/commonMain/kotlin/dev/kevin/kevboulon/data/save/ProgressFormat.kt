@@ -2,6 +2,7 @@ package dev.kevin.kevboulon.data.save
 
 import dev.kevin.kevboulon.domain.model.DailyProgress
 import dev.kevin.kevboulon.domain.model.GameSettings
+import dev.kevin.kevboulon.domain.model.Move
 import dev.kevin.kevboulon.domain.model.Progress
 import dev.kevin.kevboulon.domain.session.SavedRun
 import dev.kevin.kit.save.Lenient
@@ -15,8 +16,8 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
 /**
- * Format de la sauvegarde (version 1). Chaque champ est relu avec tolérance : une valeur absente
- * ou abîmée reprend sa valeur par défaut, jamais de plantage.
+ * Format de la sauvegarde (version 1). Un coup s'écrit en un entier (`Move.code`). Chaque champ est relu
+ * avec tolérance : une valeur absente ou abîmée reprend sa valeur par défaut, jamais de plantage.
  */
 object ProgressFormat : SaveFormat<Progress> {
     override val version: Int = 1
@@ -24,7 +25,8 @@ object ProgressFormat : SaveFormat<Progress> {
     override val migrations: Map<Int, (JsonObject) -> JsonObject> = emptyMap()
 
     private const val MAX_LEVEL = 100_000L
-    private const val MAX_MOVES = 60
+    private const val MAX_MOVES = 300
+    private const val MAX_CODE = Move.CODE_BASE.toLong() * Move.CODE_BASE
     private const val MAX_COUNT = 9_999L
     private const val MAX_DAY = 1_000_000L
     private const val MAX_WRITES = 1_000_000_000_000L
@@ -66,7 +68,10 @@ object ProgressFormat : SaveFormat<Progress> {
 
     private fun run(e: JsonElement?): SavedRun? {
         val o = e as? JsonObject ?: return null
-        val moves = (o["moves"] as? JsonArray)?.mapNotNull { Lenient.integer(it)?.toInt()?.takeIf { id -> id in 0 until MAX_MOVES } }
+        val moves =
+            (o["moves"] as? JsonArray)?.mapNotNull { e ->
+                Lenient.integer(e)?.takeIf { it in 0L until MAX_CODE }?.let { Move.ofCode(it.toInt()) }
+            }
         if (moves.isNullOrEmpty() || moves.size > MAX_MOVES) return null
         return SavedRun(
             moves = moves,
@@ -104,7 +109,7 @@ object ProgressFormat : SaveFormat<Progress> {
 
     private fun encodeRun(run: SavedRun): JsonObject =
         buildJsonObject {
-            put("moves", buildJsonArray { run.moves.forEach { add(JsonPrimitive(it)) } })
+            put("moves", buildJsonArray { run.moves.forEach { add(JsonPrimitive(it.code)) } })
             put("undos", run.undos)
             put("hints", run.hints)
         }

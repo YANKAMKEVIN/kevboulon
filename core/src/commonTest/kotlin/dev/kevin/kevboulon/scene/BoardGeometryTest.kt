@@ -1,17 +1,16 @@
 package dev.kevin.kevboulon.scene
 
-import dev.kevin.kevboulon.BLOCKED_PAIR
-import dev.kevin.kevboulon.domain.campaign.Campaign
-import dev.kevin.kevboulon.domain.model.Dir
+import dev.kevin.kevboulon.STACK
+import dev.kevin.kevboulon.domain.model.Cell
+import dev.kevin.kevboulon.domain.model.Pose
 import kotlin.math.abs
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class BoardGeometryTest {
-    /** Surface de jeu d'un téléphone de 360 x 780 dp une fois retirés la barre du haut et les outils. */
-    private val w = 360f
-    private val h = 600f
+    private val geo = BoardGeometry(1000f, 2000f, STACK)
 
     private fun near(
         expected: Float,
@@ -19,115 +18,86 @@ class BoardGeometryTest {
     ) = assertTrue(abs(expected - actual) < 0.01f, "attendu $expected, obtenu $actual")
 
     @Test
-    fun `les cases de tous les niveaux font au moins 44 dp sur un petit telephone`() {
-        for (number in 1..Campaign.LEVELS) {
-            val g = BoardGeometry(w, h, Campaign.level(number))
-            assertTrue(g.cell >= 44f, "niveau $number : ${g.cell}")
-            assertTrue(g.yardLeft >= 0f && g.yardLeft + g.yardWidth <= w)
-            assertTrue(g.yardTop >= g.yardTopLimit && g.yardTop + g.yardHeight <= h, "niveau $number")
-            // Le quai tient dans la largeur, et un car de trois cases dans sa hauteur.
-            assertTrue(g.slotX(0) - g.quayCell / 2 >= 0f)
-            assertTrue(3 * g.quayCell <= g.quayHeight)
-            assertTrue(g.token >= 30f)
-        }
+    fun `le panneau est centre avec de la place pour les planches qui pendent`() {
+        near(232.5f, geo.cell)
+        near(930f, geo.boardWidth)
+        near(1162.5f, geo.boardHeight)
+        near(35f, geo.boardLeft)
+        near(279.25f, geo.boardTop)
+        val c = geo.center(Cell(1, 0))
+        near(35f + 1.5f * 232.5f, c.x)
+        near(279.25f + 116.25f, c.y)
+        assertEquals(c, geo.hole(0))
+        // Sur un écran large, la case reste bornée.
+        assertTrue(BoardGeometry(1000f, 9000f, STACK).cell <= 240f)
     }
 
     @Test
-    fun `un minibus gare est centre sur ses cases et tourne dans son sens`() {
-        val g = BoardGeometry(w, h, BLOCKED_PAIR)
-        val east = g.placement(BLOCKED_PAIR.buses[0], BusPose(BusPhase.YARD, 0f, -1, -1f, 0))
-        near(g.yardLeft + g.cell, east.x)
-        near(g.yardTop + 2.5f * g.cell, east.y)
-        assertEquals(90f, east.angle)
-        assertEquals(g.cell, east.cell)
-        val north = g.placement(BLOCKED_PAIR.buses[1], BusPose(BusPhase.YARD, 0f, -1, -1f, 0))
-        near(g.yardLeft + 3.5f * g.cell, north.x)
-        near(g.yardTop + 2f * g.cell, north.y)
-        assertEquals(0f, north.angle)
-        assertEquals(listOf(0f, 90f, 180f, 270f), Dir.entries.map(BoardGeometry::angleOf))
+    fun `un toucher trouve le trou le plus proche a moins d'une demi-case`() {
+        val p = geo.hole(3)
+        assertEquals(3, geo.holeAt(p.x + 50f, p.y - 50f))
+        assertNull(geo.holeAt(p.x, p.y + 200f))
+        assertNull(geo.holeAt(-10f, -10f))
     }
 
     @Test
-    fun `le sursaut avance puis revient`() {
-        val g = BoardGeometry(w, h, BLOCKED_PAIR)
-        val bus = BLOCKED_PAIR.buses[0]
-        val rest = g.placement(bus, BusPose(BusPhase.YARD, 0f, -1, -1f, 0))
-        val mid = g.placement(bus, BusPose(BusPhase.YARD, 0f, -1, 0.5f, 0))
-        val end = g.placement(bus, BusPose(BusPhase.YARD, 0f, -1, 1f, 0))
-        assertTrue(mid.x > rest.x + 0.1f * g.cell)
-        near(rest.x, end.x)
-        near(rest.y, mid.y)
+    fun `une planche se place immobile qui pivote ou qui tombe`() {
+        val plank = STACK.planks[1]
+        val still = geo.placement(plank, PlankFrame(PlankPhase.STILL, plank.start))!!
+        assertEquals(0f, still.angle)
+        assertEquals(geo.center(Cell(0, 2)).x, still.x)
+        val (a, b) = geo.ends(plank, still)
+        near(a.x + 2 * geo.cell, b.x)
+        assertNull(geo.placement(plank, PlankFrame(PlankPhase.GONE, null)))
+        assertNull(geo.placement(plank, PlankFrame(PlankPhase.GONE, plank.start)))
+        val hung = Pose(Cell(2, 4), 0, -1)
+        val done = geo.placement(plank, PlankFrame(PlankPhase.SWINGING, plank.start, hung, Cell(2, 2), 1f))!!
+        assertEquals(2, done.anchor)
+        near(-90f, done.angle)
+        val (s, e) = geo.ends(plank, done)
+        near(geo.center(Cell(2, 4)).y, s.y)
+        near(geo.center(Cell(2, 2)).y, e.y)
+        assertEquals(geo.still(plank.start), geo.placement(plank, PlankFrame(PlankPhase.SWINGING, plank.start)))
+        assertEquals(geo.still(hung), geo.placement(plank, PlankFrame(PlankPhase.SWINGING, plank.start, hung)))
+        assertEquals(geo.still(hung), geo.placement(plank, PlankFrame(PlankPhase.SWINGING, plank.start, hung, Cell(5, 5))))
+        val start = geo.placement(plank, PlankFrame(PlankPhase.FALLING, plank.start, progress = 0f))!!
+        assertEquals(still, start)
+        val end = geo.placement(plank, PlankFrame(PlankPhase.FALLING, plank.start, progress = 1f))!!
+        assertEquals(0f, end.alpha)
+        assertTrue(end.y > still.y)
+        assertTrue(geo.placement(STACK.planks[0], PlankFrame(PlankPhase.FALLING, STACK.planks[0].start, progress = 1f))!!.angle > 90f)
     }
 
     @Test
-    fun `la sortie roule hors de la cour puis le minibus entre a quai par le haut`() {
-        val g = BoardGeometry(w, h, BLOCKED_PAIR)
-        val bus = BLOCKED_PAIR.buses[1]
-        val start = g.placement(bus, BusPose(BusPhase.EXITING, 0f, 1, -1f, 0))
-        val out = g.placement(bus, BusPose(BusPhase.EXITING, 0.499f, 1, -1f, 0))
-        assertEquals(1f, start.alpha)
-        assertTrue(out.y < g.yardTop - 0.9f * g.cell)
-        assertTrue(out.alpha < 0.05f)
-        val entering = g.placement(bus, BusPose(BusPhase.EXITING, 0.5f, 1, -1f, 0))
-        assertEquals(BoardGeometry.NOSE_DOWN, entering.angle)
-        assertTrue(entering.y < 0f)
-        val docked = g.placement(bus, BusPose(BusPhase.DOCKED, 1f, 1, -1f, 0))
-        near(docked.y, g.placement(bus, BusPose(BusPhase.EXITING, 1f, 1, -1f, 0)).y)
-        near(g.slotX(1), docked.x)
-        assertEquals(g.quayCell, docked.cell)
-        assertTrue(docked.y + g.quayCell <= g.quayHeight)
-        val leaving = g.placement(bus, BusPose(BusPhase.LEAVING, 0.5f, 1, -1f, 0))
-        assertTrue(leaving.y < docked.y)
-        assertEquals(0f, g.placement(bus, BusPose(BusPhase.GONE, 1f, 1, -1f, 0)).alpha)
+    fun `le boulon se devisse vole en arc et se revisse`() {
+        val from = geo.hole(1)
+        val to = geo.hole(4)
+        assertEquals(BoltPlacement(to.x, to.y, 0f, 0f), geo.bolt(4, null, -1f))
+        assertTrue(geo.bolt(4, null, 0.25f).x != to.x)
+        val lifting = geo.bolt(4, BoltFlight(1, 4, 0.15f), -1f)
+        assertEquals(from.x, lifting.x)
+        near(0.5f, lifting.lift)
+        val flying = geo.bolt(4, BoltFlight(1, 4, 0.51f), -1f)
+        assertEquals(1f, flying.lift)
+        assertTrue(flying.x > from.x && flying.x < to.x)
+        val sinking = geo.bolt(4, BoltFlight(1, 4, 1f), -1f)
+        assertEquals(BoltPlacement(to.x, to.y, 0f, 360f), sinking)
     }
 
     @Test
-    fun `chaque sens sort par son bord`() {
-        val level = Campaign.level(30)
-        val g = BoardGeometry(w, h, level)
-        for (bus in level.buses) {
-            val p = g.placement(bus, BusPose(BusPhase.EXITING, 0.4999f, 0, -1f, 0))
-            val half = bus.len * g.cell / 2
-            when (bus.dir) {
-                Dir.N -> assertTrue(p.y + half <= g.yardTop + 1f)
-                Dir.S -> assertTrue(p.y - half >= g.yardTop + g.yardHeight - 1f)
-                Dir.W -> assertTrue(p.x + half <= g.yardLeft + 1f)
-                Dir.E -> assertTrue(p.x - half >= g.yardLeft + g.yardWidth - 1f)
-            }
-        }
-    }
-
-    @Test
-    fun `la file serpente sur deux rangs entre le quai et la cour`() {
-        val g = BoardGeometry(w, h, BLOCKED_PAIR)
-        val head = g.queuePoint(0f)
-        val second = g.queuePoint(1f)
-        assertTrue(second.x > head.x)
-        near(head.y, second.y)
-        near((head.x + second.x) / 2, g.queuePoint(0.5f).x)
-        val turn = g.queuePoint(g.perRow.toFloat())
-        near(g.queuePoint(g.perRow - 1f).x, turn.x)
-        assertTrue(turn.y > head.y)
-        assertTrue(g.queuePoint(g.perRow + 1f).x < turn.x)
-        assertEquals(g.perRow * 2, g.visible)
-        assertTrue(head.y - g.token / 2 >= g.quayHeight)
-        assertTrue(turn.y + g.token / 2 <= g.yardTopLimit)
-        assertEquals(head, g.queuePoint(-3f))
-    }
-
-    @Test
-    fun `les sieges se remplissent deux par deux depuis l'arriere`() {
-        val g = BoardGeometry(w, h, BLOCKED_PAIR)
-        val bus = BLOCKED_PAIR.buses[0]
-        val s0 = g.seat(bus, 0, 0)
-        val s1 = g.seat(bus, 0, 1)
-        val s2 = g.seat(bus, 0, 2)
-        assertTrue(s0.x < g.slotX(0) && s1.x > g.slotX(0))
-        near(s0.y, s1.y)
-        assertTrue(s2.y > s0.y)
-        near(s0.x, s2.x)
-        assertTrue(g.seat(bus, 0, 3).y < g.quayHeight)
-        assertEquals(1f, BoardGeometry.easeIn(1f))
-        assertEquals(0.75f, BoardGeometry.easeOut(0.5f))
+    fun `angles et courbes`() {
+        assertEquals(0f, BoardGeometry.angleOf(Pose(Cell(0, 0), 1, 0)))
+        assertEquals(90f, BoardGeometry.angleOf(Pose(Cell(0, 0), 0, 1)))
+        assertEquals(180f, BoardGeometry.angleOf(Pose(Cell(0, 0), -1, 0)))
+        assertEquals(270f, BoardGeometry.angleOf(Pose(Cell(0, 0), 0, -1)))
+        assertEquals(-90f, BoardGeometry.turn(0f, 270f))
+        assertEquals(180f, BoardGeometry.turn(270f, 90f))
+        assertEquals(90f, BoardGeometry.turn(270f, 0f))
+        assertEquals(0f, BoardGeometry.easeInOut(0f))
+        assertEquals(0.5f, BoardGeometry.easeInOut(0.5f))
+        assertEquals(1f, BoardGeometry.easeInOut(1f))
+        near(0f, BoardGeometry.easeOutBack(0f))
+        assertEquals(1f, BoardGeometry.easeOutBack(1f))
+        assertTrue(BoardGeometry.easeOutBack(0.8f) > 1f)
     }
 }
