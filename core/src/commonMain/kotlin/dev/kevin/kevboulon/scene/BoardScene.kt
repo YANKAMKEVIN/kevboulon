@@ -1,70 +1,72 @@
 package dev.kevin.kevboulon.scene
 
+import dev.kevin.kevboulon.domain.model.Cell
 import dev.kevin.kevboulon.domain.model.GameState
 import dev.kevin.kevboulon.domain.model.Level
 import dev.kevin.kevboulon.domain.model.MoveEvent
+import dev.kevin.kevboulon.domain.model.Pose
 
 /** Durées des animations, en millisecondes. Tout à zéro en mode rapide (parcours automatisés). */
 data class Timing(
-    val exitMs: Long = 420,
-    val hopMs: Long = 230,
-    val hopGapMs: Long = 75,
-    val leavePauseMs: Long = 110,
-    val leaveMs: Long = 380,
+    /** Le boulon se dévisse, vole et se revisse. */
+    val boltMs: Long = 360,
+    /** Instant où le boulon quitte son trou : les planches réagissent alors. */
+    val liftMs: Long = 110,
+    val swingMs: Long = 340,
+    /** Une chute dure moins de 400 ms. */
+    val fallMs: Long = 380,
     val bumpMs: Long = 320,
 ) {
     companion object {
-        val INSTANT = Timing(0, 0, 0, 0, 0, 0)
+        val INSTANT = Timing(0, 0, 0, 0, 0)
     }
 }
 
-enum class BusPhase { YARD, EXITING, DOCKED, LEAVING, GONE }
+enum class PlankPhase { STILL, SWINGING, FALLING, GONE }
 
-/** Où en est un minibus à un instant donné. */
-data class BusPose(
-    val phase: BusPhase,
-    /** Avancement de la phase (0..1) pour EXITING et LEAVING. */
-    val progress: Float,
-    val slot: Int,
-    /** Avancement du sursaut « bloqué » (0..1), ou -1. */
-    val bump: Float,
-    val boarded: Int,
+/** Où en est une planche : sa pose de départ, sa pose d'arrivée (pivot) et l'avancement (0..1). */
+data class PlankFrame(
+    val phase: PlankPhase,
+    val pose: Pose?,
+    val target: Pose? = null,
+    val pivot: Cell? = null,
+    val progress: Float = 0f,
 )
 
-enum class CueKind { EXIT, HOP, DEPART }
+/** Un boulon en vol, du trou [from] au trou [to]. */
+data class BoltFlight(
+    val from: Int,
+    val to: Int,
+    val progress: Float,
+)
 
-/** Un son à jouer à l'instant [at] ; [step] monte d'un cran à chaque voyageur du même minibus. */
+enum class CueKind { UNSCREW, SCREW, SWING, FALL }
+
+/** Un son à jouer à l'instant [at] ; [step] monte d'un cran à chaque planche tombée. */
 data class Cue(
     val at: Long,
     val kind: CueKind,
     val step: Int = 0,
 )
 
-/** Un voyageur en train de sauter de la file vers son minibus. */
-data class Hop(
-    val traveler: Int,
-    val busId: Int,
-    val seat: Int,
-    val progress: Float,
-)
-
 /**
  * La scène animée du plateau, en Kotlin pur : elle transforme les événements des règles en une
- * chronologie (sortie du minibus, montée des voyageurs un par un, départ) que l'écran lit à chaque image.
- * Le joueur peut rejouer pendant une animation : les chronologies se chevauchent sans se gêner.
+ * chronologie (le boulon se dévisse et vole, les planches pivotent ou tombent) que l'écran lit à chaque
+ * image. On peut rejouer pendant une animation : les chronologies se chevauchent sans se gêner.
  */
 class BoardScene(
     private val level: Level,
     private val timing: Timing = Timing(),
 ) {
-    private val exitAt = LongArray(level.buses.size) { NEVER }
-    private val leaveAt = LongArray(level.buses.size) { NEVER }
-    private val bumpAt = LongArray(level.buses.size) { NEVER }
-    private val slotOf = IntArray(level.buses.size) { -1 }
-    private val hopAt = LongArray(level.queue.size) { NEVER }
-    private val hopBus = IntArray(level.queue.size) { -1 }
-    private val hopSeat = IntArray(level.queue.size) { -1 }
-    private var lastHopAt = PAST
+    private val planks = level.planks.size
+    private val poses = arrayOfNulls<Pose>(planks)
+    private val before = arrayOfNulls<Pose>(planks)
+    private val pivots = arrayOfNulls<Cell>(planks)
+    private val swingAt = LongArray(planks) { NEVER }
+    private val fallAt = LongArray(planks) { NEVER }
+    private val flightFrom = IntArray(level.holes.size) { -1 }
+    private val flightAt = LongArray(level.holes.size) { NEVER }
+    private val bumpAt = LongArray(level.holes.size) { NEVER }
 
     /** Instant où toutes les animations lancées seront finies. */
     var settleAt: Long = PAST
@@ -72,41 +74,17 @@ class BoardScene(
 
     /** Remet la scène dans l'état [state], sans animation (reprise, annulation, nouveau niveau). */
     fun reset(state: GameState) {
-        exitAt.fill(NEVER)
-        leaveAt.fill(NEVER)
+        for (p in 0 until planks) {
+            poses[p] = state.poses[p]
+            before[p] = state.poses[p]
+            pivots[p] = null
+        }
+        swingAt.fill(NEVER)
+        fallAt.fill(NEVER)
+        flightFrom.fill(-1)
+        flightAt.fill(NEVER)
         bumpAt.fill(NEVER)
-        slotOf.fill(-1)
-        hopAt.fill(NEVER)
-        hopBus.fill(-1)
-        lastHopAt = PAST
         settleAt = PAST
-        val boarded = IntArray(level.buses.size)
-        state.quay.forEachIndexed { slot, docked ->
-            if (docked != null) {
-                exitAt[docked.busId] = PAST
-                slotOf[docked.busId] = slot
-                boarded[docked.busId] = docked.boarded
-            }
-        }
-        level.buses.forEach { bus ->
-            if (!state.inYard(bus.id) && exitAt[bus.id] == NEVER) {
-                exitAt[bus.id] = PAST
-                leaveAt[bus.id] = PAST
-            }
-        }
-        // Les voyageurs déjà partis : on ne retient que ceux assis dans un minibus encore à quai.
-        var next = 0
-        state.quay.filterNotNull().forEach { docked ->
-            repeat(docked.boarded) { seat ->
-                if (next < state.served) {
-                    hopAt[next] = PAST
-                    hopBus[next] = docked.busId
-                    hopSeat[next] = seat
-                    next++
-                }
-            }
-        }
-        for (i in next until state.served) hopAt[i] = PAST
     }
 
     /** Programme les animations d'un coup joué à l'instant [now] ; renvoie les sons à jouer, dans l'ordre. */
@@ -115,41 +93,43 @@ class BoardScene(
         now: Long,
     ): List<Cue> {
         val cues = ArrayList<Cue>()
+        val react = now + timing.liftMs
         for (event in events) {
             when (event) {
-                is MoveEvent.Exited -> {
-                    exitAt[event.busId] = now
-                    slotOf[event.busId] = event.slot
-                    settle(now + timing.exitMs)
-                    cues += Cue(now, CueKind.EXIT)
+                is MoveEvent.BoltMoved -> {
+                    flightFrom[event.to] = event.from
+                    flightAt[event.to] = now
+                    flightFrom[event.from] = -1
+                    settle(now + timing.boltMs)
+                    cues += Cue(now, CueKind.UNSCREW)
+                    cues += Cue(now + timing.boltMs, CueKind.SCREW)
                 }
-                is MoveEvent.Boarded -> {
-                    val arrival = exitAt[event.busId] + timing.exitMs
-                    val start = maxOf(now, arrival, if (lastHopAt == PAST) now else lastHopAt + timing.hopGapMs)
-                    hopAt[event.traveler] = start
-                    hopBus[event.traveler] = event.busId
-                    hopSeat[event.traveler] = event.seat
-                    lastHopAt = start
-                    settle(start + timing.hopMs)
-                    cues += Cue(start + timing.hopMs, CueKind.HOP, event.seat)
+                is MoveEvent.Swung -> {
+                    before[event.plank] = event.from
+                    poses[event.plank] = event.to
+                    pivots[event.plank] = event.pivot
+                    swingAt[event.plank] = react
+                    settle(react + timing.swingMs)
+                    cues += Cue(react, CueKind.SWING)
                 }
-                is MoveEvent.Departed -> {
-                    val start = maxOf(now, lastHopAt + timing.hopMs + timing.leavePauseMs)
-                    leaveAt[event.busId] = start
-                    settle(start + timing.leaveMs)
-                    cues += Cue(start, CueKind.DEPART)
+                is MoveEvent.Fell -> {
+                    before[event.plank] = event.pose
+                    poses[event.plank] = null
+                    fallAt[event.plank] = react
+                    settle(react + timing.fallMs)
+                    cues += Cue(react, CueKind.FALL, poses.count { it == null } - 1)
                 }
             }
         }
-        return cues
+        return cues.sortedBy { it.at }
     }
 
-    /** Le minibus [busId], bloqué, sursaute à l'instant [now]. */
+    /** Toucher refusé sur le trou [hole] : le boulon (ou le trou) tremble à l'instant [now]. */
     fun bump(
-        busId: Int,
+        hole: Int,
         now: Long,
     ) {
-        bumpAt[busId] = now
+        bumpAt[hole] = now
         settle(now + timing.bumpMs)
     }
 
@@ -159,55 +139,42 @@ class BoardScene(
 
     fun animating(now: Long): Boolean = now < settleAt
 
-    fun busPose(
-        busId: Int,
+    fun plank(
+        id: Int,
         now: Long,
-    ): BusPose {
-        val bump = if (bumpAt[busId] != NEVER && now < bumpAt[busId] + timing.bumpMs) ratio(now, bumpAt[busId], timing.bumpMs) else -1f
-        val slot = slotOf[busId]
-        val boarded = boarded(busId, now)
+    ): PlankFrame {
+        val fall = fallAt[id]
+        val swing = swingAt[id]
         return when {
-            exitAt[busId] == NEVER || now < exitAt[busId] -> BusPose(BusPhase.YARD, 0f, -1, bump, 0)
-            leaveAt[busId] != NEVER && now >= leaveAt[busId] + timing.leaveMs -> BusPose(BusPhase.GONE, 1f, slot, -1f, boarded)
-            leaveAt[busId] != NEVER && now >= leaveAt[busId] ->
-                BusPose(BusPhase.LEAVING, ratio(now, leaveAt[busId], timing.leaveMs), slot, -1f, boarded)
-            now < exitAt[busId] + timing.exitMs -> BusPose(BusPhase.EXITING, ratio(now, exitAt[busId], timing.exitMs), slot, -1f, boarded)
-            else -> BusPose(BusPhase.DOCKED, 1f, slot, -1f, boarded)
+            fall != NEVER && now >= fall + timing.fallMs -> PlankFrame(PlankPhase.GONE, null)
+            fall != NEVER && now >= fall -> PlankFrame(PlankPhase.FALLING, before[id], progress = ratio(now, fall, timing.fallMs))
+            fall != NEVER -> PlankFrame(PlankPhase.STILL, before[id])
+            swing != NEVER && now < swing -> PlankFrame(PlankPhase.STILL, before[id])
+            swing != NEVER && now < swing + timing.swingMs ->
+                PlankFrame(PlankPhase.SWINGING, before[id], poses[id], pivots[id], ratio(now, swing, timing.swingMs))
+            poses[id] == null -> PlankFrame(PlankPhase.GONE, null)
+            else -> PlankFrame(PlankPhase.STILL, poses[id])
         }
     }
 
-    /** Voyageurs assis dans le minibus [busId] à l'instant [now]. */
-    fun boarded(
-        busId: Int,
+    /** Le boulon qui arrive au trou [hole], s'il est encore en vol à l'instant [now]. */
+    fun flight(
+        hole: Int,
         now: Long,
-    ): Int {
-        var count = 0
-        for (i in hopAt.indices) {
-            if (hopBus[i] == busId && hopAt[i] != NEVER && now >= hopAt[i] + timing.hopMs) count++
-        }
-        return count
+    ): BoltFlight? {
+        val from = flightFrom[hole]
+        val at = flightAt[hole]
+        if (from < 0 || now >= at + timing.boltMs) return null
+        return BoltFlight(from, hole, ratio(now, at, timing.boltMs))
     }
 
-    /** Nombre de voyageurs partis de la file à l'instant [now], fractionnaire pendant un saut : la file avance en douceur. */
-    fun queueOffset(now: Long): Float {
-        var offset = 0f
-        for (i in hopAt.indices) {
-            val at = hopAt[i]
-            if (at == NEVER || now < at) break
-            offset += if (now >= at + timing.hopMs) 1f else ratio(now, at, timing.hopMs)
-        }
-        return offset
-    }
-
-    /** Voyageurs en plein saut à l'instant [now]. */
-    fun hops(now: Long): List<Hop> {
-        val list = ArrayList<Hop>()
-        for (i in hopAt.indices) {
-            val at = hopAt[i]
-            if (at == NEVER || now < at) break
-            if (now < at + timing.hopMs) list += Hop(i, hopBus[i], hopSeat[i], ratio(now, at, timing.hopMs))
-        }
-        return list
+    /** Avancement du tremblement du trou [hole] (0..1), ou -1. */
+    fun shake(
+        hole: Int,
+        now: Long,
+    ): Float {
+        val at = bumpAt[hole]
+        return if (at != NEVER && now < at + timing.bumpMs) ratio(now, at, timing.bumpMs) else -1f
     }
 
     private fun ratio(

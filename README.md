@@ -1,8 +1,10 @@
 # Planches et boulons (kevboulon)
 
-Casse-tête de tri par couleurs dans une gare routière à désengorger. Des minibus encombrent la cour ;
-on touche celui qui a la voie libre, il file au quai, les voyageurs de sa destination montent dans
-l'ordre de la file, et il part une fois plein. La gare est dégagée quand toute la file est partie.
+Casse-tête d'atelier : des planches peintes sont empilées sur un panneau perforé, tenues par des boulons.
+On dévisse un boulon et on le revisse dans un trou libre du panneau. Une planche sans boulon tombe ;
+tenue par un seul, elle pivote et pend, le plus long côté en bas ; percée en son milieu, elle reste en
+équilibre. Le but : tout faire tomber. Les trous libres sont rares, un boulon caché sous une planche ne
+se dévisse pas, et l'ordre des coups compte. Toki, un pic-vert menuisier, tient l'atelier.
 
 « Planches et boulons » est un nom de travail : le nom public et l'icône restent à choisir.
 
@@ -15,14 +17,20 @@ et plus juste :
 
 - aucune publicité imposée, pas de vies, pas d'attente, pas de compte, pas de connexion ;
 - annuler, l'indice et recommencer sont gratuits et sans limite ;
-- une impasse est signalée dès qu'elle se crée, et l'indice explique pourquoi il conseille ce minibus ;
+- une impasse est signalée dès qu'elle se crée, et l'indice explique son coup (« dernier boulon de la
+  planche rayée : elle tombe ») ;
+- tenir un boulon montre d'avance ce qui va pivoter ou tomber ;
 - un échec s'annule d'un toucher ;
-- la couleur n'est jamais seule : chaque destination a son pictogramme, et la palette est vérifiée pour
-  les trois daltonismes.
+- la couleur n'est jamais seule : chaque planche a son motif peint (rayures, pois, chevrons, damier,
+  vagues, losanges, anneaux, croix), et la palette est vérifiée pour les trois daltonismes.
 
-Contenu : 60 niveaux en 6 gares (les 4 premiers apprennent les règles par l'action, une à la fois),
-des niveaux sans fin ensuite, un coffre et un tampon toutes les 10 victoires, des nouveautés annoncées
-à l'avance (minibus longs, étals, voyageurs mystère), et un départ du jour qui fait grandir une série.
+Physique discrète et déterministe : pas de simulation continue, chaque coup a une seule issue, que le
+solveur connaît. Contenu : 60 niveaux en 6 ateliers (Cotonou, Lomé, Douala, Abidjan, Dakar, Kinshasa ;
+les 4 premiers apprennent les règles par l'action, une à la fois), générés puis figés dans le code et
+tous vérifiés gagnables, des niveaux sans fin ensuite, un coffre et un tampon toutes les 10 victoires, des
+nouveautés annoncées à l'avance (planches en équilibre, planches longues, trous cachés), et un atelier du
+jour qui fait grandir une série. Les niveaux générés (sans fin, atelier du jour) sont calculés hors du fil
+principal.
 
 ## Architecture
 
@@ -39,7 +47,12 @@ Kotlin Multiplatform et Compose Multiplatform : une seule base de code pour Andr
 
 Les règles ne connaissent ni l'écran ni l'horloge. La scène (`core/scene`) est une frise chronologique
 en Kotlin pur que l'écran lit à chaque image : le plateau ne redessine que pendant une animation.
-Tous les niveaux sont vérifiés gagnables par le solveur dans les tests.
+Le solveur cherche en largeur (les boulons vont et viennent : une recherche en profondeur tournerait en
+rond), sur des positions tassées en deux entiers. Le générateur empile des planches au hasard en gardant
+l'atelier physiquement cohérent, puis mesure chaque candidat sur toutes ses positions atteignables
+(plus courte victoire, part des positions sans issue, pièges du premier coup) pour suivre la courbe.
+Tous les niveaux sont vérifiés gagnables par le solveur dans les tests ; `FigerNiveaux` (tests JVM,
+`KEV_FIGER=1`) régénère les codes des niveaux 4 à 60.
 
 ## Commandes
 
@@ -71,5 +84,5 @@ clé de debug.
 
 ## Crédits
 
-Polices Fredoka et Nunito (SIL Open Font License). Sons, musique, icône et illustrations créés pour
-le jeu, par synthèse et dessin en code.
+Polices Fredoka et Nunito (SIL Open Font License). Sons (cliquet, bois, sanza), musique, icône et
+illustrations créés pour le jeu, par synthèse et dessin en code.

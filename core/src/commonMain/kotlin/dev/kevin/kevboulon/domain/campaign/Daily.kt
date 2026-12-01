@@ -4,11 +4,12 @@ import dev.kevin.kevboulon.domain.generator.GenParams
 import dev.kevin.kevboulon.domain.generator.LevelGenerator
 import dev.kevin.kevboulon.domain.model.Level
 
-/** Le départ du jour : un niveau par jour, le même pour tout le monde (la graine est le jour). */
+/** L'atelier du jour : un niveau par jour, le même pour tout le monde (la graine est le jour). */
 object Daily {
     private val PARAMS =
-        GenParams(7, 7, buses = 13, dests = 5, slots = 5, window = 4, longRatio = 0.25, stalls = 2, jam = 4, minLayers = 3)
+        GenParams(5, 7, planks = 4, maxLen = 3, hidden = 1, middle = 0.6, minMoves = 8, maxMoves = 11, minDead = 0.3, jam = 6)
 
+    /** Généré : à appeler hors du fil principal. */
     fun level(day: Long): Level = LevelGenerator.generate(PARAMS, DAY_SEED + day)
 
     /** Série après une victoire le jour [day], sachant la dernière victoire [lastDay] et la série [streak]. */

@@ -14,7 +14,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import dev.kevin.kevboulon.domain.model.Dest
+import dev.kevin.kevboulon.domain.model.Pattern
 import dev.kevin.kevboulon.ui.theme.colors
 import kotlin.random.Random
 
@@ -42,7 +42,7 @@ fun Confetti(modifier: Modifier = Modifier) {
                     sway = random.nextFloat() * 2f - 1f,
                     spin = random.nextFloat() * MAX_SPIN,
                     size = MIN_SIZE + random.nextFloat() * (1f - MIN_SIZE),
-                    color = Dest.entries[it % Dest.entries.size].colors.main,
+                    color = Pattern.entries[it % Pattern.entries.size].colors.main,
                 )
             }
         }

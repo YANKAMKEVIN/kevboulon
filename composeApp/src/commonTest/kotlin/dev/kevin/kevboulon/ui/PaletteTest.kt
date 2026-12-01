@@ -1,10 +1,10 @@
 package dev.kevin.kevboulon.ui
 
 import androidx.compose.ui.graphics.Color
-import dev.kevin.kevboulon.domain.model.Dest
-import dev.kevin.kevboulon.ui.theme.GareColors
+import dev.kevin.kevboulon.domain.model.Pattern
+import dev.kevin.kevboulon.ui.theme.AtelierColors
 import dev.kevin.kevboulon.ui.theme.colors
-import dev.kevin.kevboulon.ui.theme.glyph
+import dev.kevin.kevboulon.ui.theme.ink
 import kotlin.math.cbrt
 import kotlin.math.pow
 import kotlin.math.sqrt
@@ -12,8 +12,8 @@ import kotlin.test.Test
 import kotlin.test.assertTrue
 
 /**
- * La palette est vérifiée, pas supposée : contraste des textes (WCAG), lisibilité des pictogrammes,
- * et destinations qui restent distinctes pour les trois daltonismes (simulation de Machado, 2009).
+ * La palette est vérifiée, pas supposée : contraste des textes (WCAG), lisibilité des motifs peints,
+ * et planches qui restent distinctes pour les trois daltonismes (simulation de Machado, 2009).
  */
 class PaletteTest {
     private fun linear(c: Float): Double = if (c <= 0.04045f) c / 12.92 else ((c + 0.055) / 1.055).pow(2.4)
@@ -55,15 +55,15 @@ class PaletteTest {
     fun `les textes ont un contraste suffisant sur leurs fonds`() {
         val pairs =
             listOf(
-                "encre sur papier" to (GareColors.Ink to GareColors.Paper),
-                "encre sur sable" to (GareColors.Ink to GareColors.Sand),
-                "encre sur sable fonce" to (GareColors.Ink to GareColors.SandDeep),
-                "encre sur jaune" to (GareColors.Ink to GareColors.Sun),
-                "encre douce sur papier" to (GareColors.InkSoft to GareColors.Paper),
-                "encre douce sur sable" to (GareColors.InkSoft to GareColors.Sand),
-                "encre douce sur sable fonce" to (GareColors.InkSoft to GareColors.SandDeep),
-                "blanc sur son contour de bouton" to (GareColors.White to GareColors.ActionDeep),
-                "blanc sur le voile" to (GareColors.White to Color(0xFF2A1608)),
+                "encre sur papier" to (AtelierColors.Ink to AtelierColors.Paper),
+                "encre sur sable" to (AtelierColors.Ink to AtelierColors.Sand),
+                "encre sur sable fonce" to (AtelierColors.Ink to AtelierColors.SandDeep),
+                "encre sur jaune" to (AtelierColors.Ink to AtelierColors.Sun),
+                "encre douce sur papier" to (AtelierColors.InkSoft to AtelierColors.Paper),
+                "encre douce sur sable" to (AtelierColors.InkSoft to AtelierColors.Sand),
+                "encre douce sur sable fonce" to (AtelierColors.InkSoft to AtelierColors.SandDeep),
+                "blanc sur son contour de bouton" to (AtelierColors.White to AtelierColors.ActionDeep),
+                "blanc sur le voile" to (AtelierColors.White to Color(0xFF2A1608)),
             )
         pairs.forEach { (name, colors) ->
             val ratio = contrast(colors.first, colors.second)
@@ -72,22 +72,23 @@ class PaletteTest {
     }
 
     @Test
-    fun `chaque pictogramme se lit sur sa couleur et sur sa pastille blanche`() {
-        Dest.entries.forEach { dest ->
-            val onColor = contrast(dest.glyph, dest.colors.main)
-            val onBadge = contrast(dest.colors.dark, GareColors.White)
-            assertTrue(onColor >= GLYPH_CONTRAST, "$dest sur sa couleur : $onColor")
-            assertTrue(onBadge >= GLYPH_CONTRAST, "$dest sur sa pastille : $onBadge")
+    fun `chaque motif se lit sur sa planche et chaque planche se detache du panneau`() {
+        Pattern.entries.forEach { pattern ->
+            val onColor = contrast(pattern.ink, pattern.colors.main)
+            val edge = contrast(pattern.colors.dark, AtelierColors.Panel)
+            assertTrue(onColor >= GLYPH_CONTRAST, "$pattern sur sa couleur : $onColor")
+            assertTrue(edge >= EDGE_CONTRAST, "$pattern sur le panneau : $edge")
         }
+        assertTrue(contrast(AtelierColors.SteelDark, AtelierColors.Panel) >= GLYPH_CONTRAST, "boulon sur le panneau")
     }
 
     @Test
-    fun `les destinations restent distinctes pour les trois daltonismes`() {
+    fun `les planches restent distinctes pour les trois daltonismes`() {
         val views = mapOf("vision courante" to NORMAL, "protanopie" to PROTAN, "deuteranopie" to DEUTAN, "tritanopie" to TRITAN)
         views.forEach { (view, matrix) ->
-            val seen = Dest.entries.associateWith { lab(simulate(it.colors.main, matrix)) }
-            for (a in Dest.entries) {
-                for (b in Dest.entries) {
+            val seen = Pattern.entries.associateWith { lab(simulate(it.colors.main, matrix)) }
+            for (a in Pattern.entries) {
+                for (b in Pattern.entries) {
                     if (a.ordinal < b.ordinal) {
                         val d = distance(seen.getValue(a), seen.getValue(b))
                         assertTrue(d >= MIN_DISTANCE, "$view : $a et $b trop proches ($d)")
@@ -98,16 +99,19 @@ class PaletteTest {
     }
 
     @Test
-    fun `aucune destination ne ressemble a la couleur d'action`() {
-        Dest.entries.forEach { dest ->
-            val d = distance(lab(rgb(dest.colors.main)), lab(rgb(GareColors.Action)))
-            assertTrue(d >= MIN_DISTANCE, "$dest trop proche du turquoise ($d)")
+    fun `aucune planche ne ressemble a la couleur d'action`() {
+        Pattern.entries.forEach { pattern ->
+            val d = distance(lab(rgb(pattern.colors.main)), lab(rgb(AtelierColors.Action)))
+            assertTrue(d >= MIN_DISTANCE, "$pattern trop proche du turquoise ($d)")
         }
     }
 
     private companion object {
         const val TEXT_CONTRAST = 4.5
         const val GLYPH_CONTRAST = 3.0
+
+        /** Le chant sombre d'une planche suffit à la détacher du contreplaqué. */
+        const val EDGE_CONTRAST = 2.0
 
         /** Écart de couleur (ΔE 1976) en dessous duquel deux teintes se confondent d'un coup d'œil. */
         const val MIN_DISTANCE = 12.0

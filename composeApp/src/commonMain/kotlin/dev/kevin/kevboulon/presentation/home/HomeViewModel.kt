@@ -19,14 +19,14 @@ import kotlinx.coroutines.flow.stateIn
 data class HomeUiState(
     /** Prochain niveau de la route. */
     val level: Int = 1,
-    /** Gare (0..5) de ce niveau. */
+    /** Atelier (0..5) de ce niveau. */
     val stage: Int = 0,
     /** Une partie est en cours sur ce niveau. */
     val inProgress: Boolean = false,
     val stars: Int = 0,
     /** Niveaux restants avant le prochain coffre. */
     val toChest: Int = Campaign.STAGE,
-    /** Le départ du jour s'ouvre une fois les règles apprises. */
+    /** L’atelier du jour s’ouvre une fois les règles apprises. */
     val dailyOpen: Boolean = false,
     val dailyDone: Boolean = false,
     val streak: Int = 0,
@@ -81,7 +81,7 @@ class HomeViewModel(
     }
 
     companion object {
-        /** Le départ du jour s'ouvre après ce niveau. */
+        /** L’atelier du jour s’ouvre après ce niveau. */
         const val DAILY_FROM = 5
     }
 }

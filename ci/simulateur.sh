@@ -16,7 +16,7 @@ xcrun simctl install "$DEVICE" "$APP"
 xcrun simctl launch --stdout="$PWD/$OUT/sortie.txt" --stderr="$PWD/$OUT/erreurs.txt" "$DEVICE" dev.kevin.kevboulon
 sleep 20
 xcrun simctl io "$DEVICE" screenshot "$OUT/ios-accueil.png"
-if ! xcrun simctl spawn "$DEVICE" launchctl list | grep -q "dev.kevin.kevboulon"; then
+if ! xcrun simctl spawn "$DEVICE" launchctl list | grep "dev.kevin.kevboulon" >/dev/null; then
   echo "::error::L'appli iOS s'est arrêtée au démarrage"
   xcrun simctl spawn "$DEVICE" log show --last 2m --predicate 'process == "KevBoulon"' > "$OUT/journal.txt" || true
   # Le journal part aussi dans la sortie du travail : la cause se lit sans télécharger l'artefact.

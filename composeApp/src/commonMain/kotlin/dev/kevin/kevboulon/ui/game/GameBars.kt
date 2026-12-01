@@ -1,5 +1,8 @@
 package dev.kevin.kevboulon.ui.game
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -12,7 +15,9 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -40,18 +45,19 @@ import dev.kevin.kevboulon.resources.game_remaining_short
 import dev.kevin.kevboulon.resources.tool_hint
 import dev.kevin.kevboulon.resources.tool_restart
 import dev.kevin.kevboulon.resources.tool_undo
-import dev.kevin.kevboulon.ui.components.GareIcons
+import dev.kevin.kevboulon.ui.components.AtelierIcons
+import dev.kevin.kevboulon.ui.components.LocalAnimated
 import dev.kevin.kevboulon.ui.components.RoundIconButton
 import dev.kevin.kevboulon.ui.components.pulse
 import dev.kevin.kevboulon.ui.text.stageName
+import dev.kevin.kevboulon.ui.theme.AtelierColors
+import dev.kevin.kevboulon.ui.theme.AtelierTheme
 import dev.kevin.kevboulon.ui.theme.Dimens
-import dev.kevin.kevboulon.ui.theme.GareColors
-import dev.kevin.kevboulon.ui.theme.GareTheme
 import dev.kevin.kevboulon.ui.theme.Spacing
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
-/** Barre du haut : pause à gauche, niveau au centre, voyageurs restants à droite. */
+/** Barre du haut : pause à gauche, niveau au centre, planches encore accrochées à droite. */
 @Composable
 fun GameTopBar(
     state: GameUiState,
@@ -59,9 +65,18 @@ fun GameTopBar(
 ) {
     val remaining = state.game.remaining
     val remainingLabel = pluralStringResource(Res.plurals.game_remaining, remaining, remaining)
+    // Le compteur rebondit à chaque planche tombée : le gain arrive là où on le compte.
+    val bump = remember { Animatable(1f) }
+    val animated = LocalAnimated.current
+    LaunchedEffect(remaining) {
+        if (animated && remaining < state.game.level.planks.size) {
+            bump.snapTo(BUMP_FROM)
+            bump.animateTo(1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium))
+        }
+    }
     Box(Modifier.fillMaxWidth().height(Dimens.topBar).padding(horizontal = Spacing.m)) {
         RoundIconButton(
-            GareIcons.Pause,
+            AtelierIcons.Pause,
             stringResource(Res.string.game_pause),
             { onEvent(GameEvent.PauseClicked) },
             Modifier.align(Alignment.CenterStart).testTag("pause"),
@@ -71,7 +86,7 @@ fun GameTopBar(
                 is GameMode.Route -> {
                     Text(
                         stringResource(Res.string.game_level, mode.number),
-                        style = GareTheme.type.heading,
+                        style = AtelierTheme.type.heading,
                         modifier = Modifier.semantics { heading() },
                     )
                     Text(
@@ -82,13 +97,13 @@ fun GameTopBar(
                         } else {
                             stringResource(stageName(Campaign.stage(mode.number)))
                         },
-                        style = GareTheme.type.label,
+                        style = AtelierTheme.type.label,
                     )
                 }
                 is GameMode.Daily ->
                     Text(
                         stringResource(Res.string.game_daily),
-                        style = GareTheme.type.heading,
+                        style = AtelierTheme.type.heading,
                         modifier = Modifier.semantics { heading() },
                     )
             }
@@ -97,13 +112,17 @@ fun GameTopBar(
             Modifier
                 .align(Alignment.CenterEnd)
                 .clip(CircleShape)
-                .background(GareColors.Paper)
+                .background(AtelierColors.Paper)
                 .padding(horizontal = Spacing.m, vertical = Spacing.xxs)
+                .graphicsLayer {
+                    scaleX = bump.value
+                    scaleY = bump.value
+                }.testTag("planches-restantes")
                 .clearAndSetSemantics { contentDescription = remainingLabel },
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text("$remaining", style = GareTheme.type.number)
-            Text(stringResource(Res.string.game_remaining_short), style = GareTheme.type.caption)
+            Text("$remaining", style = AtelierTheme.type.number)
+            Text(stringResource(Res.string.game_remaining_short), style = AtelierTheme.type.caption)
         }
     }
 }
@@ -121,14 +140,14 @@ fun GameToolBar(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Tool(
-            GareIcons.Undo,
+            AtelierIcons.Undo,
             stringResource(Res.string.tool_undo),
             "annuler",
             enabled = state.canUndo,
             urgent = state.deadEnd && state.canUndo,
         ) { onEvent(GameEvent.UndoClicked) }
-        Tool(GareIcons.Hint, stringResource(Res.string.tool_hint), "indice", enabled = playing) { onEvent(GameEvent.HintClicked) }
-        Tool(GareIcons.Restart, stringResource(Res.string.tool_restart), "recommencer", enabled = state.canUndo) {
+        Tool(AtelierIcons.Hint, stringResource(Res.string.tool_hint), "indice", enabled = playing) { onEvent(GameEvent.HintClicked) }
+        Tool(AtelierIcons.Restart, stringResource(Res.string.tool_restart), "recommencer", enabled = state.canUndo) {
             onEvent(GameEvent.RestartClicked)
         }
     }
@@ -156,7 +175,7 @@ private fun Tool(
             onClick = onClick,
             enabled = enabled,
             size = Dimens.toolButton,
-            background = if (urgent) GareColors.Sun else GareColors.Paper,
+            background = if (urgent) AtelierColors.Sun else AtelierColors.Paper,
             modifier =
                 Modifier.testTag(tag).graphicsLayer {
                     scaleX = 1f + beat * URGENT_GROW
@@ -165,10 +184,11 @@ private fun Tool(
         )
         Text(
             label,
-            style = GareTheme.type.label.copy(color = if (enabled) GareColors.Ink else GareColors.InkSoft),
+            style = AtelierTheme.type.label.copy(color = if (enabled) AtelierColors.Ink else AtelierColors.InkSoft),
             modifier = Modifier.clearAndSetSemantics {},
         )
     }
 }
 
 private const val URGENT_GROW = 0.12f
+private const val BUMP_FROM = 1.35f

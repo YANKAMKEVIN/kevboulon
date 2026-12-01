@@ -22,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -29,7 +30,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.kevin.kevboulon.domain.campaign.Campaign
-import dev.kevin.kevboulon.domain.model.Dest
+import dev.kevin.kevboulon.domain.model.Pattern
 import dev.kevin.kevboulon.presentation.album.AlbumUiState
 import dev.kevin.kevboulon.presentation.album.AlbumViewModel
 import dev.kevin.kevboulon.presentation.album.StageCard
@@ -43,19 +44,21 @@ import dev.kevin.kevboulon.resources.album_stamp_todo
 import dev.kevin.kevboulon.resources.album_title
 import dev.kevin.kevboulon.resources.back
 import dev.kevin.kevboulon.resources.stars
-import dev.kevin.kevboulon.ui.components.GareIcons
+import dev.kevin.kevboulon.ui.components.AtelierIcons
 import dev.kevin.kevboulon.ui.components.MenuScaffold
 import dev.kevin.kevboulon.ui.components.ProgressPill
-import dev.kevin.kevboulon.ui.game.drawPictogram
 import dev.kevin.kevboulon.ui.text.stageName
+import dev.kevin.kevboulon.ui.theme.AtelierColors
+import dev.kevin.kevboulon.ui.theme.AtelierTheme
 import dev.kevin.kevboulon.ui.theme.Dimens
-import dev.kevin.kevboulon.ui.theme.GareColors
-import dev.kevin.kevboulon.ui.theme.GareTheme
 import dev.kevin.kevboulon.ui.theme.Spacing
 import dev.kevin.kevboulon.ui.theme.colors
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.sin
 
 @Composable
 fun AlbumScreen(viewModel: AlbumViewModel = koinViewModel()) {
@@ -63,7 +66,7 @@ fun AlbumScreen(viewModel: AlbumViewModel = koinViewModel()) {
     AlbumScreenContent(state, viewModel::onBack)
 }
 
-/** Le carnet de route : une page par gare, tamponnée quand ses dix niveaux sont gagnés. */
+/** Le carnet d'atelier : une page par atelier, tamponnée quand ses dix niveaux sont gagnés. */
 @Composable
 fun AlbumScreenContent(
     state: AlbumUiState,
@@ -77,11 +80,11 @@ fun AlbumScreenContent(
             Text(
                 pluralStringResource(Res.plurals.stars, state.stars, state.stars) + " · " +
                     pluralStringResource(Res.plurals.album_best_streak, state.bestStreak, state.bestStreak),
-                style = GareTheme.type.bodyStrong,
+                style = AtelierTheme.type.bodyStrong,
             )
             state.stages.forEach { Stage(it) }
             if (state.beyond > 0) {
-                Text(pluralStringResource(Res.plurals.album_beyond, state.beyond, state.beyond), style = GareTheme.type.body)
+                Text(pluralStringResource(Res.plurals.album_beyond, state.beyond, state.beyond), style = AtelierTheme.type.body)
             }
         }
     }
@@ -95,46 +98,57 @@ private fun Stage(card: StageCard) {
         Modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(if (reached) GareColors.Paper else GareColors.SandDeep)
-            .border(Dimens.border, if (card.current) GareColors.Action else GareColors.SandLine, shape)
+            .background(if (reached) AtelierColors.Paper else AtelierColors.SandDeep)
+            .border(Dimens.border, if (card.current) AtelierColors.Action else AtelierColors.SandLine, shape)
             .padding(Spacing.m)
-            .testTag("gare-${card.index}"),
+            .testTag("atelier-${card.index}"),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
         Stamp(card)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-            Text(stringResource(stageName(card.index)), style = GareTheme.type.heading)
+            Text(stringResource(stageName(card.index)), style = AtelierTheme.type.heading)
             if (reached) {
                 ProgressPill(card.won / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth())
                 Text(
                     stringResource(Res.string.album_progress, card.won, Campaign.STAGE) + " · " +
                         pluralStringResource(Res.plurals.stars, card.stars, card.stars),
-                    style = GareTheme.type.label,
+                    style = AtelierTheme.type.label,
                 )
             } else {
-                Text(stringResource(Res.string.album_locked, card.index * Campaign.STAGE + 1), style = GareTheme.type.label)
+                Text(stringResource(Res.string.album_locked, card.index * Campaign.STAGE + 1), style = AtelierTheme.type.label)
             }
         }
     }
 }
 
-/** Le tampon de la gare : à l'encre de sa couleur une fois gagné, en creux sinon. */
+/** Le tampon de l'atelier, une tête de boulon : à l'encre de sa couleur une fois gagné, en creux sinon. */
 @Composable
 private fun Stamp(card: StageCard) {
-    val dest = Dest.entries[card.index % Dest.entries.size]
+    val ink = Pattern.entries[card.index % Pattern.entries.size].colors.dark
     val label = stringResource(if (card.stamped) Res.string.album_stamp_done else Res.string.album_stamp_todo)
     Box(Modifier.size(Dimens.stamp).semantics { contentDescription = label }, contentAlignment = Alignment.Center) {
         if (card.stamped) {
             Canvas(Modifier.size(Dimens.stamp).rotate(STAMP_TILT).clearAndSetSemantics {}) {
                 val r = size.minDimension / 2
                 val c = Offset(size.width / 2, size.height / 2)
-                drawCircle(dest.colors.dark, r * OUTER, c, style = Stroke(r * RING))
-                drawCircle(dest.colors.dark, r * INNER, c, style = Stroke(r * THIN))
-                drawPictogram(dest, c, r, dest.colors.dark)
+                drawCircle(ink, r * OUTER, c, style = Stroke(r * RING))
+                drawCircle(ink, r * INNER, c, style = Stroke(r * THIN))
+                val hex =
+                    Path().apply {
+                        for (k in 0 until HEX_SIDES) {
+                            val a = (k * 60f + 30f) * PI.toFloat() / 180f
+                            val p = Offset(c.x + cos(a) * r * HEX, c.y + sin(a) * r * HEX)
+                            if (k == 0) moveTo(p.x, p.y) else lineTo(p.x, p.y)
+                        }
+                        close()
+                    }
+                drawPath(hex, ink, style = Stroke(r * RING))
+                drawLine(ink, Offset(c.x - r * SLOT, c.y), Offset(c.x + r * SLOT, c.y), r * RING)
+                drawLine(ink, Offset(c.x, c.y - r * SLOT), Offset(c.x, c.y + r * SLOT), r * RING)
             }
         } else {
-            Icon(GareIcons.Lock, contentDescription = null, tint = GareColors.InkFaint, modifier = Modifier.size(Dimens.icon))
+            Icon(AtelierIcons.Lock, contentDescription = null, tint = AtelierColors.InkFaint, modifier = Modifier.size(Dimens.icon))
         }
     }
 }
@@ -144,3 +158,6 @@ private const val OUTER = 0.9f
 private const val INNER = 0.72f
 private const val RING = 0.1f
 private const val THIN = 0.04f
+private const val HEX = 0.46f
+private const val SLOT = 0.22f
+private const val HEX_SIDES = 6

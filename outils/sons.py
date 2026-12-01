@@ -78,37 +78,68 @@ def ecrire(name: str, samples: np.ndarray, peak: float = 0.85, rate: int = RATE)
 PENTA = [72, 74, 76, 79, 81, 84]  # do ré mi sol la do
 
 
-def monte() -> None:
-    """Un voyageur s'assoit : six notes qui montent, une par voyageur du même minibus."""
-    for i, midi in enumerate(PENTA):
-        ecrire(f"monte_{i}", lamelle(midi, 0.32), 0.7)
+def prise() -> None:
+    """Le pic-vert prend un boulon en main : un petit « tic » métallique."""
+    x = t(0.09)
+    tic = np.sin(2 * np.pi * 2300 * x) * np.exp(-x * 80) + 0.4 * np.sin(2 * np.pi * 3700 * x) * np.exp(-x * 140)
+    ecrire("prise", tic + 0.15 * bruit(0.09) * np.exp(-x * 200), 0.5)
 
 
-def sortie() -> None:
-    """Un minibus démarre : petit ronflement de moteur qui monte, et un souffle."""
-    x = t(0.42)
-    f = 70 + 90 * (x / 0.42) ** 0.7
-    phase = 2 * np.pi * np.cumsum(f) / RATE
-    moteur = (np.sign(np.sin(phase)) * 0.35 + np.sin(phase) * 0.65) * np.exp(-x * 3)
-    souffle = passe_bas(bruit(0.42), 0.12) * np.sin(np.pi * x / 0.42) ** 2
-    ecrire("sortie", passe_bas(moteur, 0.25) + 0.8 * souffle, 0.6)
+def cliquet(seconds: float, clicks: int, montee: float) -> np.ndarray:
+    """Clé à cliquet : une série de petits clics métalliques, de plus en plus aigus si [montee] > 0."""
+    mix = np.zeros(int(seconds * RATE))
+    for i in range(clicks):
+        x = t(0.03)
+        f = 1800 + montee * i
+        clic = np.sin(2 * np.pi * f * x) * np.exp(-x * 220) + 0.5 * bruit(0.03) * np.exp(-x * 400)
+        pose(mix, clic, i * seconds / (clicks + 1), 0.8 - 0.04 * i)
+    return mix
 
 
-def depart() -> None:
-    """Un minibus plein s'en va : deux coups de klaxon joyeux, puis le souffle du départ."""
-    mix = np.zeros(int(0.62 * RATE))
-    for at, midi in ((0.0, 76), (0.13, 79)):
-        x = t(0.11)
-        f = hz(midi)
-        ton = (np.sin(2 * np.pi * f * x) + 0.5 * np.sin(2 * np.pi * f * 2 * x) + 0.25 * np.sin(2 * np.pi * f * 3 * x))
-        pose(mix, ton * np.minimum(1, x * 300) * np.minimum(1, (0.11 - x) * 200), at, 0.6)
+def devisse() -> None:
+    """Le boulon se dévisse : le cliquet tourne puis le boulon sort avec un « pop »."""
+    mix = cliquet(0.2, 4, 160)
+    x = t(0.06)
+    pose(mix, np.sin(2 * np.pi * (900 + 1400 * x / 0.06) * x) * np.exp(-x * 50), 0.13, 0.6)
+    ecrire("devisse", mix, 0.6)
+
+
+def visse() -> None:
+    """Le boulon se revisse : cliquet qui descend, puis un « toc » franc dans le bois."""
+    mix = np.zeros(int(0.3 * RATE))
+    pose(mix, cliquet(0.16, 4, -140), 0.0)
+    x = t(0.12)
+    toc = np.sin(2 * np.pi * 240 * x) * np.exp(-x * 40) + 0.4 * np.sin(2 * np.pi * 610 * x) * np.exp(-x * 70)
+    pose(mix, toc, 0.15, 1.0)
+    ecrire("visse", mix, 0.65)
+
+
+def pivote() -> None:
+    """Une planche pivote autour de son boulon : grincement de bois bref, puis un balancement sourd."""
     x = t(0.36)
-    pose(mix, passe_bas(bruit(0.36), 0.2) * np.sin(np.pi * x / 0.36) ** 2 * np.linspace(0.3, 1, len(x)), 0.26, 0.5)
-    ecrire("depart", mix, 0.7)
+    f = 180 + 60 * np.sin(2 * np.pi * 3 * x)
+    phase = 2 * np.pi * np.cumsum(f) / RATE
+    grince = (np.sign(np.sin(phase)) * 0.3 + np.sin(phase * 2.02) * 0.4) * np.sin(np.pi * x / 0.36) ** 2
+    souffle = passe_bas(bruit(0.36), 0.08) * np.exp(-x * 5)
+    ecrire("pivote", passe_bas(grince, 0.3) + 0.6 * souffle, 0.5)
+
+
+def chute() -> None:
+    """Une planche tombe : souffle qui descend et choc de bois, plus clair à chaque planche tombée."""
+    for i, midi in enumerate(PENTA):
+        mix = np.zeros(int(0.5 * RATE))
+        x = t(0.2)
+        pose(mix, passe_bas(bruit(0.2), 0.15) * np.linspace(0.2, 1, len(x)), 0.0, 0.4)
+        x = t(0.28)
+        f = hz(midi - 24)
+        choc = np.sin(2 * np.pi * f * x) * np.exp(-x * 18) + 0.6 * passe_bas(bruit(0.28), 0.4) * np.exp(-x * 45)
+        pose(mix, choc, 0.17, 1.0)
+        pose(mix, lamelle(midi, 0.3), 0.18, 0.5)
+        ecrire(f"chute_{i}", mix, 0.75)
 
 
 def bloque() -> None:
-    """Minibus bloqué : un « bong » sourd et court, sans agressivité."""
+    """Toucher refusé : un « bong » sourd et court, sans agressivité."""
     x = t(0.22)
     f = 150 * np.exp(-x * 9) + 70
     phase = 2 * np.pi * np.cumsum(f) / RATE
@@ -212,6 +243,6 @@ def musique() -> None:
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for build in (monte, sortie, depart, bloque, annuler, indice, interface, victoire, echec, coffre, etoiles, musique):
+    for build in (prise, devisse, visse, pivote, chute, bloque, annuler, indice, interface, victoire, echec, coffre, etoiles, musique):
         build()
     print(f"{len(list(OUT.glob('*.wav')))} sons écrits dans {OUT}")

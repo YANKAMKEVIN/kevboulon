@@ -1,34 +1,34 @@
 package dev.kevin.kevboulon.domain.session
 
-import dev.kevin.kevboulon.domain.model.Blocker
-import dev.kevin.kevboulon.domain.model.Dest
 import dev.kevin.kevboulon.domain.model.GameState
 import dev.kevin.kevboulon.domain.model.Level
+import dev.kevin.kevboulon.domain.model.Move
+import dev.kevin.kevboulon.domain.model.MoveEvent
 import dev.kevin.kevboulon.domain.model.MoveResult
 import dev.kevin.kevboulon.domain.model.Status
 import dev.kevin.kevboulon.domain.rules.Rules
 import dev.kevin.kevboulon.domain.solver.Solver
 import dev.kevin.kevboulon.domain.solver.Verdict
 
-/** Pourquoi l'indice propose ce minibus. */
+/** Pourquoi l'indice propose ce coup. */
 enum class HintReason {
-    /** Le voyageur en tête de file l'attend. */
-    BOARD_NOW,
+    /** C'est le dernier boulon de la planche : elle tombe. */
+    DROP,
 
-    /** Il barre la route du minibus que la file attend. */
-    FREES,
+    /** La planche ne tiendra plus qu'à un boulon : elle pivote et dégage la place. */
+    SWING,
 
-    /** Il prépare la suite sans encombrer le quai. */
-    PREPARE,
+    /** Le coup range le boulon là où il ne gêne pas la suite. */
+    ROOM,
 }
 
 /** Un indice qui s'explique. */
 sealed interface Hint {
     data class Play(
-        val busId: Int,
+        val move: Move,
         val reason: HintReason,
-        /** Destination attendue par la tête de file. */
-        val wanted: Dest,
+        /** Planche concernée (qui tombe ou qui pivote), s'il y en a une. */
+        val plank: Int?,
     ) : Hint
 
     /** La partie n'est plus gagnable : il faut revenir en arrière. */
@@ -40,7 +40,7 @@ sealed interface Hint {
 
 /** Partie en cours, telle qu'on la sauvegarde : les coups joués et l'aide utilisée. */
 data class SavedRun(
-    val moves: List<Int> = emptyList(),
+    val moves: List<Move> = emptyList(),
     val undos: Int = 0,
     val hints: Int = 0,
 )
@@ -54,7 +54,7 @@ class GameSession(
     saved: SavedRun = SavedRun(),
 ) {
     private val history = ArrayList<GameState>()
-    private val played = ArrayList<Int>()
+    private val played = ArrayList<Move>()
 
     var state: GameState = Rules.initial(level)
         private set
@@ -65,22 +65,22 @@ class GameSession(
     var hints: Int = saved.hints
         private set
 
-    val moves: List<Int> get() = played.toList()
+    val moves: List<Move> get() = played.toList()
 
     val canUndo: Boolean get() = history.isNotEmpty() && state.status != Status.WON
 
     init {
         // Une sauvegarde abîmée s'arrête au premier coup impossible : la partie reste jouable.
-        for (id in saved.moves) {
-            if (tap(id) !is MoveResult.Moved) break
+        for (move in saved.moves) {
+            if (play(move) !is MoveResult.Moved) break
         }
     }
 
-    fun tap(busId: Int): MoveResult {
-        val result = Rules.tap(state, busId)
+    fun play(move: Move): MoveResult {
+        val result = Rules.move(state, move)
         if (result is MoveResult.Moved) {
             history += state
-            played += busId
+            played += move
             state = result.state
         }
         return result
@@ -104,24 +104,9 @@ class GameSession(
 
     fun snapshot(): SavedRun = SavedRun(moves, undos, hints)
 
-    /** Vrai si la position actuelle ne peut plus être gagnée (`null` si la recherche n'a pas conclu). */
-    fun isDeadEnd(budget: Int = Solver.DEFAULT_BUDGET): Boolean? =
-        when (Solver.solve(state, budget).verdict) {
-            Verdict.DEAD -> true
-            Verdict.WINNABLE -> false
-            Verdict.UNKNOWN -> null
-        }
-
     /** Compte un indice demandé (il coûte une étoile). */
     fun useHint() {
         hints++
-    }
-
-    /** Demande un indice sur la position actuelle. */
-    fun hint(budget: Int = Solver.DEFAULT_BUDGET): Hint {
-        if (state.status != Status.PLAYING) return Hint.None
-        useHint()
-        return hintFor(state, budget)
     }
 
     /** Étoiles d'une victoire : 3 sans aucune aide, 2 sans indice, 1 sinon. */
@@ -138,6 +123,7 @@ class GameSession(
             state: GameState,
             budget: Int = Solver.DEFAULT_BUDGET,
         ): Hint {
+            if (state.status != Status.PLAYING) return Hint.None
             val solution = Solver.solve(state, budget)
             return when (solution.verdict) {
                 Verdict.DEAD -> Hint.Undo
@@ -146,20 +132,19 @@ class GameSession(
             }
         }
 
-        private fun explain(
+        /** Dit ce que fait le coup : la raison est lue dans ses conséquences. */
+        fun explain(
             state: GameState,
-            busId: Int,
+            move: Move,
         ): Hint {
-            val level = state.level
-            val wanted = level.queue[state.served]
-            val frees = level.buses.any { state.inYard(it.id) && it.dest == wanted && Rules.blocker(state, it.id) == Blocker.ByBus(busId) }
-            val reason =
-                when {
-                    level.buses[busId].dest == wanted -> HintReason.BOARD_NOW
-                    frees -> HintReason.FREES
-                    else -> HintReason.PREPARE
-                }
-            return Hint.Play(busId, reason, wanted)
+            val events = (Rules.move(state, move) as? MoveResult.Moved)?.events.orEmpty()
+            val fell = events.filterIsInstance<MoveEvent.Fell>().firstOrNull()
+            val swung = events.filterIsInstance<MoveEvent.Swung>().firstOrNull()
+            return when {
+                fell != null -> Hint.Play(move, HintReason.DROP, fell.plank)
+                swung != null -> Hint.Play(move, HintReason.SWING, swung.plank)
+                else -> Hint.Play(move, HintReason.ROOM, null)
+            }
         }
     }
 }
