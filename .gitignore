@@ -1,0 +1,13 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+*.iml
+.idea/
+captures/
+iosApp/*.xcodeproj
+iosApp/iosApp/Info.plist
+iosApp/build/
+xcuserdata/
+apk/
+__pycache__/
