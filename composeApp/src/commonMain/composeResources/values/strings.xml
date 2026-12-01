@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_title">Gare\nPagaille</string>
+    <string name="app_title">Planches\net boulons</string>
     <string name="back">Retour</string>
 
     <!-- Accueil -->
     <string name="home_resume">Reprendre le niveau %1$d</string>
-    <string name="home_daily_locked">Départ du jour dès le niveau %1$d</string>
-    <string name="home_daily_done">Départ du jour réussi</string>
+    <string name="home_daily_locked">Atelier du jour dès le niveau %1$d</string>
+    <string name="home_daily_done">Atelier du jour réussi</string>
     <string name="home_daily_pitch">Un casse-tête par jour, le même pour tous</string>
     <plurals name="stars">
         <item quantity="one">%1$d étoile</item>
@@ -21,62 +21,75 @@
         <item quantity="other">%1$d jours de suite</item>
     </plurals>
 
-    <!-- Gares de la route -->
-    <string name="stage_0">Gare du Marché</string>
-    <string name="stage_1">Gare du Fleuve</string>
-    <string name="stage_2">Gare des Collines</string>
-    <string name="stage_3">Gare du Port</string>
-    <string name="stage_4">Gare du Stade</string>
-    <string name="stage_5">Grande Gare</string>
+    <!-- Ateliers de la route -->
+    <string name="stage_0">Atelier de Cotonou</string>
+    <string name="stage_1">Atelier de Lomé</string>
+    <string name="stage_2">Atelier de Douala</string>
+    <string name="stage_3">Atelier d’Abidjan</string>
+    <string name="stage_4">Atelier de Dakar</string>
+    <string name="stage_5">Atelier de Kinshasa</string>
 
-    <!-- Destinations -->
-    <string name="dest_plage">Plage</string>
-    <string name="dest_marche">Marché</string>
-    <string name="dest_montagne">Montagne</string>
-    <string name="dest_village">Village</string>
-    <string name="dest_port">Port</string>
-    <string name="dest_ville">Ville</string>
-    <string name="dest_stade">Stade</string>
+    <!-- Planches : chacune a son motif -->
+    <string name="plank_stripes">rayée</string>
+    <string name="plank_dots">à pois</string>
+    <string name="plank_chevrons">à chevrons</string>
+    <string name="plank_checks">à damier</string>
+    <string name="plank_waves">à vagues</string>
+    <string name="plank_diamonds">à losanges</string>
+    <string name="plank_rings">à anneaux</string>
+    <string name="plank_crosses">à croix</string>
+
+    <!-- Trous du panneau, pour les lecteurs d’écran -->
+    <plurals name="hole_bolt_holds">
+        <item quantity="one">Boulon qui tient %1$d planche</item>
+        <item quantity="other">Boulon qui tient %1$d planches</item>
+    </plurals>
+    <string name="hole_bolt_parked">Boulon rangé</string>
+    <string name="hole_bolt_hidden">Boulon caché sous la planche %1$s</string>
+    <string name="hole_free">Trou libre</string>
+    <string name="hole_covered">Trou couvert par la planche %1$s</string>
+    <string name="hole_held">en main</string>
+    <string name="hole_target">tu peux y visser le boulon</string>
+    <string name="hole_advised">conseillé</string>
 
     <!-- Partie -->
     <string name="game_level">Niveau %1$d</string>
-    <string name="game_daily">Départ du jour</string>
+    <string name="game_daily">Atelier du jour</string>
     <string name="game_hard">Niveau corsé</string>
     <string name="game_beyond">Au-delà de la route</string>
     <string name="game_pause">Pause</string>
-    <string name="game_remaining_short">en file</string>
+    <string name="game_loading">L’atelier se prépare…</string>
+    <string name="game_remaining_short">planches</string>
     <plurals name="game_remaining">
-        <item quantity="one">%1$d voyageur dans la file</item>
-        <item quantity="other">%1$d voyageurs dans la file</item>
+        <item quantity="one">%1$d planche encore accrochée</item>
+        <item quantity="other">%1$d planches encore accrochées</item>
     </plurals>
-    <plurals name="bus_label">
-        <item quantity="one">Minibus %1$s, %2$d place</item>
-        <item quantity="other">Minibus %1$s, %2$d places</item>
-    </plurals>
-    <string name="bus_free">la voie est libre</string>
-    <string name="bus_blocked">bloqué</string>
-    <string name="bus_advised">conseillé</string>
     <string name="tool_undo">Annuler</string>
     <string name="tool_hint">Indice</string>
     <string name="tool_restart">Rejouer</string>
 
     <!-- Bandeau de conseil -->
-    <string name="lesson_tap">Touche le minibus : il file au quai.</string>
-    <string name="lesson_blocked">Un minibus sort droit devant lui. Dégage d’abord sa voie.</string>
-    <string name="lesson_queue">Les voyageurs montent dans l’ordre de la file. Sors le bon minibus.</string>
-    <string name="lesson_undo">Un doute ? Annuler est gratuit et sans limite.</string>
-    <string name="hint_board">La tête de file l’attend : destination %1$s.</string>
-    <string name="hint_frees">Il barre la voie du minibus %1$s.</string>
-    <string name="hint_prepare">Sors-le d’avance : le quai a de la place.</string>
-    <string name="hint_none">Rien à conseiller ici : à toi de choisir.</string>
-    <string name="dead_end">Plus moyen de gagner d’ici. Annule un coup !</string>
-    <string name="blocked_bus">Bloqué : le minibus qui clignote barre sa voie.</string>
-    <string name="blocked_stall">Bloqué : un étal barre sa voie.</string>
-    <string name="quay_last">Plus qu’une place au quai !</string>
+    <string name="lesson_move">Touche le boulon, puis le trou libre : la planche tombe.</string>
+    <string name="lesson_swing">Un seul boulon ? La planche pivote. Aucun ? Elle tombe.</string>
+    <string name="lesson_hidden">Un boulon caché ne bouge pas : libère d’abord le dessus.</string>
+    <string name="lesson_undo">Un faux pas ? Annuler est gratuit et sans limite.</string>
+    <string name="hint_drop">Dernier boulon de la planche %1$s : elle tombe.</string>
+    <string name="hint_swing">La planche %1$s pivote et libère la place.</string>
+    <string name="hint_room">Range ce boulon là : ce trou ne servira plus.</string>
+    <string name="hint_none">Pas d’indice sûr ici : à toi de choisir.</string>
+    <string name="dead_end">Plus moyen de tout faire tomber. Annule un coup !</string>
+    <string name="blocked_hidden">Caché : la planche %1$s est par-dessus.</string>
+    <string name="blocked_covered">Couvert : la planche %1$s est sur ce trou.</string>
+    <string name="blocked_parked">Boulon rangé : il ne tient plus rien.</string>
+    <string name="blocked_empty">Trou vide : prends d’abord un boulon.</string>
+    <string name="held_falls">Dans un trou libre : la planche %1$s tombera.</string>
+    <string name="held_swings">Dans un trou libre : la planche %1$s pivotera.</string>
+    <string name="held_nothing">Visse-le dans un trou libre du panneau.</string>
+    <string name="last_hole">Plus qu’un trou libre !</string>
     <string name="upcoming">Niveau %1$d : %2$s</string>
-    <string name="feature_long_bus">les minibus longs, à six places</string>
-    <string name="feature_stalls">les étals qui barrent la cour</string>
-    <string name="feature_mystery">les voyageurs mystère</string>
+    <string name="feature_middle">les planches en équilibre</string>
+    <string name="feature_long">les planches longues</string>
+    <string name="feature_hidden">les trous cachés</string>
 
     <!-- Pause -->
     <string name="pause_title">Pause</string>
@@ -86,26 +99,36 @@
     <string name="pause_home">Accueil</string>
 
     <!-- Victoire -->
-    <string name="win_title_0">Bon voyage !</string>
-    <string name="win_title_1">Gare dégagée !</string>
-    <string name="win_title_2">En route !</string>
-    <string name="win_title_3">Chef de gare !</string>
-    <string name="win_title_4">Complet !</string>
-    <string name="win_title_5">Ça roule !</string>
-    <string name="win_title_6">Tous à bord !</string>
-    <string name="win_title_7">Départ parfait !</string>
+    <string name="win_title_0">Tout est tombé !</string>
+    <string name="win_title_1">Du beau travail !</string>
+    <string name="win_title_2">Atelier rangé !</string>
+    <string name="win_title_3">Coup de maître !</string>
+    <string name="win_title_4">Bien vissé !</string>
+    <string name="win_title_5">Chapeau, l’artisan !</string>
+    <string name="win_title_6">Net et précis !</string>
+    <string name="win_title_7">Toc, toc, gagné !</string>
     <string name="win_praise_3">Sans aide ni retour en arrière : parfait.</string>
     <string name="win_praise_2">Sans un seul indice : bien joué.</string>
-    <string name="win_praise_1">Tout le monde est parti, avec un coup de pouce.</string>
+    <string name="win_praise_1">Toutes les planches sont tombées, avec un coup de pouce.</string>
+    <plurals name="win_moves_best">
+        <item quantity="one">En %1$d coup : le chemin le plus court !</item>
+        <item quantity="other">En %1$d coups : le chemin le plus court !</item>
+    </plurals>
+    <plurals name="win_moves">
+        <item quantity="one">En %1$d coup.</item>
+        <item quantity="other">En %1$d coups.</item>
+    </plurals>
+    <plurals name="win_par">
+        <item quantity="one">Le plus court en compte %1$d.</item>
+        <item quantity="other">Le plus court en compte %1$d.</item>
+    </plurals>
     <string name="win_chest_open">Coffre ouvert ! Le tampon « %1$s » rejoint ton carnet.</string>
     <string name="win_unlock">Au prochain niveau : %1$s.</string>
     <string name="win_continue">Continuer</string>
 
     <!-- Échec -->
-    <string name="lost_quay_title">Quai plein !</string>
-    <string name="lost_quay_text">Aucun minibus à quai ne va où veut aller la tête de file.</string>
-    <string name="lost_stuck_title">Tout est coincé !</string>
-    <string name="lost_stuck_text">Plus aucun minibus ne peut sortir de la cour.</string>
+    <string name="lost_title">Tout est coincé !</string>
+    <string name="lost_text">Plus aucun boulon ne peut bouger : il ne reste aucun trou libre à nu, ou les boulons qui tiennent encore sont cachés sous une planche.</string>
     <string name="lost_undo">Annuler le dernier coup</string>
     <string name="lost_restart">Recommencer</string>
 
@@ -115,17 +138,17 @@
     <string name="settings_sfx">Bruitages</string>
     <string name="settings_haptics">Vibrations</string>
     <string name="how_title">Comment jouer</string>
-    <string name="how_1">Touche un minibus : s’il a la voie libre devant lui, il va se garer au quai.</string>
-    <string name="how_2">Le voyageur en tête de file monte dans le minibus de sa destination. Un minibus plein s’en va.</string>
-    <string name="how_3">Si le quai est plein et que personne ne peut monter, c’est perdu : garde toujours une place.</string>
+    <string name="how_1">Touche un boulon qui tient une planche, puis un trou libre du panneau : il s’y revisse et y reste rangé. Tu peux aussi le faire glisser.</string>
+    <string name="how_2">Une planche sans boulon tombe. Tenue par un seul, elle pivote et pend, le plus long côté en bas. Fais tout tomber pour gagner.</string>
+    <string name="how_3">Un boulon caché sous une planche ne se dévisse pas, et un trou recouvert ne reçoit rien : garde toujours un trou libre.</string>
     <string name="how_4">Annuler, l’indice et recommencer sont gratuits et sans limite.</string>
     <string name="settings_fair">Ici, pas de pub imposée, pas de vies, pas d’attente, pas de compte. Tout se joue hors connexion.</string>
     <string name="settings_reset">Effacer ma progression</string>
     <string name="settings_reset_confirm">Touche encore pour tout effacer</string>
     <string name="settings_version">Version %1$s</string>
 
-    <!-- Carnet de route -->
-    <string name="album_title">Carnet de route</string>
+    <!-- Carnet d’atelier -->
+    <string name="album_title">Carnet d’atelier</string>
     <string name="album_progress">%1$d / %2$d niveaux</string>
     <string name="album_locked">S’ouvre au niveau %1$d</string>
     <string name="album_stamp_done">Tampon obtenu</string>

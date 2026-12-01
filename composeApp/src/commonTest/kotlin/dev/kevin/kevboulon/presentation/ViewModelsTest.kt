@@ -59,13 +59,13 @@ class ViewModelsTest {
                 feedback = feedback,
                 timing = Timing.INSTANT,
                 clock = clock::now,
-                solver = Dispatchers.Unconfined,
+                worker = Dispatchers.Unconfined,
             )
         return GameViewModel(mode, deps, navigator, feedback, clock)
     }
 
     @Test
-    fun `l'accueil d'un nouveau joueur propose le niveau 1 et ferme le depart du jour`() =
+    fun `l'accueil d'un nouveau joueur propose le niveau 1 et ferme l'atelier du jour`() =
         withMain {
             val vm = home(FakeProgressRepository())
             val s = vm.state.value
@@ -114,7 +114,7 @@ class ViewModelsTest {
         }
 
     @Test
-    fun `une serie interrompue retombe a zero et le depart du jour gagne se ferme`() =
+    fun `une serie interrompue retombe a zero et l'atelier du jour gagne se ferme`() =
         withMain {
             val broken = home(FakeProgressRepository(Progress(level = 9, daily = DailyProgress(lastWin = day - 3, streak = 5))))
             assertEquals(0, broken.state.value.streak)
@@ -148,7 +148,7 @@ class ViewModelsTest {
         }
 
     @Test
-    fun `le carnet tamponne les gares finies et montre la gare en cours`() =
+    fun `le carnet tamponne les ateliers finis et montre l'atelier en cours`() =
         withMain {
             val repo = FakeProgressRepository(Progress(level = 14, stars = List(13) { 3 }, daily = DailyProgress(bestStreak = 6)))
             navigator.open(Route.Album)
@@ -185,8 +185,10 @@ class ViewModelsTest {
             navigator.open(Route.Game(GameMode.Route(1)))
             val vm = game(repo, GameMode.Route(1), sounds)
             assertTrue(vm.now() >= 0)
-            vm.onEvent(GameEvent.BusTapped(0))
-            val won = assertIs<Overlay.Won>(vm.state.value.overlay)
+            assertTrue(vm.scene != null)
+            vm.onEvent(GameEvent.HoleTapped(0))
+            vm.onEvent(GameEvent.HoleTapped(1))
+            val won = assertIs<Overlay.Won>(vm.state.value?.overlay)
             assertEquals(3, won.stars)
             assertEquals(2, repo.progress.value.level)
             vm.starShown(0)
@@ -203,16 +205,17 @@ class ViewModelsTest {
             navigator.open(Route.Game(GameMode.Route(1)))
             val vm = game(repo, GameMode.Route(1))
             vm.onBack()
-            assertEquals(Overlay.Pause, vm.state.value.overlay)
+            assertEquals(Overlay.Pause, vm.state.value?.overlay)
             vm.onBack()
-            assertEquals(Overlay.None, vm.state.value.overlay)
-            vm.onEvent(GameEvent.BusTapped(0))
+            assertEquals(Overlay.None, vm.state.value?.overlay)
+            vm.onEvent(GameEvent.HoleTapped(0))
+            vm.onEvent(GameEvent.HoleTapped(1))
             vm.onBack()
             assertEquals(Route.Home, navigator.current)
         }
 
     @Test
-    fun `accueil depuis la pause et suite du depart du jour ramenent a l'accueil`() =
+    fun `accueil depuis la pause et suite de l'atelier du jour ramenent a l'accueil`() =
         withMain {
             val repo = FakeProgressRepository(Progress(level = 9))
             navigator.open(Route.Game(GameMode.Daily(day)))

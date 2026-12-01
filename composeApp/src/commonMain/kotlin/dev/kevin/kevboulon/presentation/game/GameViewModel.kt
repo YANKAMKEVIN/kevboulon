@@ -25,9 +25,10 @@ class GameViewModel(
 ) : ViewModel() {
     private val controller = GameController(mode, deps, viewModelScope)
 
-    val state: StateFlow<GameUiState> = controller.state
+    /** `null` tant que le niveau se prépare (hors du fil principal). */
+    val state: StateFlow<GameUiState?> = controller.state
 
-    val scene: BoardScene get() = controller.scene
+    val scene: BoardScene? get() = controller.scene
 
     fun now(): Long = clock.now()
 
@@ -41,7 +42,7 @@ class GameViewModel(
 
     /** Retour système : ouvre la pause, ou la referme. */
     fun onBack() {
-        when (state.value.overlay) {
+        when (state.value?.overlay) {
             Overlay.None -> controller.onEvent(GameEvent.PauseClicked)
             Overlay.Pause -> controller.onEvent(GameEvent.ResumeClicked)
             else -> navigator.home()
@@ -54,7 +55,7 @@ class GameViewModel(
 
     private fun next() {
         val mode = controller.mode
-        if (mode is GameMode.Route && state.value.overlay is Overlay.Won) {
+        if (mode is GameMode.Route && state.value?.overlay is Overlay.Won) {
             navigator.replace(Route.Game(GameMode.Route(mode.number + 1)))
         } else {
             navigator.home()

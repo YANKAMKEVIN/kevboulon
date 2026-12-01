@@ -30,6 +30,8 @@ sealed interface Overlay {
         val title: Int,
         /** Coups joués : la phrase de victoire nomme la performance. */
         val moves: Int,
+        /** Coups de la plus courte victoire (0 si inconnue), pour dire si le chemin était parfait. */
+        val par: Int,
         /** Niveaux restants avant le prochain coffre (route seulement). */
         val toChest: Int,
         /** Atelier dont le coffre vient de s'ouvrir, ou -1. */

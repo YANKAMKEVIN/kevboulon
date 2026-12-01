@@ -6,10 +6,10 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
-import dev.kevin.kevboulon.ui.theme.GareColors
+import dev.kevin.kevboulon.ui.theme.AtelierColors
 
 /** Icônes du jeu, en traits arrondis (dessinées en code : aucune dépendance d'icônes). */
-object GareIcons {
+object AtelierIcons {
     val Back: ImageVector by lazy { stroke("retour", "M15 18l-6-6 6-6") }
     val Pause: ImageVector by lazy { stroke("pause", "M9 6v12", "M15 6v12") }
     val Undo: ImageVector by lazy { stroke("annuler", "M9 14L4 9l5-5", "M4 9h10a6 6 0 010 12h-3") }
@@ -58,7 +58,7 @@ object GareIcons {
         paths.forEach {
             b.addPath(
                 pathData = addPathNodes(it),
-                stroke = SolidColor(GareColors.Ink),
+                stroke = SolidColor(AtelierColors.Ink),
                 strokeLineWidth = 2.4f,
                 strokeLineCap = StrokeCap.Round,
                 strokeLineJoin = StrokeJoin.Round,
@@ -73,6 +73,6 @@ object GareIcons {
     ): ImageVector =
         ImageVector
             .Builder(name, 24.dp, 24.dp, 24f, 24f)
-            .addPath(pathData = addPathNodes(path), fill = SolidColor(GareColors.White))
+            .addPath(pathData = addPathNodes(path), fill = SolidColor(AtelierColors.White))
             .build()
 }

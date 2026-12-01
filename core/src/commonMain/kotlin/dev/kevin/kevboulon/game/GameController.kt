@@ -45,6 +45,9 @@ class GameController(
     /** Premier coup de la solution, montré pendant le tutoriel. */
     private var guide: Move? = null
 
+    /** Coups de la plus courte victoire depuis le départ (0 si la recherche n'a pas abouti). */
+    private var par = 0
+
     val state: StateFlow<GameUiState?> = mutable.asStateFlow()
 
     var scene: BoardScene? = null
@@ -52,7 +55,12 @@ class GameController(
 
     init {
         scope.launch {
-            val level = withContext(deps.worker) { levelFor(mode) }
+            val (level, shortest) =
+                withContext(deps.worker) {
+                    val level = levelFor(mode)
+                    level to Solver.solve(Rules.initial(level), ANALYSIS_BUDGET).moves.size
+                }
+            par = shortest
             start(level)
         }
     }
@@ -208,6 +216,7 @@ class GameController(
                         stars = stars,
                         title = (mode.number * TITLE_STEP + stars) % VICTORY_TITLES,
                         moves = moves,
+                        par = par,
                         toChest = if (onRoute) Campaign.toNextChest(mode.number) % Campaign.STAGE else 0,
                         chest = if (onRoute && mode.number % Campaign.STAGE == 0) mode.number / Campaign.STAGE - 1 else -1,
                         unlocks = Campaign.unlockedAt(mode.number + 1),
@@ -220,7 +229,7 @@ class GameController(
                         deps
                             .observeProgress()
                             .value.daily.streak
-                    Overlay.Won(stars, ((mode.day % VICTORY_TITLES).toInt() + stars) % VICTORY_TITLES, moves, 0, -1, null, streak)
+                    Overlay.Won(stars, ((mode.day % VICTORY_TITLES).toInt() + stars) % VICTORY_TITLES, moves, par, 0, -1, null, streak)
                 }
             }
         present(overlay) { deps.feedback.win() }

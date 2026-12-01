@@ -24,29 +24,36 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import dev.kevin.kevboulon.domain.campaign.Lesson
-import dev.kevin.kevboulon.domain.model.Blocker
+import dev.kevin.kevboulon.domain.model.Refusal
+import dev.kevin.kevboulon.domain.rules.Rules
 import dev.kevin.kevboulon.domain.session.Hint
 import dev.kevin.kevboulon.domain.session.HintReason
 import dev.kevin.kevboulon.game.GameUiState
 import dev.kevin.kevboulon.resources.Res
-import dev.kevin.kevboulon.resources.blocked_bus
-import dev.kevin.kevboulon.resources.blocked_stall
+import dev.kevin.kevboulon.resources.blocked_covered
+import dev.kevin.kevboulon.resources.blocked_empty
+import dev.kevin.kevboulon.resources.blocked_hidden
+import dev.kevin.kevboulon.resources.blocked_parked
 import dev.kevin.kevboulon.resources.dead_end
-import dev.kevin.kevboulon.resources.hint_board
-import dev.kevin.kevboulon.resources.hint_frees
+import dev.kevin.kevboulon.resources.held_falls
+import dev.kevin.kevboulon.resources.held_nothing
+import dev.kevin.kevboulon.resources.held_swings
+import dev.kevin.kevboulon.resources.hint_drop
 import dev.kevin.kevboulon.resources.hint_none
-import dev.kevin.kevboulon.resources.hint_prepare
-import dev.kevin.kevboulon.resources.lesson_blocked
-import dev.kevin.kevboulon.resources.lesson_queue
-import dev.kevin.kevboulon.resources.lesson_tap
+import dev.kevin.kevboulon.resources.hint_room
+import dev.kevin.kevboulon.resources.hint_swing
+import dev.kevin.kevboulon.resources.last_hole
+import dev.kevin.kevboulon.resources.lesson_hidden
+import dev.kevin.kevboulon.resources.lesson_move
+import dev.kevin.kevboulon.resources.lesson_swing
 import dev.kevin.kevboulon.resources.lesson_undo
-import dev.kevin.kevboulon.resources.quay_last
 import dev.kevin.kevboulon.resources.upcoming
-import dev.kevin.kevboulon.ui.components.GareIcons
+import dev.kevin.kevboulon.ui.components.AtelierIcons
 import dev.kevin.kevboulon.ui.text.label
+import dev.kevin.kevboulon.ui.text.plankName
+import dev.kevin.kevboulon.ui.theme.AtelierColors
+import dev.kevin.kevboulon.ui.theme.AtelierTheme
 import dev.kevin.kevboulon.ui.theme.Dimens
-import dev.kevin.kevboulon.ui.theme.GareColors
-import dev.kevin.kevboulon.ui.theme.GareTheme
 import dev.kevin.kevboulon.ui.theme.Spacing
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -55,9 +62,9 @@ private enum class Tone(
     val background: Color,
     val border: Color,
 ) {
-    INFO(GareColors.Paper, GareColors.SandLine),
-    ADVICE(GareColors.Paper, GareColors.Sun),
-    WARNING(GareColors.Paper, GareColors.Danger),
+    INFO(AtelierColors.Paper, AtelierColors.SandLine),
+    ADVICE(AtelierColors.Paper, AtelierColors.Sun),
+    WARNING(AtelierColors.Paper, AtelierColors.Danger),
 }
 
 private class Message(
@@ -93,9 +100,9 @@ fun MessageStrip(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (message.icon != null) {
-                    Icon(message.icon, contentDescription = null, tint = GareColors.Ink, modifier = Modifier.size(Dimens.star))
+                    Icon(message.icon, contentDescription = null, tint = AtelierColors.Ink, modifier = Modifier.size(Dimens.star))
                 }
-                Text(message.text, style = GareTheme.type.bodyStrong, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(message.text, style = AtelierTheme.type.bodyStrong, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
     }
@@ -107,38 +114,66 @@ private fun messageFor(state: GameUiState): Message? {
     val hint = state.hint
     val lesson = state.lesson
     val upcoming = state.upcoming
+    val preview = state.preview
+    val level = state.game.level
     return when {
-        blocked != null ->
+        blocked != null -> Message(blockedText(state, blocked.reason, blocked.plank), Tone.WARNING, AtelierIcons.Lock)
+        hint is Hint.Play -> Message(hintText(state, hint), Tone.ADVICE, AtelierIcons.Hint)
+        hint == Hint.Undo || state.deadEnd -> Message(stringResource(Res.string.dead_end), Tone.WARNING, AtelierIcons.Undo)
+        hint == Hint.None -> Message(stringResource(Res.string.hint_none), Tone.ADVICE, AtelierIcons.Hint)
+        state.selected != null && preview != null ->
             Message(
-                stringResource(if (blocked.by is Blocker.ByBus) Res.string.blocked_bus else Res.string.blocked_stall),
-                Tone.WARNING,
-                GareIcons.Lock,
+                when {
+                    preview.falls.isNotEmpty() -> stringResource(Res.string.held_falls, plankName(level, preview.falls.first()))
+                    preview.swings.isNotEmpty() -> stringResource(Res.string.held_swings, plankName(level, preview.swings.keys.first()))
+                    else -> stringResource(Res.string.held_nothing)
+                },
+                Tone.ADVICE,
+                null,
             )
-        hint is Hint.Play -> Message(hintText(hint), Tone.ADVICE, GareIcons.Hint)
-        hint == Hint.Undo || state.deadEnd -> Message(stringResource(Res.string.dead_end), Tone.WARNING, GareIcons.Undo)
-        hint == Hint.None -> Message(stringResource(Res.string.hint_none), Tone.ADVICE, GareIcons.Hint)
         lesson != null -> Message(stringResource(lesson.text), Tone.ADVICE, null)
-        state.game.freeSlots == 1 -> Message(stringResource(Res.string.quay_last), Tone.WARNING, null)
+        Rules.freeHoles(state.game).countOneBits() == 1 -> Message(stringResource(Res.string.last_hole), Tone.WARNING, null)
         upcoming != null ->
-            Message(stringResource(Res.string.upcoming, upcoming.level, stringResource(upcoming.label)), Tone.INFO, GareIcons.Lock)
+            Message(stringResource(Res.string.upcoming, upcoming.level, stringResource(upcoming.label)), Tone.INFO, AtelierIcons.Lock)
         else -> null
     }
 }
 
-/** L'indice dit pourquoi ce minibus : c'est ce qui apprend à jouer. */
+/** Pourquoi le toucher est refusé, en nommant la planche qui gêne. */
 @Composable
-private fun hintText(hint: Hint.Play): String =
-    when (hint.reason) {
-        HintReason.BOARD_NOW -> stringResource(Res.string.hint_board, stringResource(hint.wanted.label))
-        HintReason.FREES -> stringResource(Res.string.hint_frees, stringResource(hint.wanted.label))
-        HintReason.PREPARE -> stringResource(Res.string.hint_prepare)
+private fun blockedText(
+    state: GameUiState,
+    reason: Refusal,
+    plank: Int?,
+): String {
+    val name = plankName(state.game.level, plank)
+    return when (reason) {
+        Refusal.HIDDEN -> stringResource(Res.string.blocked_hidden, name)
+        Refusal.COVERED -> stringResource(Res.string.blocked_covered, name)
+        Refusal.PARKED -> stringResource(Res.string.blocked_parked)
+        Refusal.EMPTY -> stringResource(Res.string.blocked_empty)
     }
+}
+
+/** L'indice dit pourquoi ce coup : c'est ce qui apprend à jouer. */
+@Composable
+private fun hintText(
+    state: GameUiState,
+    hint: Hint.Play,
+): String {
+    val name = plankName(state.game.level, hint.plank)
+    return when (hint.reason) {
+        HintReason.DROP -> stringResource(Res.string.hint_drop, name)
+        HintReason.SWING -> stringResource(Res.string.hint_swing, name)
+        HintReason.ROOM -> stringResource(Res.string.hint_room)
+    }
+}
 
 private val Lesson.text: StringResource
     get() =
         when (this) {
-            Lesson.TAP -> Res.string.lesson_tap
-            Lesson.BLOCKED -> Res.string.lesson_blocked
-            Lesson.QUEUE -> Res.string.lesson_queue
+            Lesson.MOVE -> Res.string.lesson_move
+            Lesson.SWING -> Res.string.lesson_swing
+            Lesson.HIDDEN -> Res.string.lesson_hidden
             Lesson.UNDO -> Res.string.lesson_undo
         }

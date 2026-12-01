@@ -22,8 +22,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
+import dev.kevin.kevboulon.ui.theme.AtelierColors
 import dev.kevin.kevboulon.ui.theme.Dimens
-import dev.kevin.kevboulon.ui.theme.GareColors
 
 /** Bouton rond à icône (pause, réglages, carnet), cible de 48 dp au moins. */
 @Composable
@@ -34,8 +34,8 @@ fun RoundIconButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     size: Dp = Dimens.iconButton,
-    background: Color = GareColors.Paper,
-    tint: Color = GareColors.Ink,
+    background: Color = AtelierColors.Paper,
+    tint: Color = AtelierColors.Ink,
 ) {
     val feedback = LocalUiFeedback.current
     val interaction = remember { MutableInteractionSource() }
@@ -51,7 +51,7 @@ fun RoundIconButton(
                 }.alpha(if (enabled) 1f else DISABLED_ALPHA)
                 .clip(CircleShape)
                 .background(background)
-                .border(Dimens.border, GareColors.SandLine, CircleShape)
+                .border(Dimens.border, AtelierColors.SandLine, CircleShape)
                 .clickable(interactionSource = interaction, indication = null, enabled = enabled, role = Role.Button) {
                     feedback()
                     onClick()

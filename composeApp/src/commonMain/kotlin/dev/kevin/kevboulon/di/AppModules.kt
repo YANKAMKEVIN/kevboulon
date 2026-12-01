@@ -81,7 +81,7 @@ val presentationModule: Module =
                 feedback = get<GameFeedback>(),
                 timing = if (get<AppConfig>().fast) Timing.INSTANT else Timing(),
                 clock = clock::now,
-                solver = Dispatchers.Default,
+                worker = Dispatchers.Default,
             )
         }
         viewModel { HomeViewModel(get(), get(), get(), get()) }

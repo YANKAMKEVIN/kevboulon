@@ -2,6 +2,7 @@ package dev.kevin.kevboulon.ui.game
 
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -10,252 +11,354 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.translate
-import dev.kevin.kevboulon.domain.model.Bus
-import dev.kevin.kevboulon.domain.model.Dest
+import dev.kevin.kevboulon.domain.model.Cell
 import dev.kevin.kevboulon.domain.model.Level
+import dev.kevin.kevboulon.domain.model.Pattern
+import dev.kevin.kevboulon.domain.model.Plank
 import dev.kevin.kevboulon.scene.BoardGeometry
-import dev.kevin.kevboulon.scene.Placement
-import dev.kevin.kevboulon.ui.theme.DestColors
-import dev.kevin.kevboulon.ui.theme.GareColors
+import dev.kevin.kevboulon.scene.BoltPlacement
+import dev.kevin.kevboulon.scene.PlankPlacement
+import dev.kevin.kevboulon.ui.theme.AtelierColors
 import dev.kevin.kevboulon.ui.theme.colors
-import dev.kevin.kevboulon.ui.theme.glyph
+import dev.kevin.kevboulon.ui.theme.ink
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
-/** Le décor fixe : le quai et ses places, le couloir de la file, la cour et ses étals. */
-fun DrawScope.drawStation(
+/** Le décor fixe : le panneau perforé de contreplaqué, ses petits trous d'établi et les trous filetés du niveau. */
+fun DrawScope.drawPanel(
     g: BoardGeometry,
     level: Level,
 ) {
-    // Quai : une dalle claire et une place par minibus.
-    drawRect(GareColors.Quay, Offset.Zero, Size(g.width, g.quayHeight))
-    drawLine(GareColors.QuayLine, Offset(0f, g.quayHeight), Offset(g.width, g.quayHeight), g.quayCell * 0.08f)
-    val bayWidth = g.quayCell * 1.14f
-    for (slot in 0 until level.slots) {
-        drawRoundRect(
-            GareColors.White.copy(alpha = 0.55f),
-            Offset(g.slotX(slot) - bayWidth / 2, g.quayCell * 0.04f),
-            Size(bayWidth, g.quayHeight - g.quayCell * 0.16f),
-            CornerRadius(g.quayCell * 0.2f),
-        )
+    val c = g.cell
+    val pad = c * 0.14f
+    val outer = Size(g.boardWidth + 2 * pad, g.boardHeight + 2 * pad)
+    val corner = CornerRadius(c * 0.3f)
+    drawRoundRect(AtelierColors.Shadow, Offset(g.boardLeft - pad, g.boardTop - pad + c * 0.1f), outer, corner)
+    drawRoundRect(AtelierColors.PanelEdge, Offset(g.boardLeft - pad, g.boardTop - pad), outer, corner)
+    drawRoundRect(
+        AtelierColors.Panel,
+        Offset(g.boardLeft - pad * 0.55f, g.boardTop - pad * 0.55f),
+        Size(g.boardWidth + 1.1f * pad, g.boardHeight + 1.1f * pad),
+        CornerRadius(c * 0.24f),
+    )
+    // Veinage du bois, très discret.
+    for (i in 1 until level.height * 2) {
+        val y = g.boardTop + i * c / 2 + sin(i * 1.7f) * c * 0.06f
+        drawLine(AtelierColors.PanelDot.copy(alpha = 0.35f), Offset(g.boardLeft, y), Offset(g.boardLeft + g.boardWidth, y), c * 0.02f)
     }
-    // Couloir de la file.
-    drawRoundRect(
-        GareColors.Paper.copy(alpha = 0.7f),
-        Offset(g.width * 0.02f, g.quayHeight + g.token * 0.1f),
-        Size(g.width * 0.96f, g.queueHeight - g.token * 0.16f),
-        CornerRadius(g.token * 0.5f),
-    )
-    // Cour.
-    val pad = g.cell * 0.1f
-    drawRoundRect(
-        GareColors.SandLine,
-        Offset(g.yardLeft - pad, g.yardTop - pad),
-        Size(g.yardWidth + 2 * pad, g.yardHeight + 2 * pad),
-        CornerRadius(g.cell * 0.3f),
-    )
-    drawRoundRect(
-        GareColors.SandDeep,
-        Offset(g.yardLeft - pad / 2, g.yardTop - pad / 2),
-        Size(g.yardWidth + pad, g.yardHeight + pad),
-        CornerRadius(g.cell * 0.26f),
-    )
-    for (x in 1 until level.width) {
-        for (y in 1 until level.height) {
-            drawCircle(GareColors.SandLine, g.cell * 0.035f, Offset(g.yardLeft + x * g.cell, g.yardTop + y * g.cell))
+    // Petits trous de l'établi là où l'on ne peut pas visser.
+    for (x in 0 until level.width) {
+        for (y in 0 until level.height) {
+            val cell = Cell(x, y)
+            if (level.holeAt(cell) == null) drawCircle(AtelierColors.PanelDot, c * 0.06f, g.center(cell))
         }
     }
-    level.blocks.forEach { drawStall(Offset(g.yardLeft + (it.x + 0.5f) * g.cell, g.yardTop + (it.y + 0.5f) * g.cell), g.cell) }
+    level.holes.indices.forEach { drawHole(g.hole(it).let { p -> Offset(p.x, p.y) }, c) }
 }
 
-/** Les places libres du quai : en pointillé, rouges quand il n'en reste qu'une (jauge de danger). */
-fun DrawScope.drawFreeBays(
-    g: BoardGeometry,
-    free: List<Int>,
-) {
-    val bayWidth = g.quayCell * 1.14f
-    val color = if (free.size <= 1) GareColors.Danger else GareColors.QuayLine
-    val dash = PathEffect.dashPathEffect(floatArrayOf(g.quayCell * 0.22f, g.quayCell * 0.16f))
-    free.forEach { slot ->
-        drawRoundRect(
-            color,
-            Offset(g.slotX(slot) - bayWidth / 2, g.quayCell * 0.04f),
-            Size(bayWidth, g.quayHeight - g.quayCell * 0.16f),
-            CornerRadius(g.quayCell * 0.2f),
-            style = Stroke(g.quayCell * 0.06f, pathEffect = dash),
-        )
-    }
-}
-
-/** Étal de marché : un auvent rayé rouge et blanc vu de dessus. */
-private fun DrawScope.drawStall(
+/** Un trou fileté du panneau, cerclé de laiton. */
+private fun DrawScope.drawHole(
     center: Offset,
-    cell: Float,
+    c: Float,
 ) {
-    val s = cell * 0.78f
-    val topLeft = Offset(center.x - s / 2, center.y - s / 2)
-    drawRoundRect(GareColors.Shadow, topLeft + Offset(cell * 0.03f, cell * 0.06f), Size(s, s), CornerRadius(cell * 0.12f))
-    drawRoundRect(GareColors.Paper, topLeft, Size(s, s), CornerRadius(cell * 0.12f))
-    val stripe = s / STALL_STRIPES
-    for (i in 0 until STALL_STRIPES step 2) {
-        drawRect(GareColors.Danger, Offset(topLeft.x + i * stripe, topLeft.y + s * 0.08f), Size(stripe, s * 0.84f))
-    }
-    drawRoundRect(GareColors.Ink, topLeft, Size(s, s), CornerRadius(cell * 0.12f), style = Stroke(cell * 0.05f))
+    drawCircle(AtelierColors.Brass, c * 0.21f, center)
+    drawCircle(AtelierColors.Hole, c * 0.15f, center)
 }
 
 /**
- * Un minibus vu de dessus, posé selon [p] : carrosserie de la couleur de sa destination, pare-brise
- * et chevron à l'avant, pastille du pictogramme, puis ses sièges ([boarded] sont occupés).
- * [glow] (0..1) l'entoure d'un halo doré (indice), [flash] (0..1) d'un halo rouge (il barre la route).
+ * Les trous libres (vides et à nu) : un anneau en pointillé. Quand il n'en reste qu'un, il devient rouge
+ * et plus épais : la jauge du danger.
  */
-fun DrawScope.drawBus(
-    bus: Bus,
-    p: Placement,
-    boarded: Int,
-    glow: Float = 0f,
-    flash: Float = 0f,
+fun DrawScope.drawFreeHoles(
+    g: BoardGeometry,
+    free: List<Int>,
 ) {
-    if (p.alpha <= 0f) return
-    val c = p.cell
-    val w = c * 0.8f
-    val l = bus.len * c - c * 0.12f
-    val colors = bus.dest.colors
-    val corner = CornerRadius(c * 0.22f)
-    translate(p.x, p.y) {
-        rotate(p.angle, Offset.Zero) {
-            val topLeft = Offset(-w / 2, -l / 2)
-            if (glow > 0f) halo(topLeft, w, l, c, GareColors.Sun, glow)
-            if (flash > 0f) halo(topLeft, w, l, c, GareColors.Danger, flash)
-            drawRoundRect(
-                GareColors.Shadow.copy(alpha = GareColors.Shadow.alpha * p.alpha),
-                topLeft + Offset(0f, c * 0.07f),
-                Size(w, l),
-                corner,
-            )
-            drawRoundRect(colors.dark.copy(alpha = p.alpha), topLeft, Size(w, l), corner)
-            val rim = c * 0.055f
-            drawRoundRect(
-                colors.main.copy(alpha = p.alpha),
-                topLeft + Offset(rim, rim),
-                Size(w - 2 * rim, l - 2 * rim),
-                CornerRadius(c * 0.17f),
-            )
-            // Reflet sur le flanc gauche : donne le volume « bonbon ».
-            drawRoundRect(
-                GareColors.White.copy(alpha = 0.22f * p.alpha),
-                topLeft + Offset(rim * 1.6f, c * 0.3f),
-                Size(c * 0.07f, l - c * 0.6f),
-                CornerRadius(c * 0.04f),
-            )
-            drawCab(c, w, l, p.alpha)
-            drawSeats(bus, c, boarded, colors, p.alpha)
-        }
-        // Pastille du pictogramme, près du nez, toujours à l'endroit.
-        val nose = bus.len * c / 2 - c * 0.56f
-        val rad = p.angle * PI.toFloat() / HALF_TURN
-        val badge = Offset(sin(rad) * nose, -cos(rad) * nose)
-        drawCircle(GareColors.White.copy(alpha = p.alpha), c * 0.23f, badge)
-        drawPictogram(bus.dest, badge, c * 0.27f, colors.dark.copy(alpha = p.alpha))
+    val last = free.size <= 1
+    val color = if (last) AtelierColors.Danger else AtelierColors.InkSoft
+    val dash = PathEffect.dashPathEffect(floatArrayOf(g.cell * 0.09f, g.cell * 0.07f))
+    free.forEach { hole ->
+        val p = g.hole(hole)
+        drawCircle(
+            color,
+            g.cell * 0.3f,
+            Offset(p.x, p.y),
+            style = Stroke(g.cell * if (last) 0.06f else 0.035f, pathEffect = dash),
+        )
     }
 }
 
-/** Pare-brise, chevron du sens de marche, lunette arrière et phares, dans le repère du minibus. */
-private fun DrawScope.drawCab(
+/** Anneau de mise en valeur autour d'un trou (cible possible, indice, tutoriel). */
+fun DrawScope.drawRing(
+    center: Offset,
     c: Float,
-    w: Float,
-    l: Float,
-    alpha: Float,
+    color: Color,
+    strength: Float,
+    grow: Float = 0f,
 ) {
-    // Pare-brise et chevron (sens de marche), lunette arrière.
-    drawRoundRect(
-        GareColors.Glass.copy(alpha = alpha),
-        Offset(-w / 2 + c * 0.13f, -l / 2 + c * 0.09f),
-        Size(w - c * 0.26f, c * 0.2f),
-        CornerRadius(c * 0.07f),
-    )
-    val chevron =
-        Path().apply {
-            moveTo(-c * 0.13f, -l / 2 + c * 0.24f)
-            lineTo(0f, -l / 2 + c * 0.13f)
-            lineTo(c * 0.13f, -l / 2 + c * 0.24f)
-        }
-    drawPath(
-        chevron,
-        GareColors.White.copy(alpha = alpha),
-        style = Stroke(c * 0.06f, cap = StrokeCap.Round, join = StrokeJoin.Round),
-    )
-    drawRoundRect(
-        GareColors.Glass.copy(alpha = 0.8f * alpha),
-        Offset(-w / 2 + c * 0.18f, l / 2 - c * 0.17f),
-        Size(w - c * 0.36f, c * 0.08f),
-        CornerRadius(c * 0.04f),
-    )
-    // Phares.
-    drawCircle(GareColors.Sun.copy(alpha = alpha), c * 0.055f, Offset(-w / 2 + c * 0.12f, -l / 2 + c * 0.05f))
-    drawCircle(GareColors.Sun.copy(alpha = alpha), c * 0.055f, Offset(w / 2 - c * 0.12f, -l / 2 + c * 0.05f))
+    drawCircle(color.copy(alpha = 0.25f * strength), c * (0.42f + grow), center)
+    drawCircle(color.copy(alpha = strength), c * (0.36f + grow), center, style = Stroke(c * 0.07f))
 }
 
-/** Les sièges, de l'arrière vers l'avant : pleins pour les voyageurs montés, creux sinon. */
-private fun DrawScope.drawSeats(
-    bus: Bus,
-    c: Float,
-    boarded: Int,
-    colors: DestColors,
-    alpha: Float,
+/**
+ * Une planche peinte posée selon [p] : chant sombre, couleur, motif, et ses trous. [glow] (0..1) l'entoure
+ * d'un halo doré (indice), [flash] (0..1) d'un halo rouge (elle gêne), [ghost] la dessine en aperçu.
+ */
+fun DrawScope.drawPlank(
+    plank: Plank,
+    p: PlankPlacement,
+    glow: Float = 0f,
+    flash: Float = 0f,
+    ghost: Boolean = false,
 ) {
-    // Sièges, de l'arrière vers l'avant.
-    for (seat in 0 until bus.seats) {
-        val s = BoardGeometry.seatLocal(bus.len, seat, c)
-        val at = Offset(s.x, s.y)
-        if (seat < boarded) {
-            drawCircle(colors.dark.copy(alpha = alpha), c * 0.17f, at)
-            drawCircle(GareColors.Paper.copy(alpha = alpha), c * 0.125f, at)
-        } else {
-            drawCircle(colors.dark.copy(alpha = 0.45f * alpha), c * 0.15f, at)
+    if (p.alpha <= 0f) return
+    val c = p.cell
+    val w = c * PLANK_WIDTH
+    val left = -p.anchor * c - c * PLANK_OVERHANG
+    val len = plank.length * c + 2 * c * PLANK_OVERHANG
+    val topLeft = Offset(left, -w / 2)
+    val colors = plank.pattern.colors
+    val a = if (ghost) GHOST_ALPHA else p.alpha
+    translate(p.x, p.y) {
+        rotate(p.angle, Offset.Zero) {
+            if (glow > 0f) halo(topLeft, len, w, AtelierColors.Sun, glow)
+            if (flash > 0f) halo(topLeft, len, w, AtelierColors.Danger, flash)
+            if (ghost) {
+                drawRoundRect(
+                    AtelierColors.Ink,
+                    topLeft,
+                    Size(len, w),
+                    CornerRadius(w / 2),
+                    style = Stroke(c * 0.05f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(c * 0.16f, c * 0.1f))),
+                )
+            } else {
+                drawRoundRect(
+                    AtelierColors.Shadow.copy(alpha = AtelierColors.Shadow.alpha * a),
+                    topLeft + Offset(0f, c * 0.07f),
+                    Size(len, w),
+                    CornerRadius(w / 2),
+                )
+            }
+            drawRoundRect(colors.dark.copy(alpha = a), topLeft, Size(len, w), CornerRadius(w / 2))
+            val rim = c * 0.05f
+            val inner = RoundRect(left + rim, -w / 2 + rim, left + len - rim, w / 2 - rim, CornerRadius(w / 2 - rim))
+            drawRoundRect(
+                colors.main.copy(alpha = a),
+                Offset(inner.left, inner.top),
+                Size(inner.width, inner.height),
+                CornerRadius(w / 2 - rim),
+            )
+            clipPath(Path().apply { addRoundRect(inner) }) {
+                drawPattern(plank.pattern, inner.left, inner.right, inner.height / 2, c, plank.pattern.ink.copy(alpha = PATTERN_ALPHA * a))
+            }
+            // Reflet le long du chant : donne l'épaisseur de la planche.
+            drawLine(
+                AtelierColors.White.copy(alpha = 0.25f * a),
+                Offset(left + w / 2, -w / 2 + rim * 1.8f),
+                Offset(left + len - w / 2, -w / 2 + rim * 1.8f),
+                c * 0.035f,
+                StrokeCap.Round,
+            )
+            plank.holes.forEach { rank ->
+                val at = Offset((rank - p.anchor) * c, 0f)
+                drawCircle(colors.dark.copy(alpha = a), c * 0.19f, at)
+                drawCircle(AtelierColors.Hole.copy(alpha = a), c * 0.14f, at)
+            }
+        }
+    }
+}
+
+/** Le motif peint de chaque planche, le long de la planche (repère local : x de [from] à [to], y de -[half] à [half]). */
+@Suppress("LongParameterList", "CyclomaticComplexMethod", "LongMethod")
+private fun DrawScope.drawPattern(
+    pattern: Pattern,
+    from: Float,
+    to: Float,
+    half: Float,
+    c: Float,
+    color: Color,
+) {
+    val line = Stroke(c * 0.055f, cap = StrokeCap.Round, join = StrokeJoin.Round)
+    when (pattern) {
+        Pattern.STRIPES -> {
+            var x = from
+            while (x < to + half * 2) {
+                drawLine(color, Offset(x, half), Offset(x + half * 1.4f, -half), c * 0.07f)
+                x += c * 0.3f
+            }
+        }
+        Pattern.DOTS -> {
+            var x = from + c * 0.14f
+            var row = 0
+            while (x < to) {
+                drawCircle(color, c * 0.055f, Offset(x, if (row % 2 == 0) -half * 0.45f else half * 0.45f))
+                x += c * 0.16f
+                row++
+            }
+        }
+        Pattern.CHEVRONS -> {
+            val path = Path()
+            var x = from
+            var up = true
+            path.moveTo(x, half * 0.45f)
+            while (x < to) {
+                x += c * 0.18f
+                path.lineTo(x, if (up) -half * 0.45f else half * 0.45f)
+                up = !up
+            }
+            drawPath(path, color, style = line)
+        }
+        Pattern.CHECKS -> {
+            val s = half * 0.9f
+            var x = from
+            var k = 0
+            while (x < to) {
+                drawRect(color, Offset(x, if (k % 2 == 0) -s else 0f), Size(s, s))
+                x += s
+                k++
+            }
+        }
+        Pattern.WAVES -> {
+            val path = Path()
+            var x = from
+            path.moveTo(x, 0f)
+            while (x < to) {
+                path.quadraticTo(x + c * 0.12f, -half * 0.9f, x + c * 0.24f, 0f)
+                path.quadraticTo(x + c * 0.36f, half * 0.9f, x + c * 0.48f, 0f)
+                x += c * 0.48f
+            }
+            drawPath(path, color, style = line)
+        }
+        Pattern.DIAMONDS -> {
+            var x = from + c * 0.2f
+            while (x < to) {
+                val d =
+                    Path().apply {
+                        moveTo(x, -half * 0.6f)
+                        lineTo(x + half * 0.5f, 0f)
+                        lineTo(x, half * 0.6f)
+                        lineTo(x - half * 0.5f, 0f)
+                        close()
+                    }
+                drawPath(d, color)
+                x += c * 0.34f
+            }
+        }
+        Pattern.RINGS -> {
+            var x = from + c * 0.2f
+            while (x < to) {
+                drawCircle(color, half * 0.48f, Offset(x, 0f), style = Stroke(c * 0.04f))
+                x += c * 0.34f
+            }
+        }
+        Pattern.CROSSES -> {
+            var x = from + c * 0.18f
+            val s = half * 0.42f
+            while (x < to) {
+                drawLine(color, Offset(x - s, -s), Offset(x + s, s), c * 0.045f, StrokeCap.Round)
+                drawLine(color, Offset(x - s, s), Offset(x + s, -s), c * 0.045f, StrokeCap.Round)
+                x += c * 0.3f
+            }
         }
     }
 }
 
 private fun DrawScope.halo(
     topLeft: Offset,
+    len: Float,
     w: Float,
-    l: Float,
-    c: Float,
     color: Color,
     strength: Float,
 ) {
-    val grow = c * 0.1f
+    val grow = w * 0.22f
     drawRoundRect(
         color.copy(alpha = 0.85f * strength),
         topLeft - Offset(grow, grow),
-        Size(w + 2 * grow, l + 2 * grow),
-        CornerRadius(c * 0.3f),
+        Size(len + 2 * grow, w + 2 * grow),
+        CornerRadius(w / 2 + grow),
     )
 }
 
-/** Un voyageur : un jeton de la couleur de sa destination, marqué de son pictogramme (ou d'un « ? »). */
-fun DrawScope.drawTraveler(
-    dest: Dest?,
-    center: Offset,
-    diameter: Float,
-    alpha: Float = 1f,
+/** Comment un boulon se présente : il tient des planches, il est rangé (ne tient rien), ou il est en main. */
+enum class BoltLook { HOLDING, PARKED, HELD }
+
+/**
+ * Un boulon vu de dessus : tête hexagonale d'acier et sa fente en croix. Rangé, il est plus petit, plat
+ * et ne porte qu'une fente droite : sa forme le dit, pas seulement sa teinte.
+ */
+fun DrawScope.drawBolt(
+    b: BoltPlacement,
+    c: Float,
+    look: BoltLook,
 ) {
-    val r = diameter * 0.44f
-    drawCircle(GareColors.Shadow.copy(alpha = GareColors.Shadow.alpha * alpha), r, center + Offset(0f, diameter * 0.06f))
-    if (dest == null) {
-        drawCircle(GareColors.InkSoft.copy(alpha = alpha), r, center)
-        drawCircle(GareColors.Mystery.copy(alpha = alpha), r * 0.86f, center)
-        drawQuestionMark(center, diameter * 0.44f, GareColors.White.copy(alpha = alpha))
-    } else {
-        val colors = dest.colors
-        drawCircle(colors.dark.copy(alpha = alpha), r, center)
-        drawCircle(colors.main.copy(alpha = alpha), r * 0.86f, center)
-        drawPictogram(dest, center, diameter * 0.46f, dest.glyph.copy(alpha = alpha))
+    val parked = look == BoltLook.PARKED
+    val lift = if (look == BoltLook.HELD) maxOf(b.lift, HELD_LIFT) else b.lift
+    val r = c * (if (parked) 0.17f else 0.24f) * (1f + lift * 0.28f)
+    val center = Offset(b.x, b.y - lift * c * 0.12f)
+    if (!parked) drawCircle(AtelierColors.Shadow, r * 1.02f, Offset(b.x + c * 0.03f, b.y + c * (0.05f + lift * 0.14f)))
+    val hex = hexagon(center, r, b.turn)
+    drawPath(hex, if (parked) AtelierColors.SteelDark else AtelierColors.Steel)
+    drawPath(hexagon(center, r * 0.78f, b.turn), if (parked) AtelierColors.Steel else AtelierColors.SteelLight)
+    drawPath(hex, AtelierColors.SteelDark, style = Stroke(c * 0.03f, join = StrokeJoin.Round))
+    val rad = (b.turn + 45f) * PI.toFloat() / 180f
+    val dx = cos(rad) * r * 0.5f
+    val dy = sin(rad) * r * 0.5f
+    drawLine(
+        AtelierColors.SteelDark,
+        Offset(center.x - dx, center.y - dy),
+        Offset(center.x + dx, center.y + dy),
+        c * 0.045f,
+        StrokeCap.Round,
+    )
+    if (!parked) {
+        drawLine(
+            AtelierColors.SteelDark,
+            Offset(center.x + dy, center.y - dx),
+            Offset(center.x - dy, center.y + dx),
+            c * 0.045f,
+            StrokeCap.Round,
+        )
     }
 }
 
-private const val STALL_STRIPES = 5
-private const val HALF_TURN = 180f
+private fun hexagon(
+    center: Offset,
+    r: Float,
+    turn: Float,
+): Path =
+    Path().apply {
+        for (k in 0 until 6) {
+            val a = (turn + k * 60f + 30f) * PI.toFloat() / 180f
+            val x = center.x + cos(a) * r
+            val y = center.y + sin(a) * r
+            if (k == 0) moveTo(x, y) else lineTo(x, y)
+        }
+        close()
+    }
+
+/** Petite flèche vers le bas, au centre d'une planche qui tomberait (aperçu). */
+fun DrawScope.drawFallMark(
+    center: Offset,
+    c: Float,
+) {
+    drawCircle(AtelierColors.Paper, c * 0.24f, center)
+    drawCircle(AtelierColors.Danger, c * 0.24f, center, style = Stroke(c * 0.04f))
+    val arrow =
+        Path().apply {
+            moveTo(center.x, center.y - c * 0.13f)
+            lineTo(center.x, center.y + c * 0.12f)
+            moveTo(center.x - c * 0.1f, center.y + c * 0.03f)
+            lineTo(center.x, center.y + c * 0.13f)
+            lineTo(center.x + c * 0.1f, center.y + c * 0.03f)
+        }
+    drawPath(arrow, AtelierColors.Danger, style = Stroke(c * 0.05f, cap = StrokeCap.Round, join = StrokeJoin.Round))
+}
+
+private const val PLANK_WIDTH = 0.6f
+private const val PLANK_OVERHANG = 0.36f
+private const val GHOST_ALPHA = 0.38f
+private const val PATTERN_ALPHA = 0.8f
+private const val HELD_LIFT = 0.6f

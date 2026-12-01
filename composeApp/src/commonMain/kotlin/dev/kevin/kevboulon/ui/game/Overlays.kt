@@ -20,15 +20,11 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import dev.kevin.kevboulon.domain.model.LossReason
 import dev.kevin.kevboulon.game.GameEvent
-import dev.kevin.kevboulon.game.Overlay
 import dev.kevin.kevboulon.resources.Res
-import dev.kevin.kevboulon.resources.lost_quay_text
-import dev.kevin.kevboulon.resources.lost_quay_title
 import dev.kevin.kevboulon.resources.lost_restart
-import dev.kevin.kevboulon.resources.lost_stuck_text
-import dev.kevin.kevboulon.resources.lost_stuck_title
+import dev.kevin.kevboulon.resources.lost_text
+import dev.kevin.kevboulon.resources.lost_title
 import dev.kevin.kevboulon.resources.lost_undo
 import dev.kevin.kevboulon.resources.pause_home
 import dev.kevin.kevboulon.resources.pause_restart
@@ -40,9 +36,9 @@ import dev.kevin.kevboulon.ui.components.ButtonStyle
 import dev.kevin.kevboulon.ui.components.Mascot
 import dev.kevin.kevboulon.ui.components.Mood
 import dev.kevin.kevboulon.ui.components.Panel
+import dev.kevin.kevboulon.ui.theme.AtelierColors
+import dev.kevin.kevboulon.ui.theme.AtelierTheme
 import dev.kevin.kevboulon.ui.theme.Dimens
-import dev.kevin.kevboulon.ui.theme.GareColors
-import dev.kevin.kevboulon.ui.theme.GareTheme
 import dev.kevin.kevboulon.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
@@ -56,7 +52,7 @@ fun Scrim(
     Box(
         modifier
             .fillMaxSize()
-            .background(GareColors.Scrim)
+            .background(AtelierColors.Scrim)
             .pointerInput(onDismiss) { detectTapGestures { onDismiss?.invoke() } },
         content = content,
     )
@@ -75,13 +71,13 @@ fun PauseSheet(onEvent: (GameEvent) -> Unit) {
         ) {
             Text(
                 stringResource(Res.string.pause_title),
-                style = GareTheme.type.title,
+                style = AtelierTheme.type.title,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().semantics { heading() },
             )
             Text(
                 stringResource(Res.string.pause_saved),
-                style = GareTheme.type.body,
+                style = AtelierTheme.type.body,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().padding(bottom = Spacing.s),
             )
@@ -113,11 +109,9 @@ fun PauseSheet(onEvent: (GameEvent) -> Unit) {
  */
 @Composable
 fun LostOverlay(
-    overlay: Overlay.Lost,
     canUndo: Boolean,
     onEvent: (GameEvent) -> Unit,
 ) {
-    val stuck = overlay.reason == LossReason.STUCK
     Scrim(Modifier.testTag("echec")) {
         Column(
             Modifier
@@ -130,14 +124,14 @@ fun LostOverlay(
             Mascot(Mood.SAD, Modifier.size(Dimens.mascotSmall))
             Panel(Modifier.fillMaxWidth()) {
                 Text(
-                    stringResource(if (stuck) Res.string.lost_stuck_title else Res.string.lost_quay_title),
-                    style = GareTheme.type.title,
+                    stringResource(Res.string.lost_title),
+                    style = AtelierTheme.type.title,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().semantics { heading() },
                 )
                 Text(
-                    stringResource(if (stuck) Res.string.lost_stuck_text else Res.string.lost_quay_text),
-                    style = GareTheme.type.body,
+                    stringResource(Res.string.lost_text),
+                    style = AtelierTheme.type.body,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().padding(bottom = Spacing.s),
                 )
