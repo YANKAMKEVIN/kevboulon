@@ -118,19 +118,22 @@ fun BoardView(
                 BoardGeometry(constraints.maxWidth.toFloat(), constraints.maxHeight.toFloat(), level)
             }
         val marks = Marks(advised, hint?.plank, state.blocked?.plank, flashAt, drag.from, drag.at)
-        Canvas(
+        // Les gestes sont lus par le parent des cibles : un toucher sur un trou va à sa cible, un glisser
+        // (repéré après le seuil de déplacement) ou un toucher à côté remonte jusqu'ici.
+        Box(
             Modifier
                 .fillMaxSize()
-                .testTag("plateau")
                 .pointerInput(g) {
                     detectTapGestures { if (current.selected != null) onEvent(GameEvent.SelectionCleared) }
                 }.boltDrag(g, drag, { current }, onEvent),
         ) {
-            drawBoard(g, state, scene, frame, marks, animated)
+            Canvas(Modifier.fillMaxSize().testTag("plateau")) {
+                drawBoard(g, state, scene, frame, marks, animated)
+            }
+            level.holes.indices.forEach { hole -> HoleTarget(hole, g, state, advised == hole, onEvent) }
+            val pointed = state.pointAt
+            if (pointed != null && hint == null && drag.from == null) TutorialHand(g.hole(pointed), frame, animated)
         }
-        level.holes.indices.forEach { hole -> HoleTarget(hole, g, state, advised == hole, onEvent) }
-        val pointed = state.pointAt
-        if (pointed != null && hint == null && drag.from == null) TutorialHand(g.hole(pointed), frame, animated)
     }
 }
 
