@@ -2,6 +2,7 @@ package dev.kevin.kevboulon.presentation
 
 import dev.kevin.kevboulon.domain.campaign.Campaign
 import dev.kevin.kevboulon.domain.model.DailyProgress
+import dev.kevin.kevboulon.domain.model.Move
 import dev.kevin.kevboulon.domain.model.Progress
 import dev.kevin.kevboulon.domain.repository.Calendar
 import dev.kevin.kevboulon.domain.session.SavedRun
@@ -89,7 +90,7 @@ class ViewModelsTest {
                     Progress(
                         level = 14,
                         stars = List(13) { 2 },
-                        run = SavedRun(listOf(1)),
+                        run = SavedRun(listOf(Move(0, 1))),
                         daily = DailyProgress(lastWin = day - 1, streak = 4, bestStreak = 6),
                     ),
                 )
