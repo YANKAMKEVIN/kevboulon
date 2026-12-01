@@ -54,7 +54,7 @@ fun DrawScope.drawPanel(
     for (x in 0 until level.width) {
         for (y in 0 until level.height) {
             val cell = Cell(x, y)
-            if (level.holeAt(cell) == null) drawCircle(AtelierColors.PanelDot, c * 0.06f, g.center(cell))
+            if (level.holeAt(cell) == null) drawCircle(AtelierColors.PanelDot, c * 0.06f, g.center(cell).let { Offset(it.x, it.y) })
         }
     }
     level.holes.indices.forEach { drawHole(g.hole(it).let { p -> Offset(p.x, p.y) }, c) }
