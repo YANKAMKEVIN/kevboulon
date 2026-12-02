@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Volver</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Seguir en el nivel %1$d</string>
+    <string name="home_daily_locked">Taller del día desde el nivel %1$d</string>
+    <string name="home_daily_done">Taller del día superado</string>
+    <string name="home_daily_pitch">Un rompecabezas al día, el mismo para todos</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d estrella</item>
+        <item quantity="other">%1$d estrellas</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Cofre en %1$d nivel</item>
+        <item quantity="other">Cofre en %1$d niveles</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d día seguido</item>
+        <item quantity="other">%1$d días seguidos</item>
+    </plurals>
+
+    <!-- Ateliers de la route -->
+    <string name="stage_0">Taller de Cotonú</string>
+    <string name="stage_1">Taller de Lomé</string>
+    <string name="stage_2">Taller de Duala</string>
+    <string name="stage_3">Taller de Abiyán</string>
+    <string name="stage_4">Taller de Dakar</string>
+    <string name="stage_5">Taller de Kinsasa</string>
+
+    <!-- Planches : chacune a son motif -->
+    <string name="plank_stripes">de rayas</string>
+    <string name="plank_dots">de lunares</string>
+    <string name="plank_chevrons">de espiguilla</string>
+    <string name="plank_checks">de cuadros</string>
+    <string name="plank_waves">de ondas</string>
+    <string name="plank_diamonds">de rombos</string>
+    <string name="plank_rings">de aros</string>
+    <string name="plank_crosses">de aspas</string>
+
+    <!-- Trous du panneau, pour les lecteurs d’écran -->
+    <plurals name="hole_bolt_holds">
+        <item quantity="one">Perno que sujeta %1$d tabla</item>
+        <item quantity="other">Perno que sujeta %1$d tablas</item>
+    </plurals>
+    <string name="hole_bolt_parked">Perno guardado</string>
+    <string name="hole_bolt_hidden">Perno escondido bajo la tabla %1$s</string>
+    <string name="hole_free">Agujero libre</string>
+    <string name="hole_covered">Agujero tapado por la tabla %1$s</string>
+    <string name="hole_held">en la mano</string>
+    <string name="hole_target">aquí puedes atornillar el perno</string>
+    <string name="hole_advised">recomendado</string>
+
+    <!-- Partie -->
+    <string name="game_level">Nivel %1$d</string>
+    <string name="game_daily">Taller del día</string>
+    <string name="game_hard">Nivel peliagudo</string>
+    <string name="game_beyond">Más allá de la ruta</string>
+    <string name="game_pause">Pausa</string>
+    <string name="game_loading">El taller se está preparando…</string>
+    <string name="game_remaining_short">tablas</string>
+    <plurals name="game_remaining">
+        <item quantity="one">Queda %1$d tabla colgada</item>
+        <item quantity="other">Quedan %1$d tablas colgadas</item>
+    </plurals>
+    <string name="tool_undo">Deshacer</string>
+    <string name="tool_hint">Pista</string>
+    <string name="tool_restart">Repetir</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_move">Toca el perno y luego el agujero libre: la tabla cae.</string>
+    <string name="lesson_swing">¿Un solo perno? La tabla gira. ¿Ninguno? Se cae.</string>
+    <string name="lesson_hidden">Un perno escondido no se mueve: despeja primero lo de encima.</string>
+    <string name="lesson_undo">¿Un paso en falso? Deshacer es gratis y sin límite.</string>
+    <string name="hint_drop">Último perno de la tabla %1$s: se cae.</string>
+    <string name="hint_swing">La tabla %1$s gira y deja sitio.</string>
+    <string name="hint_room">Guarda este perno ahí: ese agujero ya no hará falta.</string>
+    <string name="hint_none">Aquí no hay pista segura: tú decides.</string>
+    <string name="dead_end">Ya no hay forma de tirarlo todo. ¡Deshaz una jugada!</string>
+    <string name="blocked_hidden">Escondido: la tabla %1$s está encima.</string>
+    <string name="blocked_covered">Tapado: la tabla %1$s está sobre este agujero.</string>
+    <string name="blocked_parked">Perno guardado: ya no sujeta nada.</string>
+    <string name="blocked_empty">Agujero vacío: primero coge un perno.</string>
+    <string name="held_falls">En un agujero libre: la tabla %1$s caerá.</string>
+    <string name="held_swings">En un agujero libre: la tabla %1$s girará.</string>
+    <string name="held_nothing">Atorníllalo en un agujero libre del panel.</string>
+    <string name="last_hole">¡Solo queda un agujero libre!</string>
+    <string name="upcoming">Nivel %1$d: %2$s</string>
+    <string name="feature_middle">las tablas en equilibrio</string>
+    <string name="feature_long">las tablas largas</string>
+    <string name="feature_hidden">los agujeros escondidos</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Pausa</string>
+    <string name="pause_saved">Tu partida está guardada, jugada a jugada.</string>
+    <string name="pause_resume">Seguir</string>
+    <string name="pause_restart">Empezar de nuevo</string>
+    <string name="pause_home">Inicio</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">¡Todo al suelo!</string>
+    <string name="win_title_1">¡Qué buen trabajo!</string>
+    <string name="win_title_2">¡Taller recogido!</string>
+    <string name="win_title_3">¡Golpe maestro!</string>
+    <string name="win_title_4">¡Bien atornillado!</string>
+    <string name="win_title_5">¡Chapó, artesano!</string>
+    <string name="win_title_6">¡Limpio y preciso!</string>
+    <string name="win_title_7">¡Toc, toc, ganaste!</string>
+    <string name="win_praise_3">Sin ayuda ni marcha atrás: perfecto.</string>
+    <string name="win_praise_2">Sin una sola pista: bien jugado.</string>
+    <string name="win_praise_1">Todas las tablas han caído, con una ayudita.</string>
+    <plurals name="win_moves_best">
+        <item quantity="one">En %1$d jugada: ¡el camino más corto!</item>
+        <item quantity="other">En %1$d jugadas: ¡el camino más corto!</item>
+    </plurals>
+    <plurals name="win_moves">
+        <item quantity="one">En %1$d jugada.</item>
+        <item quantity="other">En %1$d jugadas.</item>
+    </plurals>
+    <plurals name="win_par">
+        <item quantity="one">El más corto tiene %1$d.</item>
+        <item quantity="other">El más corto tiene %1$d.</item>
+    </plurals>
+    <string name="win_chest_open">¡Cofre abierto! El sello «%1$s» se suma a tu cuaderno.</string>
+    <string name="win_unlock">En el próximo nivel: %1$s.</string>
+    <string name="win_continue">Continuar</string>
+
+    <!-- Échec -->
+    <string name="lost_title">¡Todo atascado!</string>
+    <string name="lost_text">Ningún perno puede moverse: no queda ningún agujero libre a la vista, o los pernos que aún sujetan están escondidos bajo una tabla.</string>
+    <string name="lost_undo">Deshacer la última jugada</string>
+    <string name="lost_restart">Empezar de nuevo</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_music">Música</string>
+    <string name="settings_sfx">Efectos de sonido</string>
+    <string name="settings_haptics">Vibración</string>
+    <string name="how_title">Cómo jugar</string>
+    <string name="how_1">Toca un perno que sujete una tabla y luego un agujero libre del panel: se atornilla ahí y se queda guardado. También puedes arrastrarlo.</string>
+    <string name="how_2">Una tabla sin perno se cae. Sujeta por uno solo, gira y cuelga con el lado más largo hacia abajo. Tíralo todo para ganar.</string>
+    <string name="how_3">Un perno escondido bajo una tabla no se desatornilla, y un agujero tapado no admite nada: guarda siempre un agujero libre.</string>
+    <string name="how_4">Deshacer, las pistas y empezar de nuevo son gratis y sin límite.</string>
+    <string name="settings_fair">Aquí no hay anuncios obligatorios, ni vidas, ni esperas, ni cuenta. Todo funciona sin conexión.</string>
+    <string name="settings_reset">Borrar mi progreso</string>
+    <string name="settings_reset_confirm">Toca otra vez para borrarlo todo</string>
+    <string name="settings_version">Versión %1$s</string>
+
+    <!-- Carnet d’atelier -->
+    <string name="album_title">Cuaderno de taller</string>
+    <string name="album_progress">%1$d / %2$d niveles</string>
+    <string name="album_locked">Se abre en el nivel %1$d</string>
+    <string name="album_stamp_done">Sello conseguido</string>
+    <string name="album_stamp_todo">Sello por ganar</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">mejor racha: %1$d día</item>
+        <item quantity="other">mejor racha: %1$d días</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">Y %1$d nivel ganado más allá de la ruta.</item>
+        <item quantity="other">Y %1$d niveles ganados más allá de la ruta.</item>
+    </plurals>
+    <string name="settings_language">Idioma</string>
+    <string name="language_device">Idioma del teléfono</string>
+</resources>

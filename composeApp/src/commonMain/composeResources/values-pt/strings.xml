@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Voltar</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Retomar o nível %1$d</string>
+    <string name="home_daily_locked">Oficina do dia a partir do nível %1$d</string>
+    <string name="home_daily_done">Oficina do dia concluída</string>
+    <string name="home_daily_pitch">Um quebra-cabeça por dia, o mesmo para todos</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d estrela</item>
+        <item quantity="other">%1$d estrelas</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Baú em %1$d nível</item>
+        <item quantity="other">Baú em %1$d níveis</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d dia seguido</item>
+        <item quantity="other">%1$d dias seguidos</item>
+    </plurals>
+
+    <!-- Ateliers de la route -->
+    <string name="stage_0">Oficina de Cotonou</string>
+    <string name="stage_1">Oficina de Lomé</string>
+    <string name="stage_2">Oficina de Douala</string>
+    <string name="stage_3">Oficina de Abidjan</string>
+    <string name="stage_4">Oficina de Dakar</string>
+    <string name="stage_5">Oficina de Kinshasa</string>
+
+    <!-- Planches : chacune a son motif -->
+    <string name="plank_stripes">de listras</string>
+    <string name="plank_dots">de bolinhas</string>
+    <string name="plank_chevrons">de zigue-zague</string>
+    <string name="plank_checks">xadrez</string>
+    <string name="plank_waves">de ondas</string>
+    <string name="plank_diamonds">de losangos</string>
+    <string name="plank_rings">de argolas</string>
+    <string name="plank_crosses">de xis</string>
+
+    <!-- Trous du panneau, pour les lecteurs d’écran -->
+    <plurals name="hole_bolt_holds">
+        <item quantity="one">Parafuso que segura %1$d tábua</item>
+        <item quantity="other">Parafuso que segura %1$d tábuas</item>
+    </plurals>
+    <string name="hole_bolt_parked">Parafuso guardado</string>
+    <string name="hole_bolt_hidden">Parafuso escondido sob a tábua %1$s</string>
+    <string name="hole_free">Furo livre</string>
+    <string name="hole_covered">Furo coberto pela tábua %1$s</string>
+    <string name="hole_held">na mão</string>
+    <string name="hole_target">você pode parafusar aqui</string>
+    <string name="hole_advised">recomendado</string>
+
+    <!-- Partie -->
+    <string name="game_level">Nível %1$d</string>
+    <string name="game_daily">Oficina do dia</string>
+    <string name="game_hard">Nível cabeludo</string>
+    <string name="game_beyond">Além da estrada</string>
+    <string name="game_pause">Pausa</string>
+    <string name="game_loading">A oficina está se preparando…</string>
+    <string name="game_remaining_short">tábuas</string>
+    <plurals name="game_remaining">
+        <item quantity="one">%1$d tábua ainda presa</item>
+        <item quantity="other">%1$d tábuas ainda presas</item>
+    </plurals>
+    <string name="tool_undo">Desfazer</string>
+    <string name="tool_hint">Dica</string>
+    <string name="tool_restart">Jogar de novo</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_move">Toque no parafuso e depois no furo livre: a tábua cai.</string>
+    <string name="lesson_swing">Só um parafuso? A tábua gira. Nenhum? Ela cai.</string>
+    <string name="lesson_hidden">Um parafuso escondido não se mexe: libere o que está em cima primeiro.</string>
+    <string name="lesson_undo">Errou? Desfazer é grátis e sem limite.</string>
+    <string name="hint_drop">Último parafuso da tábua %1$s: ela cai.</string>
+    <string name="hint_swing">A tábua %1$s gira e libera o espaço.</string>
+    <string name="hint_room">Guarde este parafuso ali: aquele furo não vai mais servir.</string>
+    <string name="hint_none">Nenhuma dica certeira aqui: você decide.</string>
+    <string name="dead_end">Não dá mais para derrubar tudo. Desfaça uma jogada!</string>
+    <string name="blocked_hidden">Escondido: a tábua %1$s está por cima.</string>
+    <string name="blocked_covered">Coberto: a tábua %1$s está sobre este furo.</string>
+    <string name="blocked_parked">Parafuso guardado: ele não segura mais nada.</string>
+    <string name="blocked_empty">Furo vazio: pegue um parafuso primeiro.</string>
+    <string name="held_falls">Num furo livre: a tábua %1$s vai cair.</string>
+    <string name="held_swings">Num furo livre: a tábua %1$s vai girar.</string>
+    <string name="held_nothing">Parafuse-o num furo livre do painel.</string>
+    <string name="last_hole">Só resta um furo livre!</string>
+    <string name="upcoming">Nível %1$d: %2$s</string>
+    <string name="feature_middle">as tábuas em equilíbrio</string>
+    <string name="feature_long">as tábuas compridas</string>
+    <string name="feature_hidden">os furos escondidos</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Pausa</string>
+    <string name="pause_saved">Sua partida está salva, jogada por jogada.</string>
+    <string name="pause_resume">Continuar</string>
+    <string name="pause_restart">Recomeçar</string>
+    <string name="pause_home">Início</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Caiu tudo!</string>
+    <string name="win_title_1">Que trabalho bonito!</string>
+    <string name="win_title_2">Oficina arrumada!</string>
+    <string name="win_title_3">Golpe de mestre!</string>
+    <string name="win_title_4">Bem parafusado!</string>
+    <string name="win_title_5">Tiro o chapéu, artesão!</string>
+    <string name="win_title_6">Limpo e preciso!</string>
+    <string name="win_title_7">Toc, toc, venceu!</string>
+    <string name="win_praise_3">Sem ajuda nem voltar atrás: perfeito.</string>
+    <string name="win_praise_2">Sem nenhuma dica: muito bem.</string>
+    <string name="win_praise_1">Todas as tábuas caíram, com uma ajudinha.</string>
+    <plurals name="win_moves_best">
+        <item quantity="one">Em %1$d jogada: o caminho mais curto!</item>
+        <item quantity="other">Em %1$d jogadas: o caminho mais curto!</item>
+    </plurals>
+    <plurals name="win_moves">
+        <item quantity="one">Em %1$d jogada.</item>
+        <item quantity="other">Em %1$d jogadas.</item>
+    </plurals>
+    <plurals name="win_par">
+        <item quantity="one">O mais curto tem %1$d.</item>
+        <item quantity="other">O mais curto tem %1$d.</item>
+    </plurals>
+    <string name="win_chest_open">Baú aberto! O carimbo «%1$s» entra no seu caderno.</string>
+    <string name="win_unlock">No próximo nível: %1$s.</string>
+    <string name="win_continue">Continuar</string>
+
+    <!-- Échec -->
+    <string name="lost_title">Travou tudo!</string>
+    <string name="lost_text">Nenhum parafuso pode se mexer: não sobrou nenhum furo livre à mostra, ou os parafusos que ainda seguram estão escondidos sob uma tábua.</string>
+    <string name="lost_undo">Desfazer a última jogada</string>
+    <string name="lost_restart">Recomeçar</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_music">Música</string>
+    <string name="settings_sfx">Efeitos sonoros</string>
+    <string name="settings_haptics">Vibração</string>
+    <string name="how_title">Como jogar</string>
+    <string name="how_1">Toque num parafuso que segura uma tábua e depois num furo livre do painel: ele é parafusado ali e fica guardado. Você também pode arrastá-lo.</string>
+    <string name="how_2">Uma tábua sem parafuso cai. Presa por um só, ela gira e fica pendurada, com o lado mais comprido para baixo. Derrube tudo para vencer.</string>
+    <string name="how_3">Um parafuso escondido sob uma tábua não sai, e um furo coberto não recebe nada: mantenha sempre um furo livre.</string>
+    <string name="how_4">Desfazer, dicas e recomeçar são grátis e sem limite.</string>
+    <string name="settings_fair">Aqui não tem anúncio obrigatório, nem vidas, nem espera, nem conta. Tudo funciona offline.</string>
+    <string name="settings_reset">Apagar meu progresso</string>
+    <string name="settings_reset_confirm">Toque de novo para apagar tudo</string>
+    <string name="settings_version">Versão %1$s</string>
+
+    <!-- Carnet d’atelier -->
+    <string name="album_title">Caderno da oficina</string>
+    <string name="album_progress">%1$d / %2$d níveis</string>
+    <string name="album_locked">Abre no nível %1$d</string>
+    <string name="album_stamp_done">Carimbo conquistado</string>
+    <string name="album_stamp_todo">Carimbo a conquistar</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">melhor sequência: %1$d dia</item>
+        <item quantity="other">melhor sequência: %1$d dias</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">E %1$d nível vencido além da estrada.</item>
+        <item quantity="other">E %1$d níveis vencidos além da estrada.</item>
+    </plurals>
+    <string name="settings_language">Idioma</string>
+    <string name="language_device">Idioma do telefone</string>
+</resources>

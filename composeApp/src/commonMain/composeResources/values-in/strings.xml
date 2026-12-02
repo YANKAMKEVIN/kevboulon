@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Kembali</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Lanjutkan level %1$d</string>
+    <string name="home_daily_locked">Bengkel hari ini mulai level %1$d</string>
+    <string name="home_daily_done">Bengkel hari ini selesai</string>
+    <string name="home_daily_pitch">Satu teka-teki sehari, sama untuk semua</string>
+    <plurals name="stars">
+        <item quantity="other">%1$d bintang</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="other">Peti dalam %1$d level</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="other">%1$d hari berturut-turut</item>
+    </plurals>
+
+    <!-- Ateliers de la route -->
+    <string name="stage_0">Bengkel Cotonou</string>
+    <string name="stage_1">Bengkel Lomé</string>
+    <string name="stage_2">Bengkel Douala</string>
+    <string name="stage_3">Bengkel Abidjan</string>
+    <string name="stage_4">Bengkel Dakar</string>
+    <string name="stage_5">Bengkel Kinshasa</string>
+
+    <!-- Planches : chacune a son motif -->
+    <string name="plank_stripes">bergaris</string>
+    <string name="plank_dots">berbintik</string>
+    <string name="plank_chevrons">motif zigzag</string>
+    <string name="plank_checks">kotak-kotak</string>
+    <string name="plank_waves">motif ombak</string>
+    <string name="plank_diamonds">motif belah ketupat</string>
+    <string name="plank_rings">motif cincin</string>
+    <string name="plank_crosses">motif silang</string>
+
+    <!-- Trous du panneau, pour les lecteurs d’écran -->
+    <plurals name="hole_bolt_holds">
+        <item quantity="other">Baut yang menahan %1$d papan</item>
+    </plurals>
+    <string name="hole_bolt_parked">Baut tersimpan</string>
+    <string name="hole_bolt_hidden">Baut tersembunyi di bawah papan %1$s</string>
+    <string name="hole_free">Lubang kosong</string>
+    <string name="hole_covered">Lubang tertutup papan %1$s</string>
+    <string name="hole_held">di tangan</string>
+    <string name="hole_target">kamu bisa memasang baut di sini</string>
+    <string name="hole_advised">disarankan</string>
+
+    <!-- Partie -->
+    <string name="game_level">Level %1$d</string>
+    <string name="game_daily">Bengkel hari ini</string>
+    <string name="game_hard">Level sulit</string>
+    <string name="game_beyond">Di ujung jalan</string>
+    <string name="game_pause">Jeda</string>
+    <string name="game_loading">Bengkel sedang bersiap…</string>
+    <string name="game_remaining_short">papan</string>
+    <plurals name="game_remaining">
+        <item quantity="other">%1$d papan masih tergantung</item>
+    </plurals>
+    <string name="tool_undo">Batalkan</string>
+    <string name="tool_hint">Petunjuk</string>
+    <string name="tool_restart">Main lagi</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_move">Sentuh bautnya, lalu lubang yang kosong: papannya jatuh.</string>
+    <string name="lesson_swing">Cuma satu baut? Papan berayun. Tak ada sama sekali? Papan jatuh.</string>
+    <string name="lesson_hidden">Baut yang tersembunyi tak bisa digeser: bebaskan dulu yang di atasnya.</string>
+    <string name="lesson_undo">Salah langkah? Batalkan gratis dan tanpa batas.</string>
+    <string name="hint_drop">Baut terakhir papan %1$s: papannya jatuh.</string>
+    <string name="hint_swing">Papan %1$s berayun dan memberi ruang.</string>
+    <string name="hint_room">Simpan baut ini di sana: lubang itu tak akan terpakai lagi.</string>
+    <string name="hint_none">Tak ada petunjuk pasti di sini: kamu yang pilih.</string>
+    <string name="dead_end">Tak mungkin lagi menjatuhkan semuanya. Batalkan satu langkah!</string>
+    <string name="blocked_hidden">Tersembunyi: papan %1$s ada di atasnya.</string>
+    <string name="blocked_covered">Tertutup: papan %1$s ada di atas lubang ini.</string>
+    <string name="blocked_parked">Baut tersimpan: tak menahan apa-apa lagi.</string>
+    <string name="blocked_empty">Lubang kosong: ambil baut dulu.</string>
+    <string name="held_falls">Ke lubang kosong: papan %1$s akan jatuh.</string>
+    <string name="held_swings">Ke lubang kosong: papan %1$s akan berayun.</string>
+    <string name="held_nothing">Pasang di lubang kosong pada panel.</string>
+    <string name="last_hole">Tinggal satu lubang kosong!</string>
+    <string name="upcoming">Level %1$d: %2$s</string>
+    <string name="feature_middle">papan yang seimbang</string>
+    <string name="feature_long">papan panjang</string>
+    <string name="feature_hidden">lubang tersembunyi</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Jeda</string>
+    <string name="pause_saved">Permainanmu tersimpan, langkah demi langkah.</string>
+    <string name="pause_resume">Lanjutkan</string>
+    <string name="pause_restart">Mulai ulang</string>
+    <string name="pause_home">Beranda</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Semua jatuh!</string>
+    <string name="win_title_1">Kerja bagus!</string>
+    <string name="win_title_2">Bengkel rapi!</string>
+    <string name="win_title_3">Langkah jitu!</string>
+    <string name="win_title_4">Kencang dan pas!</string>
+    <string name="win_title_5">Salut, tukang!</string>
+    <string name="win_title_6">Rapi dan tepat!</string>
+    <string name="win_title_7">Tok, tok, menang!</string>
+    <string name="win_praise_3">Tanpa bantuan, tanpa mundur: sempurna.</string>
+    <string name="win_praise_2">Tanpa satu petunjuk pun: hebat.</string>
+    <string name="win_praise_1">Semua papan jatuh, dengan sedikit bantuan.</string>
+    <plurals name="win_moves_best">
+        <item quantity="other">Dalam %1$d langkah: jalan terpendek!</item>
+    </plurals>
+    <plurals name="win_moves">
+        <item quantity="other">Dalam %1$d langkah.</item>
+    </plurals>
+    <plurals name="win_par">
+        <item quantity="other">Jalan terpendek butuh %1$d.</item>
+    </plurals>
+    <string name="win_chest_open">Peti terbuka! Cap “%1$s” masuk ke buku catatanmu.</string>
+    <string name="win_unlock">Di level berikutnya: %1$s.</string>
+    <string name="win_continue">Lanjut</string>
+
+    <!-- Échec -->
+    <string name="lost_title">Semuanya macet!</string>
+    <string name="lost_text">Tak ada baut yang bisa bergerak: tak tersisa lubang kosong yang terbuka, atau baut yang masih menahan tersembunyi di bawah papan.</string>
+    <string name="lost_undo">Batalkan langkah terakhir</string>
+    <string name="lost_restart">Mulai ulang</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_music">Musik</string>
+    <string name="settings_sfx">Efek suara</string>
+    <string name="settings_haptics">Getar</string>
+    <string name="how_title">Cara bermain</string>
+    <string name="how_1">Sentuh baut yang menahan papan, lalu lubang kosong di panel: baut terpasang di sana dan tetap tersimpan. Kamu juga bisa menyeretnya.</string>
+    <string name="how_2">Papan tanpa baut akan jatuh. Kalau ditahan satu baut saja, papan berayun dan menggantung dengan sisi terpanjang di bawah. Jatuhkan semuanya untuk menang.</string>
+    <string name="how_3">Baut di bawah papan tak bisa dilepas, dan lubang yang tertutup tak bisa diisi: selalu sisakan satu lubang kosong.</string>
+    <string name="how_4">Batalkan, petunjuk, dan mulai ulang gratis tanpa batas.</string>
+    <string name="settings_fair">Di sini tak ada iklan paksa, nyawa, waktu tunggu, atau akun. Semuanya bisa dimainkan offline.</string>
+    <string name="settings_reset">Hapus progresku</string>
+    <string name="settings_reset_confirm">Sentuh lagi untuk menghapus semuanya</string>
+    <string name="settings_version">Versi %1$s</string>
+
+    <!-- Carnet d’atelier -->
+    <string name="album_title">Buku catatan bengkel</string>
+    <string name="album_progress">%1$d / %2$d level</string>
+    <string name="album_locked">Terbuka di level %1$d</string>
+    <string name="album_stamp_done">Cap didapat</string>
+    <string name="album_stamp_todo">Cap belum didapat</string>
+    <plurals name="album_best_streak">
+        <item quantity="other">rekor beruntun: %1$d hari</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="other">Dan %1$d level dimenangkan di ujung jalan.</item>
+    </plurals>
+    <string name="settings_language">Bahasa</string>
+    <string name="language_device">Bahasa ponsel</string>
+</resources>

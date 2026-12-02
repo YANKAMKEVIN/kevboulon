@@ -10,7 +10,7 @@ import dev.kevin.kevboulon.ui.theme.AtelierColors
 
 /** Icônes du jeu, en traits arrondis (dessinées en code : aucune dépendance d'icônes). */
 object AtelierIcons {
-    val Back: ImageVector by lazy { stroke("retour", "M15 18l-6-6 6-6") }
+    val Back: ImageVector by lazy { stroke("retour", "M15 18l-6-6 6-6", mirrored = true) }
     val Pause: ImageVector by lazy { stroke("pause", "M9 6v12", "M15 6v12") }
     val Undo: ImageVector by lazy { stroke("annuler", "M9 14L4 9l5-5", "M4 9h10a6 6 0 010 12h-3") }
     val Hint: ImageVector by lazy {
@@ -53,8 +53,9 @@ object AtelierIcons {
     private fun stroke(
         name: String,
         vararg paths: String,
+        mirrored: Boolean = false,
     ): ImageVector {
-        val b = ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f)
+        val b = ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f, autoMirror = mirrored)
         paths.forEach {
             b.addPath(
                 pathData = addPathNodes(it),

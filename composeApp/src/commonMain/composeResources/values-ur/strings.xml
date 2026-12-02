@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">واپس</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">لیول %1$d دوبارہ شروع کرو</string>
+    <string name="home_daily_locked">آج کی ورکشاپ لیول %1$d سے</string>
+    <string name="home_daily_done">آج کی ورکشاپ مکمل</string>
+    <string name="home_daily_pitch">روز ایک پہیلی، سب کے لیے ایک جیسی</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d ستارہ</item>
+        <item quantity="other">%1$d ستارے</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">%1$d لیول بعد صندوق</item>
+        <item quantity="other">%1$d لیول بعد صندوق</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">لگاتار %1$d دن</item>
+        <item quantity="other">لگاتار %1$d دن</item>
+    </plurals>
+
+    <!-- Ateliers de la route -->
+    <string name="stage_0">کوتونو کی ورکشاپ</string>
+    <string name="stage_1">لومے کی ورکشاپ</string>
+    <string name="stage_2">دوالا کی ورکشاپ</string>
+    <string name="stage_3">آبیجان کی ورکشاپ</string>
+    <string name="stage_4">ڈاکار کی ورکشاپ</string>
+    <string name="stage_5">کنشاسا کی ورکشاپ</string>
+
+    <!-- Planches : chacune a son motif -->
+    <string name="plank_stripes">دھاری دار</string>
+    <string name="plank_dots">بندی دار</string>
+    <string name="plank_chevrons">زِگ زیگ</string>
+    <string name="plank_checks">چوخانے دار</string>
+    <string name="plank_waves">لہریے دار</string>
+    <string name="plank_diamonds">ہیرا چھاپ</string>
+    <string name="plank_rings">چھلے دار</string>
+    <string name="plank_crosses">کراس چھاپ</string>
+
+    <!-- Trous du panneau, pour les lecteurs d’écran -->
+    <plurals name="hole_bolt_holds">
+        <item quantity="one">بولٹ، جو %1$d تختہ تھامے ہے</item>
+        <item quantity="other">بولٹ، جو %1$d تختے تھامے ہے</item>
+    </plurals>
+    <string name="hole_bolt_parked">رکھا ہوا بولٹ</string>
+    <string name="hole_bolt_hidden">%1$s تختے کے نیچے چھپا بولٹ</string>
+    <string name="hole_free">خالی سوراخ</string>
+    <string name="hole_covered">%1$s تختے سے ڈھکا سوراخ</string>
+    <string name="hole_held">ہاتھ میں</string>
+    <string name="hole_target">بولٹ یہاں کس سکتے ہو</string>
+    <string name="hole_advised">تجویز کردہ</string>
+
+    <!-- Partie -->
+    <string name="game_level">لیول %1$d</string>
+    <string name="game_daily">آج کی ورکشاپ</string>
+    <string name="game_hard">مشکل لیول</string>
+    <string name="game_beyond">سڑک سے آگے</string>
+    <string name="game_pause">وقفہ</string>
+    <string name="game_loading">ورکشاپ تیار ہو رہی ہے…</string>
+    <string name="game_remaining_short">تختے</string>
+    <plurals name="game_remaining">
+        <item quantity="one">%1$d تختہ ابھی لٹکا ہے</item>
+        <item quantity="other">%1$d تختے ابھی لٹکے ہیں</item>
+    </plurals>
+    <string name="tool_undo">واپس لو</string>
+    <string name="tool_hint">اشارہ</string>
+    <string name="tool_restart">پھر کھیلو</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_move">بولٹ کو چھوؤ، پھر خالی سوراخ کو: تختہ گر جائے گا۔</string>
+    <string name="lesson_swing">بس ایک بولٹ؟ تختہ گھوم جاتا ہے۔ ایک بھی نہیں؟ وہ گر جاتا ہے۔</string>
+    <string name="lesson_hidden">چھپا بولٹ ہلتا نہیں: پہلے اوپر والا ہٹاؤ۔</string>
+    <string name="lesson_undo">غلط چال؟ واپس لینا مفت ہے، بغیر کسی حد کے۔</string>
+    <string name="hint_drop">%1$s تختے کا آخری بولٹ: تختہ گر جائے گا۔</string>
+    <string name="hint_swing">%1$s تختہ گھوم کر جگہ خالی کر دے گا۔</string>
+    <string name="hint_room">یہ بولٹ وہاں رکھ دو: وہ سوراخ اب کام نہیں آئے گا۔</string>
+    <string name="hint_none">یہاں کوئی پکا اشارہ نہیں: تم خود طے کرو۔</string>
+    <string name="dead_end">اب سب کچھ نہیں گرایا جا سکتا۔ ایک چال واپس لو!</string>
+    <string name="blocked_hidden">چھپا ہے: اوپر %1$s تختہ ہے۔</string>
+    <string name="blocked_covered">ڈھکا ہے: اس سوراخ پر %1$s تختہ ہے۔</string>
+    <string name="blocked_parked">رکھا ہوا بولٹ: اب یہ کچھ نہیں تھامتا۔</string>
+    <string name="blocked_empty">خالی سوراخ: پہلے ایک بولٹ اٹھاؤ۔</string>
+    <string name="held_falls">کسی خالی سوراخ میں: %1$s تختہ گر جائے گا۔</string>
+    <string name="held_swings">کسی خالی سوراخ میں: %1$s تختہ گھوم جائے گا۔</string>
+    <string name="held_nothing">اسے پینل کے کسی خالی سوراخ میں کس دو۔</string>
+    <string name="last_hole">بس ایک خالی سوراخ بچا ہے!</string>
+    <string name="upcoming">لیول %1$d: %2$s</string>
+    <string name="feature_middle">توازن والے تختے</string>
+    <string name="feature_long">لمبے تختے</string>
+    <string name="feature_hidden">چھپے سوراخ</string>
+
+    <!-- Pause -->
+    <string name="pause_title">وقفہ</string>
+    <string name="pause_saved">تمہارا کھیل ہر چال کے ساتھ محفوظ ہوتا ہے۔</string>
+    <string name="pause_resume">جاری رکھو</string>
+    <string name="pause_restart">شروع سے</string>
+    <string name="pause_home">ہوم</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">سب گر گیا!</string>
+    <string name="win_title_1">کیا عمدہ کام!</string>
+    <string name="win_title_2">ورکشاپ صاف!</string>
+    <string name="win_title_3">استاد کی چال!</string>
+    <string name="win_title_4">خوب کسا!</string>
+    <string name="win_title_5">واہ، کاریگر!</string>
+    <string name="win_title_6">صاف اور درست!</string>
+    <string name="win_title_7">ٹھک ٹھک، جیت گئے!</string>
+    <string name="win_praise_3">نہ کوئی مدد، نہ پیچھے جانا: بالکل ٹھیک۔</string>
+    <string name="win_praise_2">ایک بھی اشارہ نہیں: شاباش۔</string>
+    <string name="win_praise_1">سارے تختے گر گئے، تھوڑی مدد کے ساتھ۔</string>
+    <plurals name="win_moves_best">
+        <item quantity="one">%1$d چال میں: سب سے چھوٹا راستہ!</item>
+        <item quantity="other">%1$d چالوں میں: سب سے چھوٹا راستہ!</item>
+    </plurals>
+    <plurals name="win_moves">
+        <item quantity="one">%1$d چال میں۔</item>
+        <item quantity="other">%1$d چالوں میں۔</item>
+    </plurals>
+    <plurals name="win_par">
+        <item quantity="one">سب سے چھوٹے راستے میں %1$d چال ہے۔</item>
+        <item quantity="other">سب سے چھوٹے راستے میں %1$d چالیں ہیں۔</item>
+    </plurals>
+    <string name="win_chest_open">صندوق کھل گیا! ”%1$s“ کی مہر تمہاری کاپی میں شامل ہو گئی۔</string>
+    <string name="win_unlock">اگلے لیول میں: %1$s۔</string>
+    <string name="win_continue">آگے بڑھو</string>
+
+    <!-- Échec -->
+    <string name="lost_title">سب اٹک گیا!</string>
+    <string name="lost_text">اب کوئی بولٹ ہل نہیں سکتا: کوئی کھلا خالی سوراخ نہیں بچا، یا جو بولٹ اب بھی تھامے ہیں وہ کسی تختے کے نیچے چھپے ہیں۔</string>
+    <string name="lost_undo">آخری چال واپس لو</string>
+    <string name="lost_restart">شروع سے</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">ترتیبات</string>
+    <string name="settings_music">موسیقی</string>
+    <string name="settings_sfx">آوازیں</string>
+    <string name="settings_haptics">ارتعاش</string>
+    <string name="how_title">کیسے کھیلیں</string>
+    <string name="how_1">تختہ تھامے کسی بولٹ کو چھوؤ، پھر پینل کے کسی خالی سوراخ کو: بولٹ وہاں کس جائے گا اور وہیں رکھا رہے گا۔ اسے کھینچ کر بھی لے جا سکتے ہو۔</string>
+    <string name="how_2">بغیر بولٹ کا تختہ گر جاتا ہے۔ ایک ہی بولٹ پر ہو تو وہ گھوم کر لٹک جاتا ہے، لمبی طرف نیچے۔ جیتنے کے لیے سب کچھ گراؤ۔</string>
+    <string name="how_3">تختے کے نیچے چھپا بولٹ کھلتا نہیں، اور ڈھکے سوراخ میں کچھ نہیں جاتا: ہمیشہ ایک سوراخ خالی رکھو۔</string>
+    <string name="how_4">واپس لینا، اشارہ اور دوبارہ شروع کرنا مفت ہیں، بغیر کسی حد کے۔</string>
+    <string name="settings_fair">یہاں نہ زبردستی کے اشتہار، نہ لائف، نہ انتظار، نہ اکاؤنٹ۔ سب کچھ انٹرنیٹ کے بغیر چلتا ہے۔</string>
+    <string name="settings_reset">میری پیش رفت مٹاؤ</string>
+    <string name="settings_reset_confirm">سب مٹانے کے لیے دوبارہ چھوؤ</string>
+    <string name="settings_version">ورژن %1$s</string>
+
+    <!-- Carnet d’atelier -->
+    <string name="album_title">ورکشاپ کی کاپی</string>
+    <string name="album_progress">%1$d / %2$d لیول</string>
+    <string name="album_locked">لیول %1$d پر کھلے گا</string>
+    <string name="album_stamp_done">مہر مل گئی</string>
+    <string name="album_stamp_todo">مہر جیتنی ہے</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">سب سے لمبی لڑی: %1$d دن</item>
+        <item quantity="other">سب سے لمبی لڑی: %1$d دن</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">اور سڑک سے آگے %1$d لیول جیتا۔</item>
+        <item quantity="other">اور سڑک سے آگے %1$d لیول جیتے۔</item>
+    </plurals>
+    <string name="settings_language">زبان</string>
+    <string name="language_device">فون کی زبان</string>
+</resources>
