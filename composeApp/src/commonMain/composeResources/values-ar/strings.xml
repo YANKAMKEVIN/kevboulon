@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">رجوع</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">متابعة المستوى %1$d</string>
+    <string name="home_daily_locked">ورشة اليوم ابتداءً من المستوى %1$d</string>
+    <string name="home_daily_done">أُنجزت ورشة اليوم</string>
+    <string name="home_daily_pitch">لغز كل يوم، هو نفسه للجميع</string>
+    <plurals name="stars">
+        <item quantity="zero">%1$d نجمة</item>
+        <item quantity="one">نجمة واحدة</item>
+        <item quantity="two">نجمتان</item>
+        <item quantity="few">%1$d نجوم</item>
+        <item quantity="many">%1$d نجمة</item>
+        <item quantity="other">%1$d نجمة</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="zero">صندوق بعد %1$d مستوى</item>
+        <item quantity="one">صندوق بعد مستوى واحد</item>
+        <item quantity="two">صندوق بعد مستويين</item>
+        <item quantity="few">صندوق بعد %1$d مستويات</item>
+        <item quantity="many">صندوق بعد %1$d مستوى</item>
+        <item quantity="other">صندوق بعد %1$d مستوى</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="zero">%1$d يوم متتالٍ</item>
+        <item quantity="one">يوم واحد متتالٍ</item>
+        <item quantity="two">يومان متتاليان</item>
+        <item quantity="few">%1$d أيام متتالية</item>
+        <item quantity="many">%1$d يومًا متتاليًا</item>
+        <item quantity="other">%1$d يوم متتالٍ</item>
+    </plurals>
+
+    <!-- Ateliers de la route -->
+    <string name="stage_0">ورشة كوتونو</string>
+    <string name="stage_1">ورشة لومي</string>
+    <string name="stage_2">ورشة دوالا</string>
+    <string name="stage_3">ورشة أبيدجان</string>
+    <string name="stage_4">ورشة داكار</string>
+    <string name="stage_5">ورشة كينشاسا</string>
+
+    <!-- Planches : chacune a son motif -->
+    <string name="plank_stripes">المخطّط</string>
+    <string name="plank_dots">المنقّط</string>
+    <string name="plank_chevrons">المتعرّج</string>
+    <string name="plank_checks">المزيّن بالمربّعات</string>
+    <string name="plank_waves">المموّج</string>
+    <string name="plank_diamonds">المزيّن بالمعيّنات</string>
+    <string name="plank_rings">المزيّن بالحلقات</string>
+    <string name="plank_crosses">المزيّن بخطوط متقاطعة</string>
+
+    <!-- Trous du panneau, pour les lecteurs d’écran -->
+    <plurals name="hole_bolt_holds">
+        <item quantity="zero">برغي يمسك %1$d لوح</item>
+        <item quantity="one">برغي يمسك لوحًا واحدًا</item>
+        <item quantity="two">برغي يمسك لوحين</item>
+        <item quantity="few">برغي يمسك %1$d ألواح</item>
+        <item quantity="many">برغي يمسك %1$d لوحًا</item>
+        <item quantity="other">برغي يمسك %1$d لوح</item>
+    </plurals>
+    <string name="hole_bolt_parked">برغي محفوظ</string>
+    <string name="hole_bolt_hidden">برغي مخفي تحت اللوح %1$s</string>
+    <string name="hole_free">ثقب فارغ</string>
+    <string name="hole_covered">ثقب يغطيه اللوح %1$s</string>
+    <string name="hole_held">في اليد</string>
+    <string name="hole_target">يمكنك ربط البرغي هنا</string>
+    <string name="hole_advised">مقترح</string>
+
+    <!-- Partie -->
+    <string name="game_level">المستوى %1$d</string>
+    <string name="game_daily">ورشة اليوم</string>
+    <string name="game_hard">مستوى صعب</string>
+    <string name="game_beyond">ما بعد الطريق</string>
+    <string name="game_pause">إيقاف مؤقت</string>
+    <string name="game_loading">الورشة تستعد…</string>
+    <string name="game_remaining_short">ألواح</string>
+    <plurals name="game_remaining">
+        <item quantity="zero">%1$d لوح ما زال معلّقًا</item>
+        <item quantity="one">لوح واحد ما زال معلّقًا</item>
+        <item quantity="two">لوحان ما زالا معلّقين</item>
+        <item quantity="few">%1$d ألواح ما زالت معلّقة</item>
+        <item quantity="many">%1$d لوحًا ما زال معلّقًا</item>
+        <item quantity="other">%1$d لوح ما زال معلّقًا</item>
+    </plurals>
+    <string name="tool_undo">تراجع</string>
+    <string name="tool_hint">تلميح</string>
+    <string name="tool_restart">إعادة</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_move">المس البرغي، ثم الثقب الفارغ: يسقط اللوح.</string>
+    <string name="lesson_swing">برغي واحد فقط؟ يدور اللوح. لا شيء؟ يسقط.</string>
+    <string name="lesson_hidden">البرغي المخفي لا يتحرك: حرّر ما فوقه أولًا.</string>
+    <string name="lesson_undo">خطوة خاطئة؟ التراجع مجاني وبلا حدود.</string>
+    <string name="hint_drop">آخر برغي في اللوح %1$s: سيسقط.</string>
+    <string name="hint_swing">اللوح %1$s يدور ويفسح المكان.</string>
+    <string name="hint_room">احفظ هذا البرغي هناك: ذلك الثقب لن يلزم بعد الآن.</string>
+    <string name="hint_none">لا تلميح أكيد هنا: القرار لك.</string>
+    <string name="dead_end">لم يعد ممكنًا إسقاط كل شيء. تراجع عن حركة!</string>
+    <string name="blocked_hidden">مخفي: اللوح %1$s فوقه.</string>
+    <string name="blocked_covered">مغطّى: اللوح %1$s فوق هذا الثقب.</string>
+    <string name="blocked_parked">برغي محفوظ: لم يعد يمسك شيئًا.</string>
+    <string name="blocked_empty">ثقب فارغ: خذ برغيًا أولًا.</string>
+    <string name="held_falls">في ثقب فارغ: سيسقط اللوح %1$s.</string>
+    <string name="held_swings">في ثقب فارغ: سيدور اللوح %1$s.</string>
+    <string name="held_nothing">اربطه في ثقب فارغ من اللوحة.</string>
+    <string name="last_hole">بقي ثقب فارغ واحد فقط!</string>
+    <string name="upcoming">المستوى %1$d: %2$s</string>
+    <string name="feature_middle">الألواح المتوازنة</string>
+    <string name="feature_long">الألواح الطويلة</string>
+    <string name="feature_hidden">الثقوب المخفية</string>
+
+    <!-- Pause -->
+    <string name="pause_title">إيقاف مؤقت</string>
+    <string name="pause_saved">لعبتك محفوظة، حركةً بحركة.</string>
+    <string name="pause_resume">متابعة</string>
+    <string name="pause_restart">البدء من جديد</string>
+    <string name="pause_home">الرئيسية</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">سقط كل شيء!</string>
+    <string name="win_title_1">عمل جميل!</string>
+    <string name="win_title_2">الورشة مرتّبة!</string>
+    <string name="win_title_3">ضربة معلّم!</string>
+    <string name="win_title_4">ربط محكم!</string>
+    <string name="win_title_5">أحسنت يا صانع!</string>
+    <string name="win_title_6">نظيف ودقيق!</string>
+    <string name="win_title_7">طق طق، فزت!</string>
+    <string name="win_praise_3">بلا مساعدة ولا تراجع: مثالي.</string>
+    <string name="win_praise_2">بلا أي تلميح: أحسنت.</string>
+    <string name="win_praise_1">سقطت كل الألواح، بقليل من المساعدة.</string>
+    <plurals name="win_moves_best">
+        <item quantity="zero">في %1$d حركة: أقصر طريق!</item>
+        <item quantity="one">في حركة واحدة: أقصر طريق!</item>
+        <item quantity="two">في حركتين: أقصر طريق!</item>
+        <item quantity="few">في %1$d حركات: أقصر طريق!</item>
+        <item quantity="many">في %1$d حركة: أقصر طريق!</item>
+        <item quantity="other">في %1$d حركة: أقصر طريق!</item>
+    </plurals>
+    <plurals name="win_moves">
+        <item quantity="zero">في %1$d حركة.</item>
+        <item quantity="one">في حركة واحدة.</item>
+        <item quantity="two">في حركتين.</item>
+        <item quantity="few">في %1$d حركات.</item>
+        <item quantity="many">في %1$d حركة.</item>
+        <item quantity="other">في %1$d حركة.</item>
+    </plurals>
+    <plurals name="win_par">
+        <item quantity="zero">أقصر طريق فيه %1$d حركة.</item>
+        <item quantity="one">أقصر طريق فيه حركة واحدة.</item>
+        <item quantity="two">أقصر طريق فيه حركتان.</item>
+        <item quantity="few">أقصر طريق فيه %1$d حركات.</item>
+        <item quantity="many">أقصر طريق فيه %1$d حركة.</item>
+        <item quantity="other">أقصر طريق فيه %1$d حركة.</item>
+    </plurals>
+    <string name="win_chest_open">فُتح الصندوق! ختم «%1$s» ينضم إلى دفترك.</string>
+    <string name="win_unlock">في المستوى التالي: %1$s.</string>
+    <string name="win_continue">متابعة</string>
+
+    <!-- Échec -->
+    <string name="lost_title">كل شيء عالق!</string>
+    <string name="lost_text">لم يعد أي برغي قادرًا على الحركة: لم يبقَ ثقب فارغ مكشوف، أو أن البراغي التي ما زالت تمسك مخفية تحت لوح.</string>
+    <string name="lost_undo">التراجع عن آخر حركة</string>
+    <string name="lost_restart">البدء من جديد</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_music">الموسيقى</string>
+    <string name="settings_sfx">المؤثرات الصوتية</string>
+    <string name="settings_haptics">الاهتزاز</string>
+    <string name="how_title">طريقة اللعب</string>
+    <string name="how_1">المس برغيًا يمسك لوحًا، ثم ثقبًا فارغًا في اللوحة: يُربط هناك ويبقى محفوظًا. يمكنك أيضًا سحبه.</string>
+    <string name="how_2">اللوح بلا برغي يسقط. وإذا أمسكه برغي واحد، يدور ويتدلّى وجانبه الأطول إلى الأسفل. أسقط كل شيء لتفوز.</string>
+    <string name="how_3">البرغي المخفي تحت لوح لا يُفك، والثقب المغطّى لا يستقبل شيئًا: أبقِ دائمًا ثقبًا فارغًا.</string>
+    <string name="how_4">التراجع والتلميح والبدء من جديد مجانية وبلا حدود.</string>
+    <string name="settings_fair">هنا لا إعلانات مفروضة ولا أرواح ولا انتظار ولا حساب. كل شيء يعمل دون اتصال.</string>
+    <string name="settings_reset">مسح تقدّمي</string>
+    <string name="settings_reset_confirm">المس مرة أخرى لمسح كل شيء</string>
+    <string name="settings_version">الإصدار %1$s</string>
+
+    <!-- Carnet d’atelier -->
+    <string name="album_title">دفتر الورشة</string>
+    <string name="album_progress">%1$d / %2$d مستوى</string>
+    <string name="album_locked">يُفتح في المستوى %1$d</string>
+    <string name="album_stamp_done">ختم مكتسب</string>
+    <string name="album_stamp_todo">ختم بانتظارك</string>
+    <plurals name="album_best_streak">
+        <item quantity="zero">أفضل سلسلة: %1$d يوم</item>
+        <item quantity="one">أفضل سلسلة: يوم واحد</item>
+        <item quantity="two">أفضل سلسلة: يومان</item>
+        <item quantity="few">أفضل سلسلة: %1$d أيام</item>
+        <item quantity="many">أفضل سلسلة: %1$d يومًا</item>
+        <item quantity="other">أفضل سلسلة: %1$d يوم</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="zero">و%1$d مستوى فُزت به بعد الطريق.</item>
+        <item quantity="one">ومستوى واحد فُزت به بعد الطريق.</item>
+        <item quantity="two">ومستويان فُزت بهما بعد الطريق.</item>
+        <item quantity="few">و%1$d مستويات فُزت بها بعد الطريق.</item>
+        <item quantity="many">و%1$d مستوى فُزت به بعد الطريق.</item>
+        <item quantity="other">و%1$d مستوى فُزت به بعد الطريق.</item>
+    </plurals>
+    <string name="settings_language">اللغة</string>
+    <string name="language_device">لغة الهاتف</string>
+</resources>

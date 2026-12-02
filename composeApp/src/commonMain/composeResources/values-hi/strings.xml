@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">वापस</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">लेवल %1$d फिर से शुरू करो</string>
+    <string name="home_daily_locked">आज की वर्कशॉप लेवल %1$d से</string>
+    <string name="home_daily_done">आज की वर्कशॉप पूरी हुई</string>
+    <string name="home_daily_pitch">रोज़ एक पहेली, सबके लिए एक जैसी</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d सितारा</item>
+        <item quantity="other">%1$d सितारे</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">%1$d लेवल बाद संदूक</item>
+        <item quantity="other">%1$d लेवल बाद संदूक</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">लगातार %1$d दिन</item>
+        <item quantity="other">लगातार %1$d दिन</item>
+    </plurals>
+
+    <!-- Ateliers de la route -->
+    <string name="stage_0">कोटोनू की वर्कशॉप</string>
+    <string name="stage_1">लोमे की वर्कशॉप</string>
+    <string name="stage_2">दुआला की वर्कशॉप</string>
+    <string name="stage_3">आबिदजान की वर्कशॉप</string>
+    <string name="stage_4">डकार की वर्कशॉप</string>
+    <string name="stage_5">किंशासा की वर्कशॉप</string>
+
+    <!-- Planches : chacune a son motif -->
+    <string name="plank_stripes">धारीदार</string>
+    <string name="plank_dots">बिंदीदार</string>
+    <string name="plank_chevrons">ज़िगज़ैग</string>
+    <string name="plank_checks">चौखानेदार</string>
+    <string name="plank_waves">लहरदार</string>
+    <string name="plank_diamonds">हीरा-छाप</string>
+    <string name="plank_rings">छल्लेदार</string>
+    <string name="plank_crosses">क्रॉस-छाप</string>
+
+    <!-- Trous du panneau, pour les lecteurs d’écran -->
+    <plurals name="hole_bolt_holds">
+        <item quantity="one">बोल्ट, जो %1$d तख़्ता थामे है</item>
+        <item quantity="other">बोल्ट, जो %1$d तख़्ते थामे है</item>
+    </plurals>
+    <string name="hole_bolt_parked">रखा हुआ बोल्ट</string>
+    <string name="hole_bolt_hidden">%1$s तख़्ते के नीचे छिपा बोल्ट</string>
+    <string name="hole_free">खाली छेद</string>
+    <string name="hole_covered">%1$s तख़्ते से ढका छेद</string>
+    <string name="hole_held">हाथ में</string>
+    <string name="hole_target">बोल्ट यहाँ कस सकते हो</string>
+    <string name="hole_advised">सुझाया गया</string>
+
+    <!-- Partie -->
+    <string name="game_level">लेवल %1$d</string>
+    <string name="game_daily">आज की वर्कशॉप</string>
+    <string name="game_hard">कठिन लेवल</string>
+    <string name="game_beyond">सड़क से आगे</string>
+    <string name="game_pause">विराम</string>
+    <string name="game_loading">वर्कशॉप तैयार हो रही है…</string>
+    <string name="game_remaining_short">तख़्ते</string>
+    <plurals name="game_remaining">
+        <item quantity="one">%1$d तख़्ता अभी लटका है</item>
+        <item quantity="other">%1$d तख़्ते अभी लटके हैं</item>
+    </plurals>
+    <string name="tool_undo">वापस लो</string>
+    <string name="tool_hint">संकेत</string>
+    <string name="tool_restart">फिर खेलो</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_move">बोल्ट को छुओ, फिर खाली छेद को: तख़्ता गिर जाएगा।</string>
+    <string name="lesson_swing">बस एक बोल्ट? तख़्ता घूम जाता है। एक भी नहीं? वह गिर जाता है।</string>
+    <string name="lesson_hidden">छिपा बोल्ट हिलता नहीं: पहले ऊपर वाला हटाओ।</string>
+    <string name="lesson_undo">ग़लत चाल? वापस लेना मुफ़्त है, बिना सीमा के।</string>
+    <string name="hint_drop">%1$s तख़्ते का आख़िरी बोल्ट: तख़्ता गिर जाएगा।</string>
+    <string name="hint_swing">%1$s तख़्ता घूमकर जगह खाली कर देगा।</string>
+    <string name="hint_room">यह बोल्ट वहाँ रख दो: वह छेद अब काम नहीं आएगा।</string>
+    <string name="hint_none">यहाँ कोई पक्का संकेत नहीं: तुम ही तय करो।</string>
+    <string name="dead_end">अब सब कुछ नहीं गिराया जा सकता। एक चाल वापस लो!</string>
+    <string name="blocked_hidden">छिपा है: ऊपर %1$s तख़्ता है।</string>
+    <string name="blocked_covered">ढका है: इस छेद पर %1$s तख़्ता है।</string>
+    <string name="blocked_parked">रखा हुआ बोल्ट: अब यह कुछ नहीं थामता।</string>
+    <string name="blocked_empty">खाली छेद: पहले एक बोल्ट उठाओ।</string>
+    <string name="held_falls">किसी खाली छेद में: %1$s तख़्ता गिर जाएगा।</string>
+    <string name="held_swings">किसी खाली छेद में: %1$s तख़्ता घूम जाएगा।</string>
+    <string name="held_nothing">इसे पैनल के किसी खाली छेद में कस दो।</string>
+    <string name="last_hole">बस एक खाली छेद बचा है!</string>
+    <string name="upcoming">लेवल %1$d: %2$s</string>
+    <string name="feature_middle">संतुलन वाले तख़्ते</string>
+    <string name="feature_long">लंबे तख़्ते</string>
+    <string name="feature_hidden">छिपे छेद</string>
+
+    <!-- Pause -->
+    <string name="pause_title">विराम</string>
+    <string name="pause_saved">तुम्हारा खेल हर चाल के साथ सहेजा जाता है।</string>
+    <string name="pause_resume">जारी रखो</string>
+    <string name="pause_restart">शुरू से</string>
+    <string name="pause_home">होम</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">सब गिर गया!</string>
+    <string name="win_title_1">क्या बढ़िया काम!</string>
+    <string name="win_title_2">वर्कशॉप साफ़!</string>
+    <string name="win_title_3">उस्ताद की चाल!</string>
+    <string name="win_title_4">ख़ूब कसा!</string>
+    <string name="win_title_5">वाह, कारीगर!</string>
+    <string name="win_title_6">साफ़ और सटीक!</string>
+    <string name="win_title_7">ठक-ठक, जीत गए!</string>
+    <string name="win_praise_3">न कोई मदद, न पीछे जाना: एकदम सही।</string>
+    <string name="win_praise_2">एक भी संकेत नहीं: शाबाश।</string>
+    <string name="win_praise_1">सारे तख़्ते गिर गए, थोड़ी मदद के साथ।</string>
+    <plurals name="win_moves_best">
+        <item quantity="one">%1$d चाल में: सबसे छोटा रास्ता!</item>
+        <item quantity="other">%1$d चालों में: सबसे छोटा रास्ता!</item>
+    </plurals>
+    <plurals name="win_moves">
+        <item quantity="one">%1$d चाल में।</item>
+        <item quantity="other">%1$d चालों में।</item>
+    </plurals>
+    <plurals name="win_par">
+        <item quantity="one">सबसे छोटे रास्ते में %1$d चाल है।</item>
+        <item quantity="other">सबसे छोटे रास्ते में %1$d चालें हैं।</item>
+    </plurals>
+    <string name="win_chest_open">संदूक खुला! “%1$s” की मुहर तुम्हारी कॉपी में जुड़ गई।</string>
+    <string name="win_unlock">अगले लेवल में: %1$s।</string>
+    <string name="win_continue">आगे बढ़ो</string>
+
+    <!-- Échec -->
+    <string name="lost_title">सब अटक गया!</string>
+    <string name="lost_text">अब कोई बोल्ट हिल नहीं सकता: कोई खुला खाली छेद नहीं बचा, या जो बोल्ट अब भी थामे हैं वे किसी तख़्ते के नीचे छिपे हैं।</string>
+    <string name="lost_undo">आख़िरी चाल वापस लो</string>
+    <string name="lost_restart">शुरू से</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_music">संगीत</string>
+    <string name="settings_sfx">आवाज़ें</string>
+    <string name="settings_haptics">कंपन</string>
+    <string name="how_title">कैसे खेलें</string>
+    <string name="how_1">तख़्ता थामे किसी बोल्ट को छुओ, फिर पैनल के किसी खाली छेद को: बोल्ट वहाँ कस जाएगा और वहीं रखा रहेगा। उसे खींचकर भी ले जा सकते हो।</string>
+    <string name="how_2">बिना बोल्ट का तख़्ता गिर जाता है। एक ही बोल्ट पर हो तो वह घूमकर लटक जाता है, लंबी तरफ़ नीचे। जीतने के लिए सब कुछ गिराओ।</string>
+    <string name="how_3">तख़्ते के नीचे छिपा बोल्ट खुलता नहीं, और ढके छेद में कुछ नहीं जाता: हमेशा एक छेद खाली रखो।</string>
+    <string name="how_4">वापस लेना, संकेत और फिर से शुरू करना मुफ़्त हैं, बिना किसी सीमा के।</string>
+    <string name="settings_fair">यहाँ न ज़बरदस्ती के विज्ञापन, न लाइफ़, न इंतज़ार, न अकाउंट। सब कुछ बिना इंटरनेट के चलता है।</string>
+    <string name="settings_reset">मेरी प्रगति मिटाओ</string>
+    <string name="settings_reset_confirm">सब मिटाने के लिए फिर से छुओ</string>
+    <string name="settings_version">संस्करण %1$s</string>
+
+    <!-- Carnet d’atelier -->
+    <string name="album_title">वर्कशॉप की कॉपी</string>
+    <string name="album_progress">%1$d / %2$d लेवल</string>
+    <string name="album_locked">लेवल %1$d पर खुलेगा</string>
+    <string name="album_stamp_done">मुहर मिल गई</string>
+    <string name="album_stamp_todo">मुहर जीतनी है</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">सबसे लंबी लड़ी: %1$d दिन</item>
+        <item quantity="other">सबसे लंबी लड़ी: %1$d दिन</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">और सड़क से आगे %1$d लेवल जीता।</item>
+        <item quantity="other">और सड़क से आगे %1$d लेवल जीते।</item>
+    </plurals>
+    <string name="settings_language">भाषा</string>
+    <string name="language_device">फ़ोन की भाषा</string>
+</resources>

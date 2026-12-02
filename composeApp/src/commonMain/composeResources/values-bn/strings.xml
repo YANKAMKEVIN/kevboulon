@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">ফিরে যাও</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">লেভেল %1$d আবার শুরু করো</string>
+    <string name="home_daily_locked">আজকের কারখানা লেভেল %1$d থেকে</string>
+    <string name="home_daily_done">আজকের কারখানা সম্পূর্ণ</string>
+    <string name="home_daily_pitch">রোজ একটা ধাঁধা, সবার জন্য একই</string>
+    <plurals name="stars">
+        <item quantity="one">%1$dটি তারা</item>
+        <item quantity="other">%1$dটি তারা</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">আর %1$d লেভেল পরে সিন্দুক</item>
+        <item quantity="other">আর %1$d লেভেল পরে সিন্দুক</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">টানা %1$d দিন</item>
+        <item quantity="other">টানা %1$d দিন</item>
+    </plurals>
+
+    <!-- Ateliers de la route -->
+    <string name="stage_0">কোতোনুর কারখানা</string>
+    <string name="stage_1">লোমের কারখানা</string>
+    <string name="stage_2">দুয়ালার কারখানা</string>
+    <string name="stage_3">আবিদজানের কারখানা</string>
+    <string name="stage_4">ডাকারের কারখানা</string>
+    <string name="stage_5">কিনশাসার কারখানা</string>
+
+    <!-- Planches : chacune a son motif -->
+    <string name="plank_stripes">ডোরাকাটা</string>
+    <string name="plank_dots">ফুটকি-কাটা</string>
+    <string name="plank_chevrons">জিগজ্যাগ</string>
+    <string name="plank_checks">চেক-কাটা</string>
+    <string name="plank_waves">ঢেউ-খেলানো</string>
+    <string name="plank_diamonds">রুইতন-নকশার</string>
+    <string name="plank_rings">আংটি-নকশার</string>
+    <string name="plank_crosses">ক্রস-নকশার</string>
+
+    <!-- Trous du panneau, pour les lecteurs d’écran -->
+    <plurals name="hole_bolt_holds">
+        <item quantity="one">বোল্ট, %1$dটি তক্তা ধরে আছে</item>
+        <item quantity="other">বোল্ট, %1$dটি তক্তা ধরে আছে</item>
+    </plurals>
+    <string name="hole_bolt_parked">রেখে দেওয়া বোল্ট</string>
+    <string name="hole_bolt_hidden">%1$s তক্তার নিচে লুকোনো বোল্ট</string>
+    <string name="hole_free">খালি ছিদ্র</string>
+    <string name="hole_covered">%1$s তক্তায় ঢাকা ছিদ্র</string>
+    <string name="hole_held">হাতে</string>
+    <string name="hole_target">বোল্টটা এখানে লাগাতে পারো</string>
+    <string name="hole_advised">পরামর্শ</string>
+
+    <!-- Partie -->
+    <string name="game_level">লেভেল %1$d</string>
+    <string name="game_daily">আজকের কারখানা</string>
+    <string name="game_hard">কঠিন লেভেল</string>
+    <string name="game_beyond">পথ পেরিয়ে</string>
+    <string name="game_pause">বিরতি</string>
+    <string name="game_loading">কারখানা তৈরি হচ্ছে…</string>
+    <string name="game_remaining_short">তক্তা</string>
+    <plurals name="game_remaining">
+        <item quantity="one">এখনও %1$dটি তক্তা ঝুলছে</item>
+        <item quantity="other">এখনও %1$dটি তক্তা ঝুলছে</item>
+    </plurals>
+    <string name="tool_undo">ফেরাও</string>
+    <string name="tool_hint">ইঙ্গিত</string>
+    <string name="tool_restart">আবার খেলো</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_move">বোল্টটা ছোঁও, তারপর খালি ছিদ্রটা: তক্তাটা পড়ে যাবে।</string>
+    <string name="lesson_swing">একটাই বোল্ট? তক্তা ঘুরে যায়। একটাও নেই? পড়ে যায়।</string>
+    <string name="lesson_hidden">লুকোনো বোল্ট নড়ে না: আগে ওপরেরটা সরাও।</string>
+    <string name="lesson_undo">ভুল চাল? ফেরানো বিনামূল্যে, কোনো সীমা ছাড়াই।</string>
+    <string name="hint_drop">%1$s তক্তার শেষ বোল্ট: তক্তাটা পড়ে যাবে।</string>
+    <string name="hint_swing">%1$s তক্তাটা ঘুরে জায়গা ছেড়ে দেবে।</string>
+    <string name="hint_room">এই বোল্টটা ওখানে রেখে দাও: ওই ছিদ্র আর কাজে লাগবে না।</string>
+    <string name="hint_none">এখানে নিশ্চিত কোনো ইঙ্গিত নেই: তুমিই ঠিক করো।</string>
+    <string name="dead_end">আর সব ফেলা সম্ভব নয়। একটা চাল ফেরাও!</string>
+    <string name="blocked_hidden">লুকোনো: ওপরে %1$s তক্তা।</string>
+    <string name="blocked_covered">ঢাকা: এই ছিদ্রের ওপর %1$s তক্তা।</string>
+    <string name="blocked_parked">রেখে দেওয়া বোল্ট: এটা আর কিছু ধরে নেই।</string>
+    <string name="blocked_empty">খালি ছিদ্র: আগে একটা বোল্ট তোলো।</string>
+    <string name="held_falls">কোনো খালি ছিদ্রে: %1$s তক্তাটা পড়ে যাবে।</string>
+    <string name="held_swings">কোনো খালি ছিদ্রে: %1$s তক্তাটা ঘুরে যাবে।</string>
+    <string name="held_nothing">প্যানেলের কোনো খালি ছিদ্রে এটা লাগাও।</string>
+    <string name="last_hole">আর মাত্র একটা খালি ছিদ্র!</string>
+    <string name="upcoming">লেভেল %1$d: %2$s</string>
+    <string name="feature_middle">ভারসাম্যে থাকা তক্তা</string>
+    <string name="feature_long">লম্বা তক্তা</string>
+    <string name="feature_hidden">লুকোনো ছিদ্র</string>
+
+    <!-- Pause -->
+    <string name="pause_title">বিরতি</string>
+    <string name="pause_saved">তোমার খেলা প্রতিটা চালে সেভ হয়ে থাকে।</string>
+    <string name="pause_resume">চালিয়ে যাও</string>
+    <string name="pause_restart">নতুন করে শুরু</string>
+    <string name="pause_home">হোম</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">সব পড়ে গেছে!</string>
+    <string name="win_title_1">দারুণ কাজ!</string>
+    <string name="win_title_2">কারখানা গোছানো!</string>
+    <string name="win_title_3">ওস্তাদের চাল!</string>
+    <string name="win_title_4">পাকা হাতের কাজ!</string>
+    <string name="win_title_5">সাবাশ, কারিগর!</string>
+    <string name="win_title_6">পরিষ্কার আর নিখুঁত!</string>
+    <string name="win_title_7">ঠক ঠক, জিতে গেছ!</string>
+    <string name="win_praise_3">কোনো সাহায্য নেই, ফিরে যাওয়া নেই: নিখুঁত।</string>
+    <string name="win_praise_2">একটাও ইঙ্গিত ছাড়া: দারুণ খেলেছ।</string>
+    <string name="win_praise_1">সব তক্তা পড়ে গেছে, একটু সাহায্য নিয়ে।</string>
+    <plurals name="win_moves_best">
+        <item quantity="one">%1$d চালে: সবচেয়ে ছোট পথ!</item>
+        <item quantity="other">%1$d চালে: সবচেয়ে ছোট পথ!</item>
+    </plurals>
+    <plurals name="win_moves">
+        <item quantity="one">%1$d চালে।</item>
+        <item quantity="other">%1$d চালে।</item>
+    </plurals>
+    <plurals name="win_par">
+        <item quantity="one">সবচেয়ে ছোট পথে লাগে %1$d চাল।</item>
+        <item quantity="other">সবচেয়ে ছোট পথে লাগে %1$d চাল।</item>
+    </plurals>
+    <string name="win_chest_open">সিন্দুক খুলেছে! “%1$s” ছাপ তোমার খাতায় যোগ হলো।</string>
+    <string name="win_unlock">পরের লেভেলে: %1$s।</string>
+    <string name="win_continue">এগিয়ে চলো</string>
+
+    <!-- Échec -->
+    <string name="lost_title">সব আটকে গেছে!</string>
+    <string name="lost_text">আর কোনো বোল্ট নড়তে পারে না: খোলা কোনো খালি ছিদ্র নেই, বা যে বোল্টগুলো এখনও ধরে আছে সেগুলো তক্তার নিচে লুকোনো।</string>
+    <string name="lost_undo">শেষ চালটা ফেরাও</string>
+    <string name="lost_restart">নতুন করে শুরু</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">সেটিংস</string>
+    <string name="settings_music">সংগীত</string>
+    <string name="settings_sfx">শব্দ</string>
+    <string name="settings_haptics">কম্পন</string>
+    <string name="how_title">কীভাবে খেলবে</string>
+    <string name="how_1">তক্তা ধরে রাখা একটা বোল্ট ছোঁও, তারপর প্যানেলের একটা খালি ছিদ্র: বোল্টটা সেখানে লেগে রেখে দেওয়া থাকবে। টেনেও নিয়ে যেতে পারো।</string>
+    <string name="how_2">বোল্ট ছাড়া তক্তা পড়ে যায়। একটা বোল্টে ধরা থাকলে সেটা ঘুরে ঝুলে পড়ে, লম্বা দিক নিচে। জিততে সব ফেলে দাও।</string>
+    <string name="how_3">তক্তার নিচে লুকোনো বোল্ট খোলা যায় না, আর ঢাকা ছিদ্রে কিছু ঢোকে না: সবসময় একটা ছিদ্র খালি রাখো।</string>
+    <string name="how_4">ফেরানো, ইঙ্গিত আর নতুন করে শুরু বিনামূল্যে, কোনো সীমা ছাড়াই।</string>
+    <string name="settings_fair">এখানে জোর করে বিজ্ঞাপন নেই, লাইফ নেই, অপেক্ষা নেই, অ্যাকাউন্ট নেই। সবকিছু অফলাইনে চলে।</string>
+    <string name="settings_reset">আমার অগ্রগতি মুছে দাও</string>
+    <string name="settings_reset_confirm">সব মুছতে আবার ছোঁও</string>
+    <string name="settings_version">সংস্করণ %1$s</string>
+
+    <!-- Carnet d’atelier -->
+    <string name="album_title">কারখানার খাতা</string>
+    <string name="album_progress">%1$d / %2$d লেভেল</string>
+    <string name="album_locked">লেভেল %1$d-এ খুলবে</string>
+    <string name="album_stamp_done">ছাপ পাওয়া গেছে</string>
+    <string name="album_stamp_todo">ছাপ জেতা বাকি</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">সেরা ধারা: %1$d দিন</item>
+        <item quantity="other">সেরা ধারা: %1$d দিন</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">আর পথ পেরিয়ে %1$d লেভেল জেতা হয়েছে।</item>
+        <item quantity="other">আর পথ পেরিয়ে %1$d লেভেল জেতা হয়েছে।</item>
+    </plurals>
+    <string name="settings_language">ভাষা</string>
+    <string name="language_device">ফোনের ভাষা</string>
+</resources>

@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">返回</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">继续第 %1$d 关</string>
+    <string name="home_daily_locked">第 %1$d 关起开放每日工坊</string>
+    <string name="home_daily_done">今日工坊已完成</string>
+    <string name="home_daily_pitch">每天一道谜题，人人相同</string>
+    <plurals name="stars">
+        <item quantity="other">%1$d 颗星</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="other">再过 %1$d 关开宝箱</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="other">连续 %1$d 天</item>
+    </plurals>
+
+    <!-- Ateliers de la route -->
+    <string name="stage_0">科托努工坊</string>
+    <string name="stage_1">洛美工坊</string>
+    <string name="stage_2">杜阿拉工坊</string>
+    <string name="stage_3">阿比让工坊</string>
+    <string name="stage_4">达喀尔工坊</string>
+    <string name="stage_5">金沙萨工坊</string>
+
+    <!-- Planches : chacune a son motif -->
+    <string name="plank_stripes">条纹</string>
+    <string name="plank_dots">波点</string>
+    <string name="plank_chevrons">人字纹</string>
+    <string name="plank_checks">格子</string>
+    <string name="plank_waves">波浪纹</string>
+    <string name="plank_diamonds">菱形纹</string>
+    <string name="plank_rings">圆环纹</string>
+    <string name="plank_crosses">叉叉纹</string>
+
+    <!-- Trous du panneau, pour les lecteurs d’écran -->
+    <plurals name="hole_bolt_holds">
+        <item quantity="other">螺栓，固定着 %1$d 块木板</item>
+    </plurals>
+    <string name="hole_bolt_parked">收好的螺栓</string>
+    <string name="hole_bolt_hidden">螺栓藏在%1$s木板下面</string>
+    <string name="hole_free">空孔</string>
+    <string name="hole_covered">孔被%1$s木板盖住了</string>
+    <string name="hole_held">拿在手上</string>
+    <string name="hole_target">可以把螺栓拧到这里</string>
+    <string name="hole_advised">推荐</string>
+
+    <!-- Partie -->
+    <string name="game_level">第 %1$d 关</string>
+    <string name="game_daily">每日工坊</string>
+    <string name="game_hard">难关</string>
+    <string name="game_beyond">路的尽头之外</string>
+    <string name="game_pause">暂停</string>
+    <string name="game_loading">工坊正在准备…</string>
+    <string name="game_remaining_short">木板</string>
+    <plurals name="game_remaining">
+        <item quantity="other">还有 %1$d 块木板挂着</item>
+    </plurals>
+    <string name="tool_undo">撤销</string>
+    <string name="tool_hint">提示</string>
+    <string name="tool_restart">重玩</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_move">先点螺栓，再点空孔：木板就掉下去了。</string>
+    <string name="lesson_swing">只剩一颗螺栓？木板会转下来。一颗都没有？它就掉了。</string>
+    <string name="lesson_hidden">被压住的螺栓动不了：先把上面的清掉。</string>
+    <string name="lesson_undo">走错了？撤销免费，不限次数。</string>
+    <string name="hint_drop">%1$s木板的最后一颗螺栓：拧走它就掉了。</string>
+    <string name="hint_swing">%1$s木板会转下来，腾出位置。</string>
+    <string name="hint_room">把这颗螺栓收到那里：那个孔以后用不上了。</string>
+    <string name="hint_none">这里没有十拿九稳的提示：你来决定。</string>
+    <string name="dead_end">已经没法让木板全部掉下了。撤销一步吧！</string>
+    <string name="blocked_hidden">被压住了：%1$s木板在上面。</string>
+    <string name="blocked_covered">被盖住了：%1$s木板压在这个孔上。</string>
+    <string name="blocked_parked">收好的螺栓：它已经不固定任何东西了。</string>
+    <string name="blocked_empty">空孔：先拿一颗螺栓。</string>
+    <string name="held_falls">拧进空孔：%1$s木板会掉下去。</string>
+    <string name="held_swings">拧进空孔：%1$s木板会转下来。</string>
+    <string name="held_nothing">把它拧进面板上的空孔。</string>
+    <string name="last_hole">只剩一个空孔了！</string>
+    <string name="upcoming">第 %1$d 关：%2$s</string>
+    <string name="feature_middle">保持平衡的木板</string>
+    <string name="feature_long">长木板</string>
+    <string name="feature_hidden">隐藏的孔</string>
+
+    <!-- Pause -->
+    <string name="pause_title">暂停</string>
+    <string name="pause_saved">你的每一步都已保存。</string>
+    <string name="pause_resume">继续</string>
+    <string name="pause_restart">重新开始</string>
+    <string name="pause_home">主页</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">全掉下来了！</string>
+    <string name="win_title_1">干得漂亮！</string>
+    <string name="win_title_2">工坊收拾好了！</string>
+    <string name="win_title_3">神来之笔！</string>
+    <string name="win_title_4">拧得真好！</string>
+    <string name="win_title_5">佩服，好工匠！</string>
+    <string name="win_title_6">干净利落！</string>
+    <string name="win_title_7">咚咚，赢啦！</string>
+    <string name="win_praise_3">不靠提示、不走回头路：完美。</string>
+    <string name="win_praise_2">一次提示都没用：漂亮。</string>
+    <string name="win_praise_1">木板都掉下来了，靠了一点帮助。</string>
+    <plurals name="win_moves_best">
+        <item quantity="other">用了 %1$d 步：最短路线！</item>
+    </plurals>
+    <plurals name="win_moves">
+        <item quantity="other">用了 %1$d 步。</item>
+    </plurals>
+    <plurals name="win_par">
+        <item quantity="other">最短只要 %1$d 步。</item>
+    </plurals>
+    <string name="win_chest_open">宝箱打开！“%1$s”印章收进了你的手册。</string>
+    <string name="win_unlock">下一关：%1$s。</string>
+    <string name="win_continue">继续</string>
+
+    <!-- Échec -->
+    <string name="lost_title">全卡住了！</string>
+    <string name="lost_text">没有螺栓能动了：露在外面的空孔一个不剩，或者还在固定木板的螺栓都被压在木板下面。</string>
+    <string name="lost_undo">撤销上一步</string>
+    <string name="lost_restart">重新开始</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">设置</string>
+    <string name="settings_music">音乐</string>
+    <string name="settings_sfx">音效</string>
+    <string name="settings_haptics">振动</string>
+    <string name="how_title">玩法</string>
+    <string name="how_1">先点一颗固定着木板的螺栓，再点面板上的空孔：螺栓会拧进去并留在那里。也可以直接拖过去。</string>
+    <string name="how_2">没有螺栓的木板会掉下去。只剩一颗螺栓时，木板会转动并垂下来，长的一头朝下。让所有木板都掉下来就赢了。</string>
+    <string name="how_3">压在木板下的螺栓拧不出来，被盖住的孔也放不进东西：一定要留一个空孔。</string>
+    <string name="how_4">撤销、提示和重来都免费且不限次数。</string>
+    <string name="settings_fair">这里没有强制广告、没有体力、不用等待、不用注册。全部离线可玩。</string>
+    <string name="settings_reset">清除我的进度</string>
+    <string name="settings_reset_confirm">再点一次即全部清除</string>
+    <string name="settings_version">版本 %1$s</string>
+
+    <!-- Carnet d’atelier -->
+    <string name="album_title">工坊手册</string>
+    <string name="album_progress">%1$d / %2$d 关</string>
+    <string name="album_locked">第 %1$d 关开放</string>
+    <string name="album_stamp_done">已获得印章</string>
+    <string name="album_stamp_todo">待获得印章</string>
+    <plurals name="album_best_streak">
+        <item quantity="other">最长连续：%1$d 天</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="other">另在路的尽头之外赢了 %1$d 关。</item>
+    </plurals>
+    <string name="settings_language">语言</string>
+    <string name="language_device">手机语言</string>
+</resources>

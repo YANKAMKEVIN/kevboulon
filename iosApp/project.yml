@@ -18,6 +18,19 @@ targets:
       path: iosApp/Info.plist
       properties:
         CFBundleDisplayName: Planches et boulons
+        CFBundleDevelopmentRegion: fr
+        CFBundleLocalizations:
+          - fr
+          - en
+          - zh-Hans
+          - hi
+          - es
+          - ar
+          - bn
+          - pt
+          - ru
+          - ur
+          - id
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSRequiresIPhoneOS: true

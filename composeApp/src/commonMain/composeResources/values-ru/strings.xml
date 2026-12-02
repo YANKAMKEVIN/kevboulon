@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Назад</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Продолжить уровень %1$d</string>
+    <string name="home_daily_locked">Мастерская дня — с уровня %1$d</string>
+    <string name="home_daily_done">Мастерская дня пройдена</string>
+    <string name="home_daily_pitch">Одна головоломка в день, общая для всех</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d звезда</item>
+        <item quantity="few">%1$d звезды</item>
+        <item quantity="many">%1$d звёзд</item>
+        <item quantity="other">%1$d звезды</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Сундук через %1$d уровень</item>
+        <item quantity="few">Сундук через %1$d уровня</item>
+        <item quantity="many">Сундук через %1$d уровней</item>
+        <item quantity="other">Сундук через %1$d уровня</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d день подряд</item>
+        <item quantity="few">%1$d дня подряд</item>
+        <item quantity="many">%1$d дней подряд</item>
+        <item quantity="other">%1$d дня подряд</item>
+    </plurals>
+
+    <!-- Ateliers de la route -->
+    <string name="stage_0">Мастерская в Котону</string>
+    <string name="stage_1">Мастерская в Ломе</string>
+    <string name="stage_2">Мастерская в Дуале</string>
+    <string name="stage_3">Мастерская в Абиджане</string>
+    <string name="stage_4">Мастерская в Дакаре</string>
+    <string name="stage_5">Мастерская в Киншасе</string>
+
+    <!-- Planches : chacune a son motif -->
+    <string name="plank_stripes">в полоску</string>
+    <string name="plank_dots">в горошек</string>
+    <string name="plank_chevrons">в ёлочку</string>
+    <string name="plank_checks">в клетку</string>
+    <string name="plank_waves">с волнами</string>
+    <string name="plank_diamonds">с ромбами</string>
+    <string name="plank_rings">с кольцами</string>
+    <string name="plank_crosses">с крестиками</string>
+
+    <!-- Trous du panneau, pour les lecteurs d’écran -->
+    <plurals name="hole_bolt_holds">
+        <item quantity="one">Болт держит %1$d доску</item>
+        <item quantity="few">Болт держит %1$d доски</item>
+        <item quantity="many">Болт держит %1$d досок</item>
+        <item quantity="other">Болт держит %1$d доски</item>
+    </plurals>
+    <string name="hole_bolt_parked">Болт убран</string>
+    <string name="hole_bolt_hidden">Болт спрятан под доской %1$s</string>
+    <string name="hole_free">Свободное отверстие</string>
+    <string name="hole_covered">Отверстие закрыто доской %1$s</string>
+    <string name="hole_held">в руке</string>
+    <string name="hole_target">сюда можно вкрутить болт</string>
+    <string name="hole_advised">совет</string>
+
+    <!-- Partie -->
+    <string name="game_level">Уровень %1$d</string>
+    <string name="game_daily">Мастерская дня</string>
+    <string name="game_hard">Каверзный уровень</string>
+    <string name="game_beyond">Дальше по дороге</string>
+    <string name="game_pause">Пауза</string>
+    <string name="game_loading">Мастерская готовится…</string>
+    <string name="game_remaining_short">доски</string>
+    <plurals name="game_remaining">
+        <item quantity="one">Ещё висит %1$d доска</item>
+        <item quantity="few">Ещё висят %1$d доски</item>
+        <item quantity="many">Ещё висят %1$d досок</item>
+        <item quantity="other">Ещё висят %1$d доски</item>
+    </plurals>
+    <string name="tool_undo">Отменить</string>
+    <string name="tool_hint">Подсказка</string>
+    <string name="tool_restart">Заново</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_move">Коснись болта, затем свободного отверстия: доска упадёт.</string>
+    <string name="lesson_swing">Один болт? Доска повернётся. Ни одного? Упадёт.</string>
+    <string name="lesson_hidden">Спрятанный болт не сдвинуть: сначала освободи то, что сверху.</string>
+    <string name="lesson_undo">Ошибся? Отмена бесплатна и без ограничений.</string>
+    <string name="hint_drop">Последний болт доски %1$s: она упадёт.</string>
+    <string name="hint_swing">Доска %1$s повернётся и освободит место.</string>
+    <string name="hint_room">Убери этот болт туда: это отверстие больше не понадобится.</string>
+    <string name="hint_none">Верной подсказки тут нет: решай сам.</string>
+    <string name="dead_end">Уронить всё уже не получится. Отмени ход!</string>
+    <string name="blocked_hidden">Спрятан: сверху доска %1$s.</string>
+    <string name="blocked_covered">Закрыто: на этом отверстии доска %1$s.</string>
+    <string name="blocked_parked">Болт убран: он больше ничего не держит.</string>
+    <string name="blocked_empty">Отверстие пустое: сначала возьми болт.</string>
+    <string name="held_falls">В свободное отверстие: доска %1$s упадёт.</string>
+    <string name="held_swings">В свободное отверстие: доска %1$s повернётся.</string>
+    <string name="held_nothing">Вкрути его в свободное отверстие на панели.</string>
+    <string name="last_hole">Осталось одно свободное отверстие!</string>
+    <string name="upcoming">Уровень %1$d: %2$s</string>
+    <string name="feature_middle">доски в равновесии</string>
+    <string name="feature_long">длинные доски</string>
+    <string name="feature_hidden">спрятанные отверстия</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Пауза</string>
+    <string name="pause_saved">Игра сохраняется после каждого хода.</string>
+    <string name="pause_resume">Продолжить</string>
+    <string name="pause_restart">Начать заново</string>
+    <string name="pause_home">Главная</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Всё упало!</string>
+    <string name="win_title_1">Отличная работа!</string>
+    <string name="win_title_2">В мастерской порядок!</string>
+    <string name="win_title_3">Мастерский ход!</string>
+    <string name="win_title_4">Крепко сделано!</string>
+    <string name="win_title_5">Снимаю шляпу, мастер!</string>
+    <string name="win_title_6">Чётко и точно!</string>
+    <string name="win_title_7">Тук-тук, победа!</string>
+    <string name="win_praise_3">Без подсказок и без отмен: идеально.</string>
+    <string name="win_praise_2">Ни одной подсказки: молодец.</string>
+    <string name="win_praise_1">Все доски упали, хоть и с подсказкой.</string>
+    <plurals name="win_moves_best">
+        <item quantity="one">За %1$d ход — самый короткий путь!</item>
+        <item quantity="few">За %1$d хода — самый короткий путь!</item>
+        <item quantity="many">За %1$d ходов — самый короткий путь!</item>
+        <item quantity="other">За %1$d хода — самый короткий путь!</item>
+    </plurals>
+    <plurals name="win_moves">
+        <item quantity="one">За %1$d ход.</item>
+        <item quantity="few">За %1$d хода.</item>
+        <item quantity="many">За %1$d ходов.</item>
+        <item quantity="other">За %1$d хода.</item>
+    </plurals>
+    <plurals name="win_par">
+        <item quantity="one">Самый короткий путь — %1$d ход.</item>
+        <item quantity="few">Самый короткий путь — %1$d хода.</item>
+        <item quantity="many">Самый короткий путь — %1$d ходов.</item>
+        <item quantity="other">Самый короткий путь — %1$d хода.</item>
+    </plurals>
+    <string name="win_chest_open">Сундук открыт! Штамп «%1$s» теперь в твоём блокноте.</string>
+    <string name="win_unlock">На следующем уровне: %1$s.</string>
+    <string name="win_continue">Дальше</string>
+
+    <!-- Échec -->
+    <string name="lost_title">Всё застряло!</string>
+    <string name="lost_text">Ни один болт больше не сдвинуть: на виду не осталось свободных отверстий, или болты, которые ещё держат доски, спрятаны под доской.</string>
+    <string name="lost_undo">Отменить последний ход</string>
+    <string name="lost_restart">Начать заново</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_music">Музыка</string>
+    <string name="settings_sfx">Звуки</string>
+    <string name="settings_haptics">Вибрация</string>
+    <string name="how_title">Как играть</string>
+    <string name="how_1">Коснись болта, который держит доску, затем свободного отверстия на панели: болт вкрутится туда и останется там. Его можно и перетащить.</string>
+    <string name="how_2">Доска без болтов падает. Если её держит один болт, она поворачивается и повисает длинной стороной вниз. Урони всё, чтобы победить.</string>
+    <string name="how_3">Болт под доской не выкрутить, а в закрытое отверстие ничего не вкрутить: всегда оставляй одно отверстие свободным.</string>
+    <string name="how_4">Отмена, подсказки и новый старт бесплатны и без ограничений.</string>
+    <string name="settings_fair">Здесь нет навязчивой рекламы, жизней, ожидания и аккаунта. Всё работает без интернета.</string>
+    <string name="settings_reset">Стереть мой прогресс</string>
+    <string name="settings_reset_confirm">Коснись ещё раз, чтобы всё стереть</string>
+    <string name="settings_version">Версия %1$s</string>
+
+    <!-- Carnet d’atelier -->
+    <string name="album_title">Блокнот мастерской</string>
+    <string name="album_progress">%1$d / %2$d уровней</string>
+    <string name="album_locked">Откроется на уровне %1$d</string>
+    <string name="album_stamp_done">Штамп получен</string>
+    <string name="album_stamp_todo">Штамп ещё впереди</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">лучшая серия: %1$d день</item>
+        <item quantity="few">лучшая серия: %1$d дня</item>
+        <item quantity="many">лучшая серия: %1$d дней</item>
+        <item quantity="other">лучшая серия: %1$d дня</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">И ещё %1$d уровень пройден дальше по дороге.</item>
+        <item quantity="few">И ещё %1$d уровня пройдено дальше по дороге.</item>
+        <item quantity="many">И ещё %1$d уровней пройдено дальше по дороге.</item>
+        <item quantity="other">И ещё %1$d уровня пройдено дальше по дороге.</item>
+    </plurals>
+    <string name="settings_language">Язык</string>
+    <string name="language_device">Язык телефона</string>
+</resources>

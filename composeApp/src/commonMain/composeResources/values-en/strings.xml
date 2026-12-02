@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Back</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Resume level %1$d</string>
+    <string name="home_daily_locked">Workshop of the day from level %1$d</string>
+    <string name="home_daily_done">Workshop of the day complete</string>
+    <string name="home_daily_pitch">One puzzle a day, the same for everyone</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d star</item>
+        <item quantity="other">%1$d stars</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Chest in %1$d level</item>
+        <item quantity="other">Chest in %1$d levels</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d day in a row</item>
+        <item quantity="other">%1$d days in a row</item>
+    </plurals>
+
+    <!-- Ateliers de la route -->
+    <string name="stage_0">Cotonou Workshop</string>
+    <string name="stage_1">Lomé Workshop</string>
+    <string name="stage_2">Douala Workshop</string>
+    <string name="stage_3">Abidjan Workshop</string>
+    <string name="stage_4">Dakar Workshop</string>
+    <string name="stage_5">Kinshasa Workshop</string>
+
+    <!-- Planches : chacune a son motif -->
+    <string name="plank_stripes">striped</string>
+    <string name="plank_dots">polka-dot</string>
+    <string name="plank_chevrons">chevron</string>
+    <string name="plank_checks">checked</string>
+    <string name="plank_waves">wavy</string>
+    <string name="plank_diamonds">diamond</string>
+    <string name="plank_rings">ringed</string>
+    <string name="plank_crosses">criss-cross</string>
+
+    <!-- Trous du panneau, pour les lecteurs d’écran -->
+    <plurals name="hole_bolt_holds">
+        <item quantity="one">Bolt holding %1$d plank</item>
+        <item quantity="other">Bolt holding %1$d planks</item>
+    </plurals>
+    <string name="hole_bolt_parked">Stored bolt</string>
+    <string name="hole_bolt_hidden">Bolt hidden under the %1$s plank</string>
+    <string name="hole_free">Free hole</string>
+    <string name="hole_covered">Hole covered by the %1$s plank</string>
+    <string name="hole_held">in hand</string>
+    <string name="hole_target">you can screw the bolt in here</string>
+    <string name="hole_advised">suggested</string>
+
+    <!-- Partie -->
+    <string name="game_level">Level %1$d</string>
+    <string name="game_daily">Workshop of the day</string>
+    <string name="game_hard">Tricky level</string>
+    <string name="game_beyond">Beyond the road</string>
+    <string name="game_pause">Pause</string>
+    <string name="game_loading">The workshop is getting ready…</string>
+    <string name="game_remaining_short">planks</string>
+    <plurals name="game_remaining">
+        <item quantity="one">%1$d plank still hanging</item>
+        <item quantity="other">%1$d planks still hanging</item>
+    </plurals>
+    <string name="tool_undo">Undo</string>
+    <string name="tool_hint">Hint</string>
+    <string name="tool_restart">Replay</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_move">Tap the bolt, then the free hole: the plank drops.</string>
+    <string name="lesson_swing">Just one bolt? The plank swings. None? It drops.</string>
+    <string name="lesson_hidden">A hidden bolt won’t budge: clear what’s on top first.</string>
+    <string name="lesson_undo">A slip? Undo is free and unlimited.</string>
+    <string name="hint_drop">Last bolt of the %1$s plank: it drops.</string>
+    <string name="hint_swing">The %1$s plank swings and clears the way.</string>
+    <string name="hint_room">Store this bolt there: that hole won’t be needed again.</string>
+    <string name="hint_none">No sure hint here: your call.</string>
+    <string name="dead_end">There’s no way to drop everything now. Undo a move!</string>
+    <string name="blocked_hidden">Hidden: the %1$s plank is on top.</string>
+    <string name="blocked_covered">Covered: the %1$s plank is over this hole.</string>
+    <string name="blocked_parked">Stored bolt: it no longer holds anything.</string>
+    <string name="blocked_empty">Empty hole: pick up a bolt first.</string>
+    <string name="held_falls">Into a free hole: the %1$s plank will drop.</string>
+    <string name="held_swings">Into a free hole: the %1$s plank will swing.</string>
+    <string name="held_nothing">Screw it into a free hole on the board.</string>
+    <string name="last_hole">Only one free hole left!</string>
+    <string name="upcoming">Level %1$d: %2$s</string>
+    <string name="feature_middle">balancing planks</string>
+    <string name="feature_long">long planks</string>
+    <string name="feature_hidden">hidden holes</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Pause</string>
+    <string name="pause_saved">Your game is saved, move by move.</string>
+    <string name="pause_resume">Resume</string>
+    <string name="pause_restart">Start over</string>
+    <string name="pause_home">Home</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">All down!</string>
+    <string name="win_title_1">Lovely work!</string>
+    <string name="win_title_2">Workshop tidied!</string>
+    <string name="win_title_3">Masterstroke!</string>
+    <string name="win_title_4">Nicely screwed!</string>
+    <string name="win_title_5">Hats off, maker!</string>
+    <string name="win_title_6">Neat and precise!</string>
+    <string name="win_title_7">Knock knock, you win!</string>
+    <string name="win_praise_3">No help, no going back: perfect.</string>
+    <string name="win_praise_2">Not a single hint: well played.</string>
+    <string name="win_praise_1">Every plank came down, with a little help.</string>
+    <plurals name="win_moves_best">
+        <item quantity="one">In %1$d move: the shortest way!</item>
+        <item quantity="other">In %1$d moves: the shortest way!</item>
+    </plurals>
+    <plurals name="win_moves">
+        <item quantity="one">In %1$d move.</item>
+        <item quantity="other">In %1$d moves.</item>
+    </plurals>
+    <plurals name="win_par">
+        <item quantity="one">The shortest way takes %1$d.</item>
+        <item quantity="other">The shortest way takes %1$d.</item>
+    </plurals>
+    <string name="win_chest_open">Chest open! The “%1$s” stamp joins your notebook.</string>
+    <string name="win_unlock">Next level: %1$s.</string>
+    <string name="win_continue">Continue</string>
+
+    <!-- Échec -->
+    <string name="lost_title">Everything’s stuck!</string>
+    <string name="lost_text">No bolt can move any more: there’s no free hole left in the open, or the bolts still holding are hidden under a plank.</string>
+    <string name="lost_undo">Undo the last move</string>
+    <string name="lost_restart">Start over</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_music">Music</string>
+    <string name="settings_sfx">Sound effects</string>
+    <string name="settings_haptics">Vibration</string>
+    <string name="how_title">How to play</string>
+    <string name="how_1">Tap a bolt holding a plank, then a free hole on the board: it screws in there and stays put. You can also drag it.</string>
+    <string name="how_2">A plank with no bolt drops. Held by just one, it swings and hangs, longer side down. Drop everything to win.</string>
+    <string name="how_3">A bolt hidden under a plank can’t be unscrewed, and a covered hole takes nothing: always keep a hole free.</string>
+    <string name="how_4">Undo, hints and starting over are free and unlimited.</string>
+    <string name="settings_fair">No forced ads, no lives, no waiting, no account. Everything works offline.</string>
+    <string name="settings_reset">Erase my progress</string>
+    <string name="settings_reset_confirm">Tap again to erase everything</string>
+    <string name="settings_version">Version %1$s</string>
+
+    <!-- Carnet d’atelier -->
+    <string name="album_title">Workshop notebook</string>
+    <string name="album_progress">%1$d / %2$d levels</string>
+    <string name="album_locked">Opens at level %1$d</string>
+    <string name="album_stamp_done">Stamp earned</string>
+    <string name="album_stamp_todo">Stamp to earn</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">best streak: %1$d day</item>
+        <item quantity="other">best streak: %1$d days</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">And %1$d level won beyond the road.</item>
+        <item quantity="other">And %1$d levels won beyond the road.</item>
+    </plurals>
+    <string name="settings_language">Language</string>
+    <string name="language_device">Phone language</string>
+</resources>

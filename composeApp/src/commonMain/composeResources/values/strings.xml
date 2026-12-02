@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_title">Planches\net boulons</string>
+    <string name="app_title" translatable="false">Planches\net boulons</string>
     <string name="back">Retour</string>
 
     <!-- Accueil -->
@@ -161,4 +161,6 @@
         <item quantity="one">Et %1$d niveau gagné au-delà de la route.</item>
         <item quantity="other">Et %1$d niveaux gagnés au-delà de la route.</item>
     </plurals>
+    <string name="settings_language">Langue</string>
+    <string name="language_device">Langue du téléphone</string>
 </resources>

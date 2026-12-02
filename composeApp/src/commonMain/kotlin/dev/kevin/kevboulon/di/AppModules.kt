@@ -24,6 +24,7 @@ import dev.kevin.kevboulon.presentation.home.HomeViewModel
 import dev.kevin.kevboulon.presentation.navigation.AppNavigator
 import dev.kevin.kevboulon.presentation.settings.SettingsViewModel
 import dev.kevin.kevboulon.scene.Timing
+import dev.kevin.kit.i18n.LanguagePreference
 import dev.kevin.kit.ui.PlatformServices
 import kotlinx.coroutines.Dispatchers
 import org.koin.core.module.Module
@@ -38,6 +39,7 @@ fun platformModule(
     module {
         single { services }
         single { services.store }
+        single { LanguagePreference(services.store) }
         single { services.haptics }
         single { services.sounds }
         single { config }
